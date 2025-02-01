@@ -14,14 +14,14 @@
 //! {_DOC_}
 //!
 #![cfg_attr(
-    all(doc, feature = "doc_with-uml"),
-    doc = include_str!("../data_doc/evo_framework.svg")
+    all(doc, feature = "doc-uml"),
+    doc = include_str!("../data/evo_framework.svg")
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
-const VERSION: u64 = 2025211111;
+const VERSION: u64 = 2025211521;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 pub mod framework;
 pub use framework::control::i_control::IControl;
