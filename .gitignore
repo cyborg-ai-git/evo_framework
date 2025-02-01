@@ -1,0 +1,7 @@
+*.assets*
+*.so
+*.onnx
++.ort
+target
+tests
+run_git_push.sh

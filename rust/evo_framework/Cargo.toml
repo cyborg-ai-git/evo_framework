@@ -1,0 +1,19 @@
+[package]
+name = "evo_framework"
+version = "2025.2.11111"
+
+description = "Evo(lution) framework: A powerful framework designed for ai"
+readme = "README.md"
+license-file  = "LICENSE.txt"
+repository = "https://github.com/cyborg-ai-git/evo_framework-rust"
+homepage = "https://github.com/cyborg-ai-git"
+documentation = "https://github.com/cyborg-ai-git/evo_framework-rust"
+keywords = [ "framework", "simulations", "ai"]
+categories = [ "algorithms", "wasm", "games", "data-structures"]
+authors = ["CyborgAI <cyborgai.mail@gmail.com>"]
+edition = "2021"
+
+[dependencies]
+
+[features]
+doc-uml = []
