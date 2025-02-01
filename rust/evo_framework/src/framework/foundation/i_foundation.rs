@@ -1,10 +1,8 @@
 use crate::framework::entity::i_entity::IEntity;
 use crate::framework::i_query::IQuery;
-use std::any::TypeId;
 use std::fmt;
 use std::fmt::Debug;
 use std::hash::Hash;
-use std::sync::Arc;
 
 /// Core trait for foundational operations within the Evo namespace.
 /// Governs setting, retrieving, and managing entity collections.
