@@ -16,4 +16,8 @@ CURRENT_DIRECTORY=$(pwd)
 cd "$DIRECTORY_BASE" || exit
 sh ../run_git_push.sh
 
+cd "$PACKAGE_NAME" || exit
+
+cargo publish
+
 cd "$CURRENT_DIRECTORY" || exit
