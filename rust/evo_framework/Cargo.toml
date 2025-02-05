@@ -1,6 +1,6 @@
 [package]
 name = "evo_framework"
-version = "2025.2.11549"
+version = "2025.2.51300"
 
 description = "Evo(lution) framework: A powerful framework designed for ai"
 readme = "README.md"

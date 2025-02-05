@@ -8,12 +8,12 @@ pub trait IControl: IEvo {
     ///
     /// # Arguments
     /// * `obj` - An optional parameter for passing custom data_doc or context
-    fn on_start(&mut self, obj: Option<&dyn std::any::Any>);
+    fn on_start(&mut self, obj: Option<&dyn std::any::Any>)  -> Result<(), Box<dyn std::error::Error>> ;
 
     /// Called when the object stops. This can be used to clean up
     /// or perform shutdown logic specific to the object.
     ///
     /// # Arguments
     /// * `obj` - An optional parameter for passing custom data_doc or context
-    fn on_stop(&mut self, obj: Option<&dyn std::any::Any>);
+    fn on_stop(&mut self, obj: Option<&dyn std::any::Any>)  -> Result<(), Box<dyn std::error::Error>> ;
 }
