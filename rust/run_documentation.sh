@@ -20,7 +20,7 @@ cd "$DIRECTORY_BASE" || exit
 sh ../run_git_push.sh
 # ---------------------------------------------------------------------------------------------------------------------------------------
 cd "$DIRECTORY_DOC_DATA" || exit
-for file in ./*.plum; do
+for file in ./*.puml; do
   echo "$file"
   plantuml -v -tsvg "$file"
 done
