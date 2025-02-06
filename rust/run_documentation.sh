@@ -22,7 +22,7 @@ sh ../run_git_push.sh
 cd "$DIRECTORY_DOC_DATA" || exit
 for file in ./*.plum; do
   echo "$file"
-  cplantuml -v -tsvg "$file"
+  plantuml -v -tsvg "$file"
 done
 # ---------------------------------------------------------------------------------------------------------------------------------------
 cd "$DIRECTORY_RUST" || exit
