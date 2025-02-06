@@ -5,7 +5,7 @@
 PACKAGE_NAME="evo_framework"
 #PACKAGE_NAME="$(basename "$(pwd)")"
 DIRECTORY_BASE=$(dirname "$(realpath "$0")")
-DIRECTORY_DOC="$DIRECTORY_BASE/../Documentation"
+DIRECTORY_DOC="$DIRECTORY_BASE/Documentation"
 DIRECTORY_DOC_DATA="$DIRECTORY_DOC/data"
 DIRECTORY_RUST="$DIRECTORY_BASE/$PACKAGE_NAME"
 clear
