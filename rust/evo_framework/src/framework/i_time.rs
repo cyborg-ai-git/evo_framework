@@ -27,7 +27,7 @@ pub trait ITime {
     /// # Returns
     ///
     /// A `u64` representing the time value.
-    fn time(&self) -> u64;
+    fn get_time(&self) -> u64;
 
     /// Updates the time value associated with the entity.
     ///

@@ -10,23 +10,23 @@ skinparam BackgroundColor transparent
 !define IBridgeColor #ff0000
 !define IControlColor #2735f3
 !define IEntityColor #09b620
-!define IMediatorColor #fbff00
+!define IMemoryColor #fbff00
 !define IFoundationColor #ffa600
-!define IGraphicColor #b700ff
+!define IGuiColor #b700ff
 
 ' Define the interfaces with their respective colors
 interface IEvo <<(I, IEvoColor)>> {
-    +{static} evo_version() : u64
-    +version() : u64
+    +{static} get_evo_version() : u64
+    +get_version() : u64
 }
 
 interface ID<K> <<(I, IDColor)>> {
-    +id() : K
+    +get_id() : K
     +set_id(id: K)
 }
 
 interface ITime <<(I, ITimeColor)>> {
-    +time() : u64
+    +get_time() : u64
     +set_time(time: u64)
 }
 interface IEntity<K> <<(I, IEntityColor)>> IEntityColor{
@@ -34,7 +34,6 @@ interface IEntity<K> <<(I, IEntityColor)>> IEntityColor{
     +from_bytes(data: &[u8]) : Result<Self, Box<dyn Error>>
     +to_string() : String
 }
-
 
 
 interface IControl <<(I, IControlColor)>> IControlColor{
@@ -48,11 +47,11 @@ interface IBridge<K> <<(I, IBridgeColor)>> IBridgeColor{
     +set_on_disconnected(callback: OnDisconnected<K>)
     +set_on_error(callback: OnError<K>)
     +set_on_message(callback: OnMessage<K>)
-    +on_connect() : Result<(), Box<dyn Error>>
-    +on_disconnect() : Result<(), Box<dyn Error>>
+    +do_connect() : Result<(), Box<dyn Error>>
+    +do_disconnect() : Result<(), Box<dyn Error>>
 }
 
-interface IMediator <<(I, IMediatorColor)>> IMediatorColor {
+interface IMemory <<(I, IMemoryColor)>> IMemoryColor {
     + do_set<K, V>(entity: V)
     + do_set_with_id<K, V>(id: K, entity: V)
     + do_get<K, V>(id: &K) : Option<V>
@@ -68,10 +67,12 @@ interface IFoundation <<(I, IFoundationColor)>> IFoundationColor {
     + do_del<K, V>(id: &K)
 }
 
-interface IGraphic<K> <<(I, IGraphicColor)>> IGraphicColor {
-    + on_view(obj: Option<&dyn std::any::Any>)
-    + on_hide(obj: Option<&dyn std::any::Any>)
-    + on_update(obj: Option<&dyn std::any::Any>)
+interface IGui<K> <<(I, IGuiColor)>> IGuiColor {
+    + on_start() : Result<(), Box<dyn Error>>
+    + on_stop() : Result<(), Box<dyn Error>>
+    + do_view(obj: Option<&dyn std::any::Any>) : Result<(), Box<dyn Error>>
+    + do_hide(obj: Option<&dyn std::any::Any>) : Result<(), Box<dyn Error>>
+    + do_update(obj: Option<&dyn std::any::Any>) : Result<(), Box<dyn Error>>
 }
 
 
@@ -85,12 +86,12 @@ ITime <|-- IEntity
 IEvo <|-- IBridge
 ID <|-- IBridge
 
-IEvo <|-- IMediator
+IEvo <|-- IMemory
 
 IEvo <|-- IFoundation
 
-IEvo <|-- IGraphic
-ID <|-- IGraphic
+IEvo <|-- IGui
+ID <|-- IGui
 
 
 @enduml

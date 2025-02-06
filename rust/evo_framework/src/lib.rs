@@ -31,6 +31,6 @@ pub use framework::ITime;
 pub use framework::control::i_control::IControl;
 pub use framework::entity::i_entity::IEntity;
 pub use framework::bridge::i_bridge::IBridge;
-pub use framework::foundation::i_query::IQuery;
+pub use framework::i_query::IQuery;
 pub use framework::foundation::i_foundation::IFoundation;
 // ---------------------------------------------------------------------------------------------------------------------------------------

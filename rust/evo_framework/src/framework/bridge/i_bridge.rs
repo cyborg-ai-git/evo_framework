@@ -90,12 +90,12 @@ pub trait IBridge<K>: ID<K> {
     ///
     /// # Returns
     /// * A `Result` indicating success or the error that occurred.
-    async fn on_connect(&mut self) -> Result<(), Box<dyn std::error::Error>>;
+    async fn do_connect(&mut self) -> Result<(), Box<dyn std::error::Error>>;
 
     /// Called to terminate an active connection.
     ///
     /// # Returns
     /// * A `Result` indicating success or the error that occurred.
-    async fn on_disconnect(&mut self) -> Result<(), Box<dyn std::error::Error>>;
+    async fn do_disconnect(&mut self) -> Result<(), Box<dyn std::error::Error>>;
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------

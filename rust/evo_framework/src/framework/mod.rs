@@ -18,6 +18,7 @@ pub mod utility;
 pub mod bridge;
 ///mod
 pub mod graphic;
+pub mod i_query;
 
 pub use i_evo::*;
 pub use i_id::*;

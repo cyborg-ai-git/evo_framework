@@ -32,7 +32,7 @@ pub trait ID<K> {
     ///
     /// A value of type `K` that represents the unique identifier.
 
-    fn id(&self) -> K;
+    fn get_id(&self) -> K;
 
     /// Set the unique identifier of the entity.
     ///

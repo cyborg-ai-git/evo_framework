@@ -1,1 +1,1 @@
-pub mod i_graphic;
+pub mod i_gui;

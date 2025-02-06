@@ -37,7 +37,25 @@
 // ---------------------------------------------------------------------------------------------------------------------------------------
 use crate::framework::{i_evo::IEvo, ID};
 // ---------------------------------------------------------------------------------------------------------------------------------------
-pub trait IGraphic<K>: ID<K> + IEvo {
+pub trait IGui<K>: ID<K> + IEvo {
+
+    ///! Invoked when the object becomes visible or active within the graphics system.
+    ///! This method is typically used to handle initialization tasks or set up
+    ///! logic specific to the object.
+    ///!
+    ///! # Parameters
+    ///! - `obj`: An optional reference to custom context or additional data that may
+    ///!          be needed for initialization.
+    fn on_start(&mut self);
+
+    ///! Invoked when the object is hidden or removed from the graphics system.
+    ///! Commonly used for resource cleanup or de-initialization tasks.
+    ///!
+    ///! # Parameters
+    ///! - `obj`: An optional reference to custom context or additional data that may
+    ///!          be needed for cleanup.
+    fn on_stop(&mut self);
+
     ///! Invoked when the object becomes visible or active within the graphics system.
     ///! This method is typically used to handle initialization tasks or set up
     ///! logic specific to the object.
@@ -45,7 +63,7 @@ pub trait IGraphic<K>: ID<K> + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for initialization.
-    fn on_view(&mut self, obj: Option<&dyn std::any::Any>);
+    fn do_view(&mut self, obj: Option<&dyn std::any::Any>);
 
     ///! Invoked when the object is hidden or removed from the graphics system.
     ///! Commonly used for resource cleanup or de-initialization tasks.
@@ -53,7 +71,7 @@ pub trait IGraphic<K>: ID<K> + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for cleanup.
-    fn on_hide(&mut self, obj: Option<&dyn std::any::Any>);
+    fn do_hide(&mut self, obj: Option<&dyn std::any::Any>);
 
     ///! Called during periodic update cycles to enable the object to
     ///! perform runtime updates, logic processing, or respond to external changes.
@@ -61,6 +79,6 @@ pub trait IGraphic<K>: ID<K> + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be useful during the update.
-    fn on_update(&mut self, obj: Option<&dyn std::any::Any>);
+    fn do_update(&mut self, obj: Option<&dyn std::any::Any>);
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------
