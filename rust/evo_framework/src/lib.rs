@@ -15,7 +15,7 @@
 //!
 #![cfg_attr(
     all(doc, feature = "doc-uml"),
-    doc = include_str!("../data/evo_framework.svg")
+    doc = include_str!("./../../Documentation/data/evo_framework.svg")
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
@@ -25,6 +25,9 @@ const VERSION: u64 = 2025211521;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 ///mod
 pub mod framework;
+pub use framework::IEvo;
+pub use framework::ID;
+pub use framework::ITime;
 pub use framework::control::i_control::IControl;
 pub use framework::entity::i_entity::IEntity;
 pub use framework::bridge::i_bridge::IBridge;

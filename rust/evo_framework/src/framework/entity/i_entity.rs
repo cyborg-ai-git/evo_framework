@@ -1,13 +1,39 @@
+//#========================================================================================================================================
+//#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
+//#========================================================================================================================================
+#![warn(dead_code)]
+#![warn(missing_docs)]
+// ---------------------------------------------------------------------------------------------------------------------------------------
+//! [cyborgai_app_automation]: v20251191054 ()
+//! ## evo_framework
+//! ### 202512321
+//!
+//! {_DOC_}
+//!
+#![cfg_attr(
+    all(doc, feature = "doc-uml"),
+    doc = include_str!("./../../../../Documentation/data/evo_framework.svg")
+)]
+//!
+//! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
+///! A base trait representing an object-safe entity, commonly used for
+///! serialization, deserialization, and string representation.
+///
+/// This trait combines the functionality of several other traits, such as:
+/// - `ID<K>` to handle unique identifiers.
+/// - `IEvo` for version management.
+/// - `ITime` for time tracking.
+///
+/// Additionally, it provides methods for:
+/// - Serialization and deserialization.
+/// - Converting the object to a human-readable string representation.
+// ---------------------------------------------------------------------------------------------------------------------------------------
 use crate::framework::i_evo::IEvo;
 use std::error::Error;
 use std::fmt::Debug;
 use crate::framework::{ITime, ID};
-
-/// A base trait representing an object-safe entity, commonly used for
-/// serialization, deserialization, and string representation.
+// ---------------------------------------------------------------------------------------------------------------------------------------
 pub trait IEntity<K>: ID<K> + IEvo + ITime {
-
-
     /// Serializes the object into a vector of bytes.
     ///
     /// # Returns
@@ -20,7 +46,7 @@ pub trait IEntity<K>: ID<K> + IEvo + ITime {
     ///
     /// # Arguments
     ///
-    /// - `data_doc` - A slice of bytes representing the serialized object.
+    /// - `data` - A slice of bytes representing the serialized object.
     ///
     /// # Returns
     ///
@@ -32,14 +58,20 @@ pub trait IEntity<K>: ID<K> + IEvo + ITime {
 
     /// Outputs a human-readable string representation of the object.
     ///
-    /// This method has a default implementation that uses the `Debug` trait.
-    /// Implementers can override this method to provide a custom string representation.
+    /// # Returns
+    ///
+    /// A `String` containing the object representation.
+    ///
+    /// ### Default Implementation
+    ///
+    /// This method uses the `Debug` trait by default. Override this method
+    /// to provide a custom representation.
+
     fn to_string(&self) -> String
     where
-        Self: Debug
+        Self: Debug,
     {
         format!("{:?}", self)
     }
-
 }
-
+// ---------------------------------------------------------------------------------------------------------------------------------------

@@ -1,19 +1,62 @@
+//#========================================================================================================================================
+//#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
+//#========================================================================================================================================
+#![warn(dead_code)]
+#![warn(missing_docs)]
+// ---------------------------------------------------------------------------------------------------------------------------------------
+//! [cyborgai_app_automation]: v20251191054 ()
+//! ## evo_framework
+//! ### 202512321
+//!
+//! {_DOC_}
+//!
+#![cfg_attr(
+    all(doc, feature = "doc-uml"),
+    doc = include_str!("./../../../../Documentation/data/evo_framework.svg")
+)]
+//!
+//! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
+
+///! A trait representing the control lifecycle of objects in the Evo framework.
+///!
+///! This trait extends [`IEvo`](crate::framework::i_evo::IEvo) and defines
+///! methods for managing the lifecycle of objects, including initialization
+///! and termination. 
+///!
+///! Types implementing this trait should provide asynchronous implementations
+///! for `on_start` and `on_stop` functions. These functions handle custom 
+///! logic for when an object starts or stops.
+///
+/// # Use Cases
+///
+/// - **Initialization**: Perform operations required to prepare the object before usage.
+/// - **Termination**: Perform cleanup operations when the object is no longer needed.
+///
+// ---------------------------------------------------------------------------------------------------------------------------------------
 use crate::framework::i_evo::IEvo;
-/// Core trait for objects in the Evo framework.
-/// Serves as a blueprint for objects to implement lifecycle methods
-/// such as initialization and termination.
+// ---------------------------------------------------------------------------------------------------------------------------------------
 pub trait IControl: IEvo {
     /// Called when the object starts. This can be used to initialize
     /// or perform logic setup specific to the object.
     ///
-    /// # Arguments
-    /// * `obj` - An optional parameter for passing custom data_doc or context
-    fn on_start(&mut self, obj: Option<&dyn std::any::Any>)  -> Result<(), Box<dyn std::error::Error>> ;
+    /// # Returns
+    ///
+    /// - `Ok(())` if the operation was successful.
+    /// - `Err(Box<dyn std::error::Error>)` if an error occurs during the operation.
+    ///
+    async fn on_start(&mut self) -> Result<(), Box<dyn std::error::Error>>{
+        Ok(())
+    }
 
     /// Called when the object stops. This can be used to clean up
     /// or perform shutdown logic specific to the object.
     ///
-    /// # Arguments
-    /// * `obj` - An optional parameter for passing custom data_doc or context
-    fn on_stop(&mut self, obj: Option<&dyn std::any::Any>)  -> Result<(), Box<dyn std::error::Error>> ;
+    /// # Returns
+    ///
+    /// - `Ok(())` if the operation was successful.
+    /// - `Err(Box<dyn std::error::Error>)` if an error occurs during the operation.
+    async fn on_stop(&mut self) -> Result<(), Box<dyn std::error::Error>>{
+        Ok(())
+    }
 }
+// ---------------------------------------------------------------------------------------------------------------------------------------
