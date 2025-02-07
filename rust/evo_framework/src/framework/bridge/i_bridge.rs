@@ -29,6 +29,7 @@
 use crate::framework::ID;
 use std::sync::{Arc, Mutex};
 use std::error::Error;
+use crate::ITime;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 pub type OnConnected<K> = Arc<Mutex<Option<Box<dyn Fn(K) + Send + Sync>>>>;
@@ -61,7 +62,7 @@ pub type OnMessage<K> = Arc<Mutex<Option<Box<dyn Fn(K, Vec<u8>) + Send + Sync>>>
 /// * `K` - The type of the connection identifier.
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
-pub trait IBridge<K>: ID<K> {
+pub trait IBridge<K>: ID<K> + ITime {
     /// Sets the callback for when the bridge is connected.
     ///
     /// # Arguments

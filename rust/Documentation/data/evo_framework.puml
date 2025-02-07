@@ -85,6 +85,7 @@ ITime <|-- IEntity
 
 IEvo <|-- IBridge
 ID <|-- IBridge
+ITime <|-- IBridge
 
 IEvo <|-- IMemory
 
