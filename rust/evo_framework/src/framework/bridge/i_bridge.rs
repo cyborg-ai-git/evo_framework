@@ -32,71 +32,88 @@ use std::error::Error;
 use crate::ITime;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
-pub type OnConnected<K> = Arc<Mutex<Option<Box<dyn Fn(K) + Send + Sync>>>>;
+pub type EventOnConnected<K> = Arc<Mutex<Option<Box<dyn Fn(K) + Send + Sync>>>>;
 
 /// Type alias for the callback invoked when a connection is disconnected.
 ///
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
-pub type OnDisconnected<K> = Arc<Mutex<Option<Box<dyn Fn(K) + Send + Sync>>>>;
+pub type EventOnDisconnected<K> = Arc<Mutex<Option<Box<dyn Fn(K) + Send + Sync>>>>;
 
 /// Type alias for the callback invoked when an error occurs.
 ///
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
-pub type OnError<K> = Arc<Mutex<Option<Box<dyn Fn(K, Box<dyn Error>) + Send + Sync>>>>;
+pub type EventOnError<K> = Arc<Mutex<Option<Box<dyn Fn(K, Box<dyn Error>) + Send + Sync>>>>;
 
 /// Type alias for the callback invoked when a message is received.
 ///
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
-pub type OnMessage<K> = Arc<Mutex<Option<Box<dyn Fn(K, Vec<u8>) + Send + Sync>>>>;
+pub type EventOnMessage<K> = Arc<Mutex<Option<Box<dyn Fn(K, Vec<u8>) + Send + Sync>>>>;
 
-/// Trait for bridging components in the Evo framework.
+/// Trait for managing bridge components within the Evo framework.
 ///
-/// This trait is responsible for setting handlers for various lifecycle events 
-/// (such as connection, disconnection, errors, and message reception) and 
-/// defining the connection and disconnection behavior.
+/// This trait provides methods for configuring event handlers related to the connection lifecycle
+/// (such as connection establishment, disconnection, error handling, and message reception)
+/// and for defining connection-related operations.
 ///
 /// # Type Parameters
-/// * `K` - The type of the connection identifier.
-
-// ---------------------------------------------------------------------------------------------------------------------------------------
+/// * `K` - The type representing the connection identifier.
 pub trait IBridge<K>: ID<K> + ITime {
-    /// Sets the callback for when the bridge is connected.
+    /// Sets the callback to be executed when a connection is established.
     ///
     /// # Arguments
-    /// * `callback` - An `OnConnected` callback to be invoked on connection.
-    fn set_on_connected(&mut self, callback: OnConnected<K>);
+    /// * `callback` - The `EventOnConnected` callback to be invoked upon establishing a connection.
+    fn set_event_on_connected(&mut self, callback: EventOnConnected<K>);
 
-    /// Sets the callback for when the bridge is disconnected.
+    /// Sets the callback to be executed when a connection is terminated.
     ///
     /// # Arguments
-    /// * `callback` - An `OnDisconnected` callback to be invoked on disconnection.
-    fn set_on_disconnected(&mut self, callback: OnDisconnected<K>);
+    /// * `callback` - The `EventOnDisconnected` callback to be invoked upon disconnection.
+    fn set_event_on_disconnected(&mut self, callback: EventOnDisconnected<K>);
 
-    /// Sets the callback for when an error occurs.
+    /// Sets the callback to handle errors during the bridge operation.
     ///
     /// # Arguments
-    /// * `callback` - An `OnError` callback to handle the error event.
-    fn set_on_error(&mut self, callback: OnError<K>);
+    /// * `callback` - The `EventOnError` callback to handle error events.
+    fn set_event_on_error(&mut self, callback: EventOnError<K>);
 
-    /// Sets the callback for when a message is received.
+    /// Sets the callback to process incoming messages.
     ///
     /// # Arguments
-    /// * `callback` - An `OnMessage` callback to process incoming messages.
-    fn set_on_message(&mut self, callback: OnMessage<K>);
+    /// * `callback` - The `EventOnMessage` callback to handle received messages.
+    fn set_event_on_message(&mut self, callback: EventOnMessage<K>);
 
-    /// Called to initiate a new connection.
+    /// Initiates a new connection.
     ///
     /// # Returns
-    /// * A `Result` indicating success or the error that occurred.
-    async fn do_connect(&mut self) -> Result<(), Box<dyn std::error::Error>>;
+    /// * `Result<(), Box<dyn std::error::Error>>` - `Ok` if the connection is successfully initiated,
+    ///   or an `Err` containing the error encountered.
+    async fn do_connect(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+        Ok(())
+    }
 
-    /// Called to terminate an active connection.
+    /// Terminates an active connection.
     ///
     /// # Returns
-    /// * A `Result` indicating success or the error that occurred.
-    async fn do_disconnect(&mut self) -> Result<(), Box<dyn std::error::Error>>;
+    /// * `Result<(), Box<dyn std::error::Error>>` - `Ok` if the connection is successfully terminated,
+    ///   or an `Err` containing the error encountered.
+    async fn do_disconnect(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+        Ok(())
+    }
+
+    /// Sends data to a specified connection identifier.
+    ///
+    /// # Arguments
+    /// * `id_peer_to` - The identifier of the connection to send data to.
+    /// * `data` - A reference to a byte slice containing the data to be sent.
+    ///
+    /// # Returns
+    /// * `Result<(), Box<dyn std::error::Error>>` - `Ok` if the data is successfully sent,
+    ///   or an `Err` containing the error encountered.
+    async fn do_send(&mut self, id_peer_to: K, data: &[u8]) -> Result<(), Box<dyn std::error::Error>> {
+        Ok(())
+    }
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------
