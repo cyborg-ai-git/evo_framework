@@ -17,7 +17,7 @@ pub mod utility;
 ///mod
 pub mod bridge;
 ///mod
-pub mod graphic;
+pub mod gui;
 pub mod i_query;
 
 pub use i_evo::*;
@@ -28,5 +28,5 @@ pub use i_time::*;
 pub use control::*;
 pub use entity::*;
 pub use foundation::*;
-pub use graphic::*;
+pub use gui::*;
 pub use utility::*;
