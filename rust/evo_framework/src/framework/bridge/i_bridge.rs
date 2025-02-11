@@ -27,30 +27,30 @@
 /// * `K` - The type of the connection identifier.
 // ---------------------------------------------------------------------------------------------------------------------------------------
 use crate::framework::ID;
-use std::sync::{Arc, Mutex};
-use std::error::Error;
 use crate::ITime;
+use std::error::Error;
+use std::sync::{Arc, Mutex};
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
-pub type EventOnConnected<K> = Arc<Mutex<Option<Box<dyn Fn(K) + Send + Sync>>>>;
+pub type EventOnConnected<K> = Arc<dyn Fn(K) + Send + Sync>;
 
 /// Type alias for the callback invoked when a connection is disconnected.
 ///
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
-pub type EventOnDisconnected<K> = Arc<Mutex<Option<Box<dyn Fn(K) + Send + Sync>>>>;
+pub type EventOnDisconnected<K> = Arc<dyn Fn(K) + Send + Sync>;
 
 /// Type alias for the callback invoked when an error occurs.
 ///
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
-pub type EventOnError<K> = Arc<Mutex<Option<Box<dyn Fn(K, Box<dyn Error>) + Send + Sync>>>>;
+pub type EventOnError<K> = Arc<dyn Fn(K, Box<dyn Error>) + Send + Sync>;
 
 /// Type alias for the callback invoked when a message is received.
 ///
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
-pub type EventOnMessage<K> = Arc<Mutex<Option<Box<dyn Fn(K, Vec<u8>) + Send + Sync>>>>;
+pub type EventOnMessage<K> = Arc<dyn Fn(K, Vec<u8>) + Send + Sync>;
 
 /// Trait for managing bridge components within the Evo framework.
 ///
@@ -112,7 +112,11 @@ pub trait IBridge<K>: ID<K> + ITime {
     /// # Returns
     /// * `Result<(), Box<dyn std::error::Error>>` - `Ok` if the data is successfully sent,
     ///   or an `Err` containing the error encountered.
-    async fn do_send(&mut self, id_peer_to: K, data: &[u8]) -> Result<(), Box<dyn std::error::Error>> {
+    async fn do_send(
+        &mut self,
+        id_peer_to: K,
+        data: &[u8],
+    ) -> Result<(), Box<dyn std::error::Error>> {
         Ok(())
     }
 }
