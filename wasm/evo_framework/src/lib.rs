@@ -1,0 +1,36 @@
+//#========================================================================================================================================
+//#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
+//#========================================================================================================================================
+#![warn(dead_code)]
+#![warn(missing_docs)]
+// ---------------------------------------------------------------------------------------------------------------------------------------
+
+#![doc(html_logo_url = "https://avatars.githubusercontent.com/u/129898917?v=4")]
+#![doc(html_no_source)]
+//! [cyborgai_app_automation]: v20251191054 ()
+//! ## evo_framework
+//! ### 202512321
+//!
+//! {_DOC_}
+//!
+#![cfg_attr(
+    all(doc, feature = "doc-uml"),
+    doc = include_str!("./../../Documentation/data/evo_framework.svg")
+)]
+//!
+//! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+const VERSION: u64 = 2025211521;
+// ---------------------------------------------------------------------------------------------------------------------------------------
+///mod
+pub mod framework;
+pub use framework::IEvo;
+pub use framework::ID;
+pub use framework::ITime;
+pub use framework::control::i_control::IControl;
+//pub use framework::entity::i_entity::IEntity;
+pub use framework::bridge::i_bridge::IBridge;
+//pub use framework::i_query::IQuery;
+//pub use framework::foundation::i_foundation::IFoundation;
+// ---------------------------------------------------------------------------------------------------------------------------------------

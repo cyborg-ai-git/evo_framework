@@ -1,0 +1,36 @@
+#========================================================================================================================================
+#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
+#========================================================================================================================================
+
+#----------------------------------------------------------------------------------------------------------------------------------------
+[package]
+name = "evo_framework_wasm"
+version = "2025.2.51300"
+
+description = "Evo(lution) framework: A powerful framework designed for ai"
+readme = "README.md"
+license-file  = "LICENSE.txt"
+repository = "https://github.com/cyborg-ai-git/evo_framework-rust"
+homepage = "https://github.com/cyborg-ai-git"
+documentation = "https://github.com/cyborg-ai-git/evo_framework-rust"
+keywords = [ "framework", "simulations", "ai"]
+categories = [ "algorithms", "wasm", "games", "data-structures"]
+authors = ["CyborgAI <cyborgai.mail@gmail.com>"]
+edition = "2021"
+#----------------------------------------------------------------------------------------------------------------------------------------
+[features]
+doc-uml = []
+#----------------------------------------------------------------------------------------------------------------------------------------
+[dependencies]
+js-sys = "0.3.77"
+wasm-bindgen = { version = "0.2.100", features = ["serde-serialize"] }
+
+[dependencies.web-sys]
+version = "0.3.47"
+#----------------------------------------------------------------------------------------------------------------------------------------
+[dev-dependencies]
+wasm-bindgen-test = "0.3.50"
+#----------------------------------------------------------------------------------------------------------------------------------------
+[profile.release]
+opt-level = "s"
+#----------------------------------------------------------------------------------------------------------------------------------------

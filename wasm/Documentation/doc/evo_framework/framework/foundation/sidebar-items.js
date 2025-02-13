@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["i_foundation","i_query"]};
