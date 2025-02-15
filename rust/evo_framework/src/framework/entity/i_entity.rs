@@ -54,9 +54,7 @@ pub trait IEntity: IEvo + ID + ITime {
     ///
     /// - `Ok(Self)` if deserialization is successful.
     /// - `Err(Box<dyn Error>)` if deserialization fails.
-    fn from_bytes(data: &[u8]) -> Result<Self, Box<dyn Error>>
-    where
-        Self: Sized;
+    fn from_bytes(data: &[u8]) -> Result<Self, Box<dyn Error>> where Self: Sized;
 
     /// Outputs a human-readable string representation of the object.
     ///
@@ -70,6 +68,7 @@ pub trait IEntity: IEvo + ID + ITime {
     /// to provide a custom representation.
 
     fn to_string(&self) -> String;
-    fn as_any(&self) -> &dyn Any;
+    fn as_any(&self) -> &dyn Any ;
+
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------
