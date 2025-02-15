@@ -35,7 +35,7 @@ use crate::framework::i_entity::IEntity;
 
 /// The `IQuery` trait allows the querying of entities based on specific conditions.
 /// It is a flexible mechanism for filtering entities in a collection.
-pub trait IQuery<K, V: IEntity<K>> {
+pub trait IQuery<K, V: IEntity> {
     /// Determines whether the given key-value pair satisfies the query criteria.
     ///
     /// # Arguments

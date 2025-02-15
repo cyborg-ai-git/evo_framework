@@ -16,6 +16,9 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
+
+use std::fmt;
+
 /// A trait representing a generic entity with a unique identifier.
 ///
 /// This trait provides methods to retrieve and set the identifier of an entity. 
@@ -25,21 +28,24 @@
 ///
 /// * `K` - The type of the unique identifier.
 // ---------------------------------------------------------------------------------------------------------------------------------------
-pub trait ID<K> {
+pub trait ID
+{
+    type KType:  std::cmp::Eq + std::hash::Hash + Clone + fmt::Debug + 'static;
+
     /// Get the unique identifier of the entity.
     ///
     /// # Returns
     ///
-    /// A value of type `K` that represents the unique identifier.
+    /// A value of type `KType` that represents the unique identifier.
 
-    fn get_id(&self) -> K;
+    fn get_id(&self) -> Self::KType;
 
     /// Set the unique identifier of the entity.
     ///
     /// # Parameters
     ///
-    /// * `id` - A value of type `K` representing the new unique identifier to be set.
+    /// * `id` - A value of type `KType` representing the new unique identifier to be set.
 
-    fn set_id(&mut self, id: K);
+    fn set_id(&mut self, id: Self::KType);
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------

@@ -53,10 +53,9 @@ pub trait IFoundation {
     /// * `V`: Type of the entity, which must implement `IEntity<K>`,
     ///   as well as `Clone` and `Debug`.
 
-    fn do_set<K, V>(&mut self, entity: V)
+    fn do_set<V>(&mut self, entity: V)
     where
-        K: std::cmp::Eq + std::hash::Hash + Clone + fmt::Debug,
-        V: IEntity<K> + Clone + fmt::Debug;
+        V: IEntity + Clone + fmt::Debug;
 
     /// Sets an entity with a specified ID in the foundation.
     ///
@@ -71,7 +70,7 @@ pub trait IFoundation {
     fn do_set_with_id<K, V>(&mut self, id: K, entity: V)
     where
         K: std::cmp::Eq + std::hash::Hash + Clone + fmt::Debug,
-        V: IEntity<K> + Clone + fmt::Debug;
+        V: IEntity + Clone + fmt::Debug;
 
     /// Retrieves an entity from the foundation by its ID.
     ///
@@ -89,7 +88,7 @@ pub trait IFoundation {
     fn do_get<K, V>(&self, id: &K) -> Option<V>
     where
         K: std::cmp::Eq + std::hash::Hash + Clone + fmt::Debug,
-        V: IEntity<K> + Clone + fmt::Debug;
+        V: IEntity + Clone + fmt::Debug;
 
     /// Runs a query on the foundation and retrieves matching entities.
     ///
@@ -109,9 +108,8 @@ pub trait IFoundation {
 
     fn do_query<K, V, Q>(&self, query: &Q) -> Vec<V>
     where
-        K: std::cmp::Eq + std::hash::Hash + Clone + fmt::Debug,
-        V: IEntity<K> + Clone + fmt::Debug,
-        Q: IQuery<K, V>;
+        V: IEntity+ Clone + fmt::Debug,
+        Q: IQuery<K,V>;
 
     /// Deletes an entity from the foundation by its ID.
     ///
@@ -125,6 +123,6 @@ pub trait IFoundation {
     fn do_del<K, V>(&mut self, id: &K)
     where
         K: Eq + Hash + Clone + Debug,
-        V: IEntity<K> + Clone + Debug;
+        V: IEntity + Clone + Debug;
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------

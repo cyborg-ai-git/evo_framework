@@ -16,6 +16,8 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
+
+use std::any::Any;
 ///! A base trait representing an object-safe entity, commonly used for
 ///! serialization, deserialization, and string representation.
 ///
@@ -33,7 +35,7 @@ use std::error::Error;
 use std::fmt::Debug;
 use crate::framework::{ITime, ID};
 // ---------------------------------------------------------------------------------------------------------------------------------------
-pub trait IEntity<K>: ID<K> + IEvo + ITime {
+pub trait IEntity: IEvo + ID + ITime {
     /// Serializes the object into a vector of bytes.
     ///
     /// # Returns
@@ -67,11 +69,7 @@ pub trait IEntity<K>: ID<K> + IEvo + ITime {
     /// This method uses the `Debug` trait by default. Override this method
     /// to provide a custom representation.
 
-    fn to_string(&self) -> String
-    where
-        Self: Debug,
-    {
-        format!("{:?}", self)
-    }
+    fn to_string(&self) -> String;
+    fn as_any(&self) -> &dyn Any;
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------

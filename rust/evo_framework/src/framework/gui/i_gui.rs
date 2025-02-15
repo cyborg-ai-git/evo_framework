@@ -27,7 +27,7 @@
 ///! and `IEvo` traits.
 ///! 
 ///! # Associated Traits
-///! - [`ID<K>`]: Used for managing unique identifiers of the graphical object.
+///! - [`ID`]: Used for managing unique identifiers of the graphical object.
 ///! - [`IEvo`]: Provides versioning and other Evo-specific functionalities for
 ///!   the graphical object.
 
@@ -37,7 +37,7 @@
 // ---------------------------------------------------------------------------------------------------------------------------------------
 use crate::framework::{i_evo::IEvo, ID};
 // ---------------------------------------------------------------------------------------------------------------------------------------
-pub trait IGui<K>: ID<K> + IEvo {
+pub trait IGui<K>: ID + IEvo {
 
     ///! Invoked when the object becomes visible or active within the graphics system.
     ///! This method is typically used to handle initialization tasks or set up

@@ -19,6 +19,7 @@ pub mod bridge;
 ///mod
 pub mod gui;
 pub mod i_query;
+mod memory;
 
 pub use i_evo::*;
 pub use i_id::*;
@@ -30,3 +31,5 @@ pub use entity::*;
 pub use foundation::*;
 pub use gui::*;
 pub use utility::*;
+
+pub use memory::*;

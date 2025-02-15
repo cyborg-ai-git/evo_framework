@@ -60,7 +60,7 @@ pub type EventOnMessage<K> = Arc<dyn Fn(K, Vec<u8>) + Send + Sync>;
 ///
 /// # Type Parameters
 /// * `K` - The type representing the connection identifier.
-pub trait IBridge<K>: ID<K> + ITime {
+pub trait IBridge<K>: ID + ITime {
     /// Sets the callback to be executed when a connection is established.
     ///
     /// # Arguments
