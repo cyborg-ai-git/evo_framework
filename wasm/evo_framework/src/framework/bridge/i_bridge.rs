@@ -2,7 +2,7 @@
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
 #![warn(dead_code)]
-#![warn(missing_docs)]
+#![warn(unused_attributes)]
 // ---------------------------------------------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
@@ -29,9 +29,8 @@
 
 use crate::framework::ID;
 use crate::ITime;
-use std::error::Error;
-use std::sync::{Arc, Mutex};
-use wasm_bindgen::{JsError, JsValue};
+use std::sync::Arc;
+use wasm_bindgen::JsValue;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 /// Type alias for the callback invoked when a connection is established.
@@ -93,7 +92,7 @@ pub trait IBridgeEvent<K, KEvent> {
     ///
     /// # Arguments
     /// * `key` - A reference key used to identify the event handler to be removed.
-    fn remove_event_on_connected(&mut self, key: KEvent);
+    fn remove_event_on_connected(&mut self, _key: KEvent);
 
     /// Adds a handler for the message received event.
     ///
@@ -113,7 +112,7 @@ pub trait IBridgeEvent<K, KEvent> {
     ///
     /// # Arguments
     /// * `key` - A unique identifier corresponding to the registered handler to be removed.
-    fn remove_event_on_message(&mut self, key: KEvent);
+    fn remove_event_on_message(&mut self, _key: KEvent);
 
     /// Adds a handler for the connection disconnected event.
     ///
@@ -133,7 +132,7 @@ pub trait IBridgeEvent<K, KEvent> {
     ///
     /// # Arguments
     /// * `key` - The reference to the event handler being removed.
-    fn remove_event_on_disconnected(&mut self, key: KEvent);
+    fn remove_event_on_disconnected(&mut self, _key: KEvent);
 
     /// Adds a handler for the error event.
     ///
@@ -153,7 +152,7 @@ pub trait IBridgeEvent<K, KEvent> {
     ///
     /// # Arguments
     /// * `key` - The unique identifier of the handler to be removed.
-    fn remove_event_on_error(&mut self, key: KEvent);
+    fn remove_event_on_error(&mut self, _key: KEvent);
 }
 
 /// Trait for managing the lifecycle and operations of a bridge within the Evo framework.
@@ -198,8 +197,8 @@ pub trait IBridge<K, KEvent>: ID<K> + ITime + IBridgeEvent<K, KEvent> {
     ///   otherwise returns an `Err` with the error encountered.
     async fn do_send(
         &mut self,
-        id_peer_to: K,
-        data: &[u8],
+        _id_peer_to: K,
+        _data: &[u8],
     ) -> Result<(), JsValue> {
         Ok(())
     }

@@ -22,7 +22,7 @@ use std::any::Any;
 ///! serialization, deserialization, and string representation.
 ///
 /// This trait combines the functionality of several other traits, such as:
-/// - `ID<K>` to handle unique identifiers.
+/// - `ID` to handle unique identifiers.
 /// - `IEvo` for version management.
 /// - `ITime` for time tracking.
 ///
@@ -66,8 +66,30 @@ pub trait IEntity: IEvo + ID + ITime {
     ///
     /// This method uses the `Debug` trait by default. Override this method
     /// to provide a custom representation.
-
     fn to_string(&self) -> String;
+
+
+    /// Converts the object into a type-erased reference.
+    ///
+    /// # Returns
+    ///
+    /// A reference to the object as a dynamic `Any` trait, which enables 
+    /// dynamic downcasting and runtime type information retrieval.
+    ///
+    /// # Details
+    ///
+    /// This method is particularly useful in scenarios where multiple 
+    /// different types need to be stored or passed around in a type-erased
+    /// fashion. The returned value can then be downcast using the `Any`
+    /// trait to retrieve the original type, if known.
+    ///
+    /// ### Caveats
+    ///
+    /// - This method does not guarantee the success of downcasting; you must
+    ///   ensure that the type you downcast to matches the original type of
+    ///   the object.
+    /// - This method is typically used with reflection-like patterns 
+    ///   or type inspections in highly dynamic use cases.
     fn as_any(&self) -> &dyn Any ;
 
 }
