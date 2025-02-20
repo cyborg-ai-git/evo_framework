@@ -33,37 +33,41 @@ use std::sync::Arc;
 use wasm_bindgen::JsValue;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
-/// Type alias for the callback invoked when a connection is established.
+/// Type alias for the thread-safe callback invoked when a connection is established.
 ///
 /// Represents a function pointer that is called when a connection is successfully established.
+/// Requires `Send + Sync` for thread safety.
 ///
 /// # Type Parameters
-/// * `K` - The type of the connection identifier.
-pub type EventOnConnected<K> = Arc<dyn Fn(K)>;
+/// * `K` - The type of the connection identifier (must implement `Send + Sync`)
+pub type EventOnConnected<K> = Arc<dyn Fn(K) + Send + Sync + 'static>;
 
-/// Type alias for the callback invoked when a connection is disconnected.
+/// Type alias for the thread-safe callback invoked when a connection is disconnected.
 ///
 /// Represents a function pointer that is executed when a connection is gracefully disconnected.
+/// Requires `Send + Sync` for thread safety.
 ///
 /// # Type Parameters
-/// * `K` - The type of the connection identifier.
-pub type EventOnDisconnected<K> = Arc<dyn Fn(K)>;
+/// * `K` - The type of the connection identifier (must implement `Send + Sync`)
+pub type EventOnDisconnected<K> = Arc<dyn Fn(K) + Send + Sync + 'static>;
 
-/// Type alias for the callback invoked when an error occurs.
+/// Type alias for the thread-safe callback invoked when an error occurs.
 ///
 /// Represents a function pointer that is executed when an error arises while managing a connection.
+/// Requires `Send + Sync` for thread safety.
 ///
 /// # Type Parameters
-/// * `K` - The type of the connection identifier.
-pub type EventOnError<K> = Arc<dyn Fn(K, JsValue)>;
+/// * `K` - The type of the connection identifier (must implement `Send + Sync`)
+pub type EventOnError<K> = Arc<dyn Fn(K, JsValue) + Send + Sync + 'static>;
 
-/// Type alias for the callback invoked when a message is received.
+/// Type alias for the thread-safe callback invoked when a message is received.
 ///
 /// Represents a function pointer that is called upon receiving a message in the framework.
+/// Requires `Send + Sync` for thread safety.
 ///
 /// # Type Parameters
-/// * `K` - The type of the connection identifier.
-pub type EventOnMessage<K> = Arc<dyn Fn(K, Vec<u8>)>;
+/// * `K` - The type of the connection identifier (must implement `Send + Sync`)
+pub type EventOnMessage<K> = Arc<dyn Fn(K, Vec<u8>) + Send + Sync + 'static>;
 
 /// Trait for managing bridge components within the Evo framework.
 ///
@@ -71,9 +75,13 @@ pub type EventOnMessage<K> = Arc<dyn Fn(K, Vec<u8>)>;
 /// such as `on_connected`, `on_message`, `on_disconnected`, or `on_error`.
 ///
 /// # Type Parameters
-/// * `K` - The type of the connection identifier.
-/// * `KEvent` - The type representing the key for event handlers.
-pub trait IBridgeEvent<K, KEvent> {
+/// * `K` - The type of the connection identifier (must implement `Send + Sync`)
+/// * `KEvent` - The type representing the key for event handlers (must implement `Send + Sync`)
+pub trait IBridgeEvent<K, KEvent>
+where
+    K: Send + Sync + 'static,
+    KEvent: Send + Sync + 'static,
+{
     /// Adds a handler for the connection established event.
     ///
     /// This handler is executed when a connection is successfully established.
@@ -92,7 +100,7 @@ pub trait IBridgeEvent<K, KEvent> {
     ///
     /// # Arguments
     /// * `key` - A reference key used to identify the event handler to be removed.
-    fn remove_event_on_connected(&mut self, _key: KEvent);
+    fn remove_event_on_connected(&mut self, key: KEvent);
 
     /// Adds a handler for the message received event.
     ///
@@ -112,7 +120,7 @@ pub trait IBridgeEvent<K, KEvent> {
     ///
     /// # Arguments
     /// * `key` - A unique identifier corresponding to the registered handler to be removed.
-    fn remove_event_on_message(&mut self, _key: KEvent);
+    fn remove_event_on_message(&mut self, key: KEvent);
 
     /// Adds a handler for the connection disconnected event.
     ///
@@ -132,7 +140,7 @@ pub trait IBridgeEvent<K, KEvent> {
     ///
     /// # Arguments
     /// * `key` - The reference to the event handler being removed.
-    fn remove_event_on_disconnected(&mut self, _key: KEvent);
+    fn remove_event_on_disconnected(&mut self, key: KEvent);
 
     /// Adds a handler for the error event.
     ///
@@ -152,7 +160,7 @@ pub trait IBridgeEvent<K, KEvent> {
     ///
     /// # Arguments
     /// * `key` - The unique identifier of the handler to be removed.
-    fn remove_event_on_error(&mut self, _key: KEvent);
+    fn remove_event_on_error(&mut self, key: KEvent);
 }
 
 /// Trait for managing the lifecycle and operations of a bridge within the Evo framework.
@@ -161,9 +169,13 @@ pub trait IBridgeEvent<K, KEvent> {
 /// for initializing, terminating, and interacting with connections.
 ///
 /// # Type Parameters
-/// * `K` - The type representing the connection identifier.
-/// * `KEvent` - The type representing the event handler key.
-pub trait IBridge<K, KEvent>: ID<K> + ITime + IBridgeEvent<K, KEvent> {
+/// * `K` - The type representing the connection identifier (must implement `Send + Sync`)
+/// * `KEvent` - The type representing the event handler key (must implement `Send + Sync`)
+pub trait IBridge<K, KEvent>: ID<K> + ITime + IBridgeEvent<K, KEvent>
+where
+    K: Send + Sync + 'static,
+    KEvent: Send + Sync + 'static,
+{
     /// Initiates a new connection.
     ///
     /// This function is responsible for establishing a new connection.

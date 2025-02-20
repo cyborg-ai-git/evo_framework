@@ -40,7 +40,7 @@ use std::fmt;
 use std::fmt::Debug;
 use std::hash::Hash;
 use std::sync::Arc;
-
+use crate::TypeDefaultID;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 ///
@@ -94,9 +94,9 @@ use std::sync::Arc;
 ///
 /// For more detailed information, refer to the documentation of each method.
 
-pub trait IMemory<K, V>
+pub trait IMemory< V>
 where
-    K: std::cmp::Eq + std::hash::Hash + Clone + fmt::Debug,
+
     V: IEntity + Clone + fmt::Debug,
 {
     /// Inserts or updates an entity in the collection.
@@ -112,7 +112,7 @@ where
     ///
     /// * `id` - The unique identifier of the entity.
     /// * `entity` - An `Arc`-wrapped instance of the entity to be added or updated.
-    fn do_set_with_id(&mut self, id: K, entity: Arc<V>);
+    fn do_set_with_id(&mut self, id: TypeDefaultID, entity: Arc<V>);
 
     /// Retrieves an entity from the collection based on its identifier.
     ///
@@ -123,7 +123,7 @@ where
     /// # Returns
     ///
     /// * `Option<&Arc<V>>` - A reference to the `Arc`-wrapped entity if found, otherwise `None`.
-    fn do_get(&self, id: &K) -> Option<&Arc<V>>;
+    fn do_get(&self, id: &TypeDefaultID) -> Option<&Arc<V>>;
 
     /// Queries the collection for entities matching the specified query.
     ///
@@ -136,14 +136,14 @@ where
     /// * `Vec<&Arc<V>>` - A list of references to `Arc`-wrapped entities that match the query criteria.
     fn do_query<Q>(&self, query: &Q) -> Vec<&Arc<V>>
     where
-        Q: IQuery<K, V>;
+        Q: IQuery< V>;
 
     /// Deletes an entity from the collection based on its identifier.
     ///
     /// # Parameters
     ///
     /// * `id` - A reference to the unique identifier of the entity to be deleted.
-    fn do_del(&mut self, id: &K);
+    fn do_del(&mut self, id: &TypeDefaultID);
 
     /// Clears the collection, removing all entities.
     fn do_clear(&mut self);

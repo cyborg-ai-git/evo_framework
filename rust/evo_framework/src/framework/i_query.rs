@@ -32,10 +32,11 @@
 ///! * `V` - The type of the value, which must implement the `IEntity<K>` trait.
 // ---------------------------------------------------------------------------------------------------------------------------------------
 use crate::framework::i_entity::IEntity;
+use crate::TypeDefaultID;
 
 /// The `IQuery` trait allows the querying of entities based on specific conditions.
 /// It is a flexible mechanism for filtering entities in a collection.
-pub trait IQuery<K, V: IEntity> {
+pub trait IQuery<V: IEntity> {
     /// Determines whether the given key-value pair satisfies the query criteria.
     ///
     /// # Arguments
@@ -47,6 +48,6 @@ pub trait IQuery<K, V: IEntity> {
     ///
     /// * `true` if the key-value pair matches the query criteria.
     /// * `false` otherwise.
-    fn matches(&self, key: &K, value: &V) -> bool;
+    fn matches(&self, key: &TypeDefaultID, value: &V) -> bool;
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------

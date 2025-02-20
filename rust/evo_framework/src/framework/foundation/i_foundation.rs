@@ -106,10 +106,10 @@ pub trait IFoundation {
     /// * `Q`: Type of the query, which must implement the `IQuery` trait.
     /// * Other type parameters are the same as [`do_set`].
 
-    fn do_query<K, V, Q>(&self, query: &Q) -> Vec<V>
+    fn do_query<V, Q>(&self, query: &Q) -> Vec<V>
     where
         V: IEntity+ Clone + fmt::Debug,
-        Q: IQuery<K,V>;
+        Q: IQuery<V>;
 
     /// Deletes an entity from the foundation by its ID.
     ///

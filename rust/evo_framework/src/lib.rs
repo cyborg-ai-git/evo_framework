@@ -26,6 +26,7 @@ const VERSION: u64 = 2025211521;
 ///mod
 pub mod framework;
 pub use framework::IEvo;
+pub use framework::i_id::TypeDefaultID;
 pub use framework::ID;
 pub use framework::ITime;
 pub use framework::control::i_control::IControl;

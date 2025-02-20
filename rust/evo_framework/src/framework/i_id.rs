@@ -27,18 +27,19 @@ use std::fmt;
 /// # Type Parameters
 ///
 /// * `K` - The type of the unique identifier.
+pub type TypeDefaultID = [u8; 32];
 // ---------------------------------------------------------------------------------------------------------------------------------------
 pub trait ID
 {
-    type KType:  std::cmp::Eq + std::hash::Hash + Clone + fmt::Debug + 'static;
 
+   // type KType:  std::cmp::Eq + std::hash::Hash + Clone + fmt::Debug + 'static;
     /// Get the unique identifier of the entity.
     ///
     /// # Returns
     ///
     /// A value of type `KType` that represents the unique identifier.
 
-    fn get_id(&self) -> Self::KType;
+    fn get_id(&self) -> TypeDefaultID;
 
     /// Set the unique identifier of the entity.
     ///
@@ -46,6 +47,6 @@ pub trait ID
     ///
     /// * `id` - A value of type `KType` representing the new unique identifier to be set.
 
-    fn set_id(&mut self, id: Self::KType);
+    fn set_id(&mut self, id: TypeDefaultID);
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------
