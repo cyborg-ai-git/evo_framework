@@ -1,35 +1,24 @@
 ///mod
-pub mod i_evo;
+pub (crate) mod i_evo;
 ///mod
-pub mod i_id;
+pub (crate) mod i_id;
 
 ///mod
-pub mod i_time;
+pub (crate) mod i_time;
 
 ///mod
-pub mod control;
+pub (crate) mod control;
 ///mod
-pub mod entity;
+pub (crate) mod entity;
 ///mod
-pub mod foundation;
+pub (crate) mod foundation;
 ///mod
-pub mod utility;
+pub (crate) mod utility;
 ///mod
-pub mod bridge;
+pub (crate) mod bridge;
 ///mod
-pub mod gui;
-pub mod i_query;
-mod memory;
-
-pub use i_evo::*;
-pub use i_id::*;
-pub use i_time::*;
-
-//use bridge::*;
-pub use control::*;
-pub use entity::*;
-pub use foundation::*;
-pub use gui::*;
-pub use utility::*;
-
-pub use memory::*;
+pub (crate) mod gui;
+///mod
+pub (crate) mod i_query;
+///mod
+pub (crate) mod memory;

@@ -1,8 +1,7 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-#![warn(dead_code)]
-#![warn(missing_docs)]
+
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 #![doc(html_logo_url = "https://avatars.githubusercontent.com/u/129898917?v=4")]
@@ -24,14 +23,17 @@
 const VERSION: u64 = 2025211521;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 ///mod
-pub mod framework;
-pub use framework::IEvo;
+mod framework;
+pub use framework::i_evo::IEvo;
 pub use framework::i_id::TypeDefaultID;
-pub use framework::ID;
-pub use framework::ITime;
+pub use framework::i_id::ID;
+pub use framework::i_time::ITime;
 pub use framework::control::i_control::IControl;
 pub use framework::entity::i_entity::IEntity;
 pub use framework::bridge::i_bridge::IBridge;
 pub use framework::i_query::IQuery;
+pub use framework::memory::i_memory::IMemory;
+pub use framework::gui::i_gui::IGui;
 pub use framework::foundation::i_foundation::IFoundation;
+pub use framework::utility::iutility::IUtility;
 // ---------------------------------------------------------------------------------------------------------------------------------------

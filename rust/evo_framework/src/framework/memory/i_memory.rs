@@ -1,8 +1,7 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-#![warn(dead_code)]
-#![warn(missing_docs)]
+
 // ---------------------------------------------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
@@ -37,8 +36,6 @@ use std::error::Error;
 use crate::framework::entity::i_entity::IEntity;
 use crate::framework::i_query::IQuery;
 use std::fmt;
-use std::fmt::Debug;
-use std::hash::Hash;
 use std::sync::Arc;
 use crate::TypeDefaultID;
 // ---------------------------------------------------------------------------------------------------------------------------------------

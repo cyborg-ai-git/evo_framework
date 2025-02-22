@@ -1,8 +1,7 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-#![warn(dead_code)]
-#![warn(missing_docs)]
+
 // ---------------------------------------------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
@@ -16,9 +15,6 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
-
-use std::fmt;
-
 /// A trait representing a generic entity with a unique identifier.
 ///
 /// This trait provides methods to retrieve and set the identifier of an entity. 
@@ -29,6 +25,12 @@ use std::fmt;
 /// * `K` - The type of the unique identifier.
 pub type TypeDefaultID = [u8; 32];
 // ---------------------------------------------------------------------------------------------------------------------------------------
+
+/// A trait that represents a unique identifier functionality for an entity.
+///
+/// This trait provides methods to retrieve and assign a unique identifier
+/// to an entity. The identifier uses a fixed-length array of 32 bytes
+/// ([u8; 32]) as the default type.
 pub trait ID
 {
 

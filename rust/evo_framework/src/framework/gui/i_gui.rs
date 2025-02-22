@@ -1,8 +1,7 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-#![warn(dead_code)]
-#![warn(missing_docs)]
+
 // ---------------------------------------------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
@@ -16,6 +15,7 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
+
 
 ///! A core trait for graphical objects in the Evo framework.
 ///! 
@@ -35,7 +35,9 @@
 ///! The `on_view`, `on_hide`, and `on_update` methods are designed as callbacks 
 ///! that the Evo framework will invoke during the object's lifecycle events.
 // ---------------------------------------------------------------------------------------------------------------------------------------
-use crate::framework::{i_evo::IEvo, ID};
+use crate::framework::i_evo::IEvo;
+use crate::framework::i_id::ID;
+
 // ---------------------------------------------------------------------------------------------------------------------------------------
 pub trait IGui<K>: ID + IEvo {
 

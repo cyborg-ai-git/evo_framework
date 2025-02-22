@@ -1,8 +1,7 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-#![warn(dead_code)]
-#![warn(missing_docs)]
+
 // ---------------------------------------------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
@@ -35,6 +34,28 @@
 // ---------------------------------------------------------------------------------------------------------------------------------------
 use crate::framework::i_evo::IEvo;
 // ---------------------------------------------------------------------------------------------------------------------------------------
+
+/// The `IControl` trait represents the lifecycle control of objects within the Evo framework.
+///
+/// It extends the [`IEvo`](crate::framework::i_evo::IEvo) trait and provides asynchronous methods
+/// for handling object-specific initialization and termination logic.
+///
+/// # Methods
+///
+/// - `on_start`: Invoked when the object starts. Allows the execution of initialization routines 
+///   or custom logic to prepare the object for use.
+/// - `on_stop`: Invoked when the object stops. Facilitates cleanup operations or other termination logic.
+///
+/// # Errors
+///
+/// Both `on_start` and `on_stop` methods return:
+///
+/// - `Ok(())` upon success.
+/// - `Err(Box<dyn std::error::Error>)` if errors occur during the operation.
+///
+/// Implementers of this trait should ensure thread-safety and idempotence for repeated calls to `on_start`
+
+#[allow(async_fn_in_trait)]
 pub trait IControl: IEvo {
     /// Called when the object starts. This can be used to initialize
     /// or perform logic setup specific to the object.

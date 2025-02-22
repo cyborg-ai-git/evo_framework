@@ -1,14 +1,10 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-#![warn(dead_code)]
-#![warn(missing_docs)]
+
 // ---------------------------------------------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
-//! ## evo_framework
-//! ### 202512321
-//!
-//! {_DOC_}
+//! ## IBridge
 //!
 #![cfg_attr(
     all(doc, feature = "doc-uml"),
@@ -26,10 +22,10 @@
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
 // ---------------------------------------------------------------------------------------------------------------------------------------
-use crate::framework::ID;
-use crate::ITime;
 use std::error::Error;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc};
+use crate::framework::i_id::ID;
+use crate::framework::i_time::ITime;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 pub type EventOnConnected<K> = Arc<dyn Fn(K) + Send + Sync>;
@@ -60,6 +56,8 @@ pub type EventOnMessage<K> = Arc<dyn Fn(K, Vec<u8>) + Send + Sync>;
 ///
 /// # Type Parameters
 /// * `K` - The type representing the connection identifier.
+///
+#[allow(async_fn_in_trait)]
 pub trait IBridge<K>: ID + ITime {
     /// Sets the callback to be executed when a connection is established.
     ///
@@ -114,8 +112,8 @@ pub trait IBridge<K>: ID + ITime {
     ///   or an `Err` containing the error encountered.
     async fn do_send(
         &mut self,
-        id_peer_to: K,
-        data: &[u8],
+        _id_peer_to: K,
+        _data: &[u8],
     ) -> Result<(), Box<dyn std::error::Error>> {
         Ok(())
     }

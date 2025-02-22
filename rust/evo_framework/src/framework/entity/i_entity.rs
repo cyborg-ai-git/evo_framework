@@ -1,8 +1,7 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-#![warn(dead_code)]
-#![warn(missing_docs)]
+
 // ---------------------------------------------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
@@ -30,10 +29,12 @@ use std::any::Any;
 /// - Serialization and deserialization.
 /// - Converting the object to a human-readable string representation.
 // ---------------------------------------------------------------------------------------------------------------------------------------
-use crate::framework::i_evo::IEvo;
+
 use std::error::Error;
-use std::fmt::Debug;
-use crate::framework::{ITime, ID};
+use crate::framework::i_evo::IEvo;
+use crate::framework::i_id::ID;
+use crate::framework::i_time::ITime;
+
 // ---------------------------------------------------------------------------------------------------------------------------------------
 pub trait IEntity: IEvo + ID + ITime {
     /// Serializes the object into a vector of bytes.
