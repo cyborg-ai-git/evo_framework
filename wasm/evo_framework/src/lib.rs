@@ -24,13 +24,13 @@
 const VERSION: u64 = 2025211521;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 ///mod
-pub mod framework;
-pub use framework::IEvo;
-pub use framework::ID;
-pub use framework::ITime;
+mod framework;
+pub use evo_framework::{IEvo, ID, TypeDefaultID, ITime, IEntity, IQuery, IMemory, IGui, IUtility} ;
+
 pub use framework::control::i_control::IControl;
-//pub use framework::entity::i_entity::IEntity;
 pub use framework::bridge::i_bridge::IBridge;
-//pub use framework::i_query::IQuery;
-//pub use framework::foundation::i_foundation::IFoundation;
+pub use framework::bridge::i_bridge_event;
+/*
+
+ */
 // ---------------------------------------------------------------------------------------------------------------------------------------

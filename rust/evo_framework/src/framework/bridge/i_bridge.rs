@@ -22,31 +22,14 @@
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
 // ---------------------------------------------------------------------------------------------------------------------------------------
-use std::error::Error;
-use std::sync::{Arc};
+#[allow(dead_code)]
+#[allow(unused_imports)]
+pub type CallbackOnConnected<K> = Box<dyn Fn(K) + Send + Sync>;
+use crate::framework::bridge::i_bridge_event::IBridgeEvent;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
-pub type EventOnConnected<K> = Arc<dyn Fn(K) + Send + Sync>;
-
-/// Type alias for the callback invoked when a connection is disconnected.
-///
-/// # Type Parameters
-/// * `K` - The type of the connection identifier.
-pub type EventOnDisconnected<K> = Arc<dyn Fn(K) + Send + Sync>;
-
-/// Type alias for the callback invoked when an error occurs.
-///
-/// # Type Parameters
-/// * `K` - The type of the connection identifier.
-pub type EventOnError<K> = Arc<dyn Fn(K, Box<dyn Error>) + Send + Sync>;
-
-/// Type alias for the callback invoked when a message is received.
-///
-/// # Type Parameters
-/// * `K` - The type of the connection identifier.
-pub type EventOnMessage<K> = Arc<dyn Fn(K, Vec<u8>) + Send + Sync>;
 
 /// Trait for managing bridge components within the Evo framework.
 ///
@@ -58,31 +41,7 @@ pub type EventOnMessage<K> = Arc<dyn Fn(K, Vec<u8>) + Send + Sync>;
 /// * `K` - The type representing the connection identifier.
 ///
 #[allow(async_fn_in_trait)]
-pub trait IBridge<K>: ID + ITime {
-    /// Sets the callback to be executed when a connection is established.
-    ///
-    /// # Arguments
-    /// * `callback` - The `EventOnConnected` callback to be invoked upon establishing a connection.
-    fn set_event_on_connected(&mut self, callback: EventOnConnected<K>);
-
-    /// Sets the callback to be executed when a connection is terminated.
-    ///
-    /// # Arguments
-    /// * `callback` - The `EventOnDisconnected` callback to be invoked upon disconnection.
-    fn set_event_on_disconnected(&mut self, callback: EventOnDisconnected<K>);
-
-    /// Sets the callback to handle errors during the bridge operation.
-    ///
-    /// # Arguments
-    /// * `callback` - The `EventOnError` callback to handle error events.
-    fn set_event_on_error(&mut self, callback: EventOnError<K>);
-
-    /// Sets the callback to process incoming messages.
-    ///
-    /// # Arguments
-    /// * `callback` - The `EventOnMessage` callback to handle received messages.
-    fn set_event_on_message(&mut self, callback: EventOnMessage<K>);
-
+pub trait IBridge<K>: ID + ITime + IBridgeEvent<K> {
     /// Initiates a new connection.
     ///
     /// # Returns

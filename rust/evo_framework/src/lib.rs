@@ -23,17 +23,17 @@
 const VERSION: u64 = 2025211521;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 ///mod
-mod framework;
+pub mod framework;
 pub use framework::i_evo::IEvo;
 pub use framework::i_id::TypeDefaultID;
 pub use framework::i_id::ID;
 pub use framework::i_time::ITime;
 pub use framework::control::i_control::IControl;
 pub use framework::entity::i_entity::IEntity;
-pub use framework::bridge::i_bridge::IBridge;
 pub use framework::i_query::IQuery;
 pub use framework::memory::i_memory::IMemory;
 pub use framework::gui::i_gui::IGui;
-pub use framework::foundation::i_foundation::IFoundation;
 pub use framework::utility::iutility::IUtility;
+pub use framework::bridge::i_bridge::IBridge;
+pub use framework::bridge::i_bridge_event;
 // ---------------------------------------------------------------------------------------------------------------------------------------

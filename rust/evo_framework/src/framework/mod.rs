@@ -7,15 +7,14 @@ pub (crate) mod i_id;
 pub (crate) mod i_time;
 
 ///mod
-pub (crate) mod control;
+pub  mod control;
 ///mod
 pub (crate) mod entity;
 ///mod
-pub (crate) mod foundation;
 ///mod
 pub (crate) mod utility;
 ///mod
-pub (crate) mod bridge;
+pub mod bridge;
 ///mod
 pub (crate) mod gui;
 ///mod

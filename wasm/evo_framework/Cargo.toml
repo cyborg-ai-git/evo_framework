@@ -22,11 +22,11 @@ edition = "2021"
 doc-uml = []
 #----------------------------------------------------------------------------------------------------------------------------------------
 [dependencies]
-js-sys = "0.3.77"
-wasm-bindgen = { version = "0.2.100", features = ["serde-serialize"] }
+evo_framework = { version = "2025.2.51300", path = "/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/rust/evo_framework" }
+wasm-bindgen = { version = "0.2.100" }
 
 [dependencies.web-sys]
-version = "0.3.47"
+version = "0.3.77"
 #----------------------------------------------------------------------------------------------------------------------------------------
 [dev-dependencies]
 wasm-bindgen-test = "0.3.50"
