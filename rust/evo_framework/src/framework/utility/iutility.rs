@@ -22,6 +22,7 @@
 ///! This is particularly useful for objects requiring custom setup logic 
 ///! or additional context at the beginning of their lifecycle.
 // ---------------------------------------------------------------------------------------------------------------------------------------
+#[allow(async_fn_in_trait)]
 pub trait IUtility {
     /// Called when the object starts. This can be used to initialize
     /// or perform logic setup specific to the object.
@@ -32,6 +33,6 @@ pub trait IUtility {
     /// via the optional `obj` argument, which can be used to pass user-defined
     /// data or configurations for specific tasks.
 
-    fn do_init(&mut self);
+    async fn do_init(&mut self) -> Result<(), Box<dyn std::error::Error>>;
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------
