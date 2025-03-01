@@ -17,7 +17,7 @@
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 /// A trait representing a generic entity with a unique identifier.
 ///
-/// This trait provides methods to retrieve and set the identifier of an entity. 
+/// This trait provides methods to retrieve and set the identifier of an entity.
 /// The identifier can be of any type that implements the generic type parameter `K`.
 
 /// # Type Parameters
@@ -31,10 +31,8 @@ pub type TypeDefaultID = [u8; 32];
 /// This trait provides methods to retrieve and assign a unique identifier
 /// to an entity. The identifier uses a fixed-length array of 32 bytes
 /// ([u8; 32]) as the default type.
-pub trait ID
-{
-
-   // type KType:  std::cmp::Eq + std::hash::Hash + Clone + fmt::Debug + 'static;
+pub trait ID {
+    // type KType:  std::cmp::Eq + std::hash::Hash + Clone + fmt::Debug + 'static;
     /// Get the unique identifier of the entity.
     ///
     /// # Returns

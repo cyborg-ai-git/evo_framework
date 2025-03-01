@@ -16,7 +16,6 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
-use std::error::Error;
 ///! This trait represents core foundational operations within the Evo namespace.
 ///! It provides methods to set, retrieve, query, and delete entities in a collection.
 ///! Designed to work with generics, allowing flexibility in the types used for
@@ -35,9 +34,10 @@ use std::error::Error;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 use crate::framework::entity::i_entity::IEntity;
 use crate::framework::i_query::IQuery;
+use crate::TypeDefaultID;
+use std::error::Error;
 use std::fmt;
 use std::sync::Arc;
-use crate::TypeDefaultID;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 ///
@@ -91,9 +91,8 @@ use crate::TypeDefaultID;
 ///
 /// For more detailed information, refer to the documentation of each method.
 
-pub trait IMemory< V>
+pub trait IMemory<V>
 where
-
     V: IEntity + Clone + fmt::Debug,
 {
     /// Inserts or updates an entity in the collection.
@@ -133,7 +132,7 @@ where
     /// * `Vec<&Arc<V>>` - A list of references to `Arc`-wrapped entities that match the query criteria.
     fn do_query<Q>(&self, query: &Q) -> Vec<&Arc<V>>
     where
-        Q: IQuery< V>;
+        Q: IQuery<V>;
 
     /// Deletes an entity from the collection based on its identifier.
     ///

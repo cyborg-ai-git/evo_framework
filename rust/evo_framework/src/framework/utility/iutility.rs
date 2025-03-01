@@ -15,14 +15,17 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
+// ---------------------------------------------------------------------------------------------------------------------------------------
+use async_trait::async_trait;
+// ---------------------------------------------------------------------------------------------------------------------------------------
 ///! Core trait for objects in the Evo framework.
 ///!
-///! The `IUtility` trait provides a structure for implementing lifecycle methods 
-///! and ensuring a standardized initialization process for objects. 
-///! This is particularly useful for objects requiring custom setup logic 
+///! The `IUtility` trait provides a structure for implementing lifecycle methods
+///! and ensuring a standardized initialization process for objects.
+///! This is particularly useful for objects requiring custom setup logic
 ///! or additional context at the beginning of their lifecycle.
 // ---------------------------------------------------------------------------------------------------------------------------------------
-#[allow(async_fn_in_trait)]
+#[async_trait]
 pub trait IUtility {
     /// Called when the object starts. This can be used to initialize
     /// or perform logic setup specific to the object.

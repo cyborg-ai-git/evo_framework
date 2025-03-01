@@ -16,6 +16,9 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
+use crate::framework::i_evo::IEvo;
+use crate::framework::i_id::ID;
+use crate::framework::i_time::ITime;
 use std::any::Any;
 ///! A base trait representing an object-safe entity, commonly used for
 ///! serialization, deserialization, and string representation.
@@ -29,13 +32,11 @@ use std::any::Any;
 /// - Serialization and deserialization.
 /// - Converting the object to a human-readable string representation.
 // ---------------------------------------------------------------------------------------------------------------------------------------
-
 use std::error::Error;
-use crate::framework::i_evo::IEvo;
-use crate::framework::i_id::ID;
-use crate::framework::i_time::ITime;
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
+
+///IEntity
 pub trait IEntity: IEvo + ID + ITime {
     /// Serializes the object into a vector of bytes.
     ///
@@ -55,7 +56,9 @@ pub trait IEntity: IEvo + ID + ITime {
     ///
     /// - `Ok(Self)` if deserialization is successful.
     /// - `Err(Box<dyn Error>)` if deserialization fails.
-    fn from_bytes(data: &[u8]) -> Result<Self, Box<dyn Error>> where Self: Sized;
+    fn from_bytes(data: &[u8]) -> Result<Self, Box<dyn Error>>
+    where
+        Self: Sized;
 
     /// Outputs a human-readable string representation of the object.
     ///
@@ -69,17 +72,16 @@ pub trait IEntity: IEvo + ID + ITime {
     /// to provide a custom representation.
     fn to_string(&self) -> String;
 
-
     /// Converts the object into a type-erased reference.
     ///
     /// # Returns
     ///
-    /// A reference to the object as a dynamic `Any` trait, which enables 
+    /// A reference to the object as a dynamic `Any` trait, which enables
     /// dynamic downcasting and runtime type information retrieval.
     ///
     /// # Details
     ///
-    /// This method is particularly useful in scenarios where multiple 
+    /// This method is particularly useful in scenarios where multiple
     /// different types need to be stored or passed around in a type-erased
     /// fashion. The returned value can then be downcast using the `Any`
     /// trait to retrieve the original type, if known.
@@ -89,9 +91,8 @@ pub trait IEntity: IEvo + ID + ITime {
     /// - This method does not guarantee the success of downcasting; you must
     ///   ensure that the type you downcast to matches the original type of
     ///   the object.
-    /// - This method is typically used with reflection-like patterns 
+    /// - This method is typically used with reflection-like patterns
     ///   or type inspections in highly dynamic use cases.
-    fn as_any(&self) -> &dyn Any ;
-
+    fn as_any(&self) -> &dyn Any;
 }
 // ---------------------------------------------------------------------------------------------------------------------------------------

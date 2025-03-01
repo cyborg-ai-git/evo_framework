@@ -20,10 +20,10 @@
 ///!
 ///! This trait extends [`IEvo`](crate::framework::i_evo::IEvo) and defines
 ///! methods for managing the lifecycle of objects, including initialization
-///! and termination. 
+///! and termination.
 ///!
 ///! Types implementing this trait should provide asynchronous implementations
-///! for `on_start` and `on_stop` functions. These functions handle custom 
+///! for `on_start` and `on_stop` functions. These functions handle custom
 ///! logic for when an object starts or stops.
 ///
 /// # Use Cases
@@ -42,7 +42,7 @@ use crate::framework::i_evo::IEvo;
 ///
 /// # Methods
 ///
-/// - `on_start`: Invoked when the object starts. Allows the execution of initialization routines 
+/// - `on_start`: Invoked when the object starts. Allows the execution of initialization routines
 ///   or custom logic to prepare the object for use.
 /// - `on_stop`: Invoked when the object stops. Facilitates cleanup operations or other termination logic.
 ///
@@ -54,8 +54,8 @@ use crate::framework::i_evo::IEvo;
 /// - `Err(Box<dyn std::error::Error>)` if errors occur during the operation.
 ///
 /// Implementers of this trait should ensure thread-safety and idempotence for repeated calls to `on_start`
-
-#[allow(async_fn_in_trait)]
+use async_trait::async_trait;
+#[async_trait]
 pub trait IControl: IEvo {
     /// Called when the object starts. This can be used to initialize
     /// or perform logic setup specific to the object.
@@ -65,7 +65,7 @@ pub trait IControl: IEvo {
     /// - `Ok(())` if the operation was successful.
     /// - `Err(Box<dyn std::error::Error>)` if an error occurs during the operation.
     ///
-    async fn on_start(&mut self) -> Result<(), Box<dyn std::error::Error>>{
+    async fn on_start(&mut self) -> Result<(), Box<dyn std::error::Error>> {
         Ok(())
     }
 
@@ -76,7 +76,7 @@ pub trait IControl: IEvo {
     ///
     /// - `Ok(())` if the operation was successful.
     /// - `Err(Box<dyn std::error::Error>)` if an error occurs during the operation.
-    async fn on_stop(&mut self) -> Result<(), Box<dyn std::error::Error>>{
+    async fn on_stop(&mut self) -> Result<(), Box<dyn std::error::Error>> {
         Ok(())
     }
 }

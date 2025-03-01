@@ -30,7 +30,7 @@ use std::sync::Arc;
 
 /// TypeDefaultBridgeEvent
 #[allow(dead_code)]
-pub type TypeDefaultBridgeEvent = [u8;32];
+pub type TypeDefaultBridgeEvent = [u8; 32];
 
 /// Type alias for the callback invoked when a connection is disconnected.
 ///

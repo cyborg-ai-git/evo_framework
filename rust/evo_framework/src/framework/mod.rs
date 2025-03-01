@@ -1,23 +1,23 @@
 ///mod
-pub (crate) mod i_evo;
+pub(crate) mod i_evo;
 ///mod
-pub (crate) mod i_id;
+pub(crate) mod i_id;
 
 ///mod
-pub (crate) mod i_time;
+pub(crate) mod i_time;
 
-///mod
-pub  mod control;
-///mod
-pub (crate) mod entity;
-///mod
-///mod
-pub (crate) mod utility;
 ///mod
 pub mod bridge;
 ///mod
-pub (crate) mod gui;
+pub mod control;
 ///mod
-pub (crate) mod i_query;
+pub(crate) mod entity;
 ///mod
-pub (crate) mod memory;
+pub(crate) mod gui;
+///mod
+pub(crate) mod i_query;
+///mod
+pub(crate) mod memory;
+///mod
+///mod
+pub(crate) mod utility;

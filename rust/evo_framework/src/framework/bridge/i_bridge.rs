@@ -30,7 +30,6 @@ use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
-
 /// Trait for managing bridge components within the Evo framework.
 ///
 /// This trait provides methods for configuring event handlers related to the connection lifecycle

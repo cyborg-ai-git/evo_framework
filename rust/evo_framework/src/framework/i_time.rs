@@ -17,7 +17,7 @@
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 ///! The `ITime` trait provides an interface for managing time-related information in a structured and standardized way.
 ///!
-///! Types that implement this trait can store a time value and provide methods to retrieve or update it. 
+///! Types that implement this trait can store a time value and provide methods to retrieve or update it.
 ///! This is useful for entities that require a concept of time, such as temporal events or time-stamped entries.
 // ---------------------------------------------------------------------------------------------------------------------------------------
 pub trait ITime {
