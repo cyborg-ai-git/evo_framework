@@ -67,13 +67,13 @@ pub trait IBridgeEvent<K>: ID + ITime {
     ///
     /// # Returns
     /// * `KEvent` - A key used to reference the added event handler.
-    fn add_event_on_connected(&mut self, handler: EventOnConnected<K>) -> K;
+    fn add_event_on_connected(&mut self, handler: EventOnConnected<K>) -> u64;
 
     /// Removes a handler for the connection established event.
     ///
     /// # Arguments
     /// * `key` - A reference key used to identify the event handler to be removed.
-    fn remove_event_on_connected(&mut self, key: K);
+    fn remove_event_on_connected(&mut self, key:u64);
 
     /// Adds a handler for the message received event.
     ///
@@ -84,13 +84,13 @@ pub trait IBridgeEvent<K>: ID + ITime {
     ///
     /// # Returns
     /// * `KEvent` - A reference to the added event handler.
-    fn add_event_on_message(&mut self, handler: EventOnMessage<K>) -> K;
+    fn add_event_on_message(&mut self, handler: EventOnMessage<K>) ->u64;
 
     /// Removes a handler for the message received event.
     ///
     /// # Arguments
     /// * `key` - A unique identifier corresponding to the registered handler to be removed.
-    fn remove_event_on_message(&mut self, key: K);
+    fn remove_event_on_message(&mut self, key: u64);
 
     /// Adds a handler for the connection disconnected event.
     ///
@@ -101,13 +101,13 @@ pub trait IBridgeEvent<K>: ID + ITime {
     ///
     /// # Returns
     /// * `KEvent` - A key associated with the specific event handler.
-    fn add_event_on_disconnected(&mut self, handler: EventOnDisconnected<K>) -> K;
+    fn add_event_on_disconnected(&mut self, handler: EventOnDisconnected<K>) ->u64;
 
     /// Removes a handler for the connection disconnected event.
     ///
     /// # Arguments
     /// * `key` - The reference to the event handler being removed.
-    fn remove_event_on_disconnected(&mut self, key: K);
+    fn remove_event_on_disconnected(&mut self, key: u64);
 
     /// Adds a handler for the error event.
     ///
@@ -118,11 +118,11 @@ pub trait IBridgeEvent<K>: ID + ITime {
     ///
     /// # Returns
     /// * `KEvent` - A reference key for the registered event handler.
-    fn add_event_on_error(&mut self, handler: EventOnError<K>) -> K;
+    fn add_event_on_error(&mut self, handler: EventOnError<K>) ->u64;
 
     /// Removes a handler for the error event.
     ///
     /// # Arguments
     /// * `key` - The unique identifier of the handler to be removed.
-    fn remove_event_on_error(&mut self, key: K);
+    fn remove_event_on_error(&mut self, key: u64);
 }

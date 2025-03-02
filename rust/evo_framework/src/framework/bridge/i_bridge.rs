@@ -40,7 +40,7 @@ use crate::framework::i_time::ITime;
 /// * `K` - The type representing the connection identifier.
 ///
 #[allow(async_fn_in_trait)]
-pub trait IBridge<K>: ID + ITime + IBridgeEvent<K> {
+pub trait IBridge<K>: ID + IBridgeEvent<K> {
     /// Initiates a new connection.
     ///
     /// # Returns
