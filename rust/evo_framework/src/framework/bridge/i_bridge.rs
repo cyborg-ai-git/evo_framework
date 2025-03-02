@@ -24,10 +24,11 @@
 // ---------------------------------------------------------------------------------------------------------------------------------------
 #[allow(dead_code)]
 #[allow(unused_imports)]
-pub type CallbackOnConnected<K> = Box<dyn Fn(K) + Send + Sync>;
+
 use crate::framework::bridge::i_bridge_event::IBridgeEvent;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
+use crate::TypeDefaultID;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 /// Trait for managing bridge components within the Evo framework.
@@ -40,7 +41,7 @@ use crate::framework::i_time::ITime;
 /// * `K` - The type representing the connection identifier.
 ///
 #[allow(async_fn_in_trait)]
-pub trait IBridge<K>: ID + IBridgeEvent<K> {
+pub trait IBridge: ID + IBridgeEvent {
     /// Initiates a new connection.
     ///
     /// # Returns
@@ -70,7 +71,7 @@ pub trait IBridge<K>: ID + IBridgeEvent<K> {
     ///   or an `Err` containing the error encountered.
     async fn do_send(
         &mut self,
-        _id_peer_to: K,
+        _id_peer_to: TypeDefaultID,
         _data: &[u8],
     ) -> Result<(), Box<dyn std::error::Error>> {
         Ok(())
