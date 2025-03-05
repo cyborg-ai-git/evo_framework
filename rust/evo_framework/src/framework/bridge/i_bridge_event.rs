@@ -32,19 +32,22 @@ use std::sync::Arc;
 pub type TypeBridgeEvent = [u8; 32];
 
 /// Represents a unique key for identifying bridge events, defined as a ULONG.
+pub type TypeBridgeIdPeer = [u8; 32];
+
+/// Represents a unique key for identifying bridge events, defined as a ULONG.
 pub type TypeBridgeEventKey = u64;
 
 /// Type alias for the callback invoked when a connection is established.
-pub type EventOnConnected = Arc<dyn Fn(TypeBridgeEvent) + Send + Sync>;
+pub type EventBridgeOnConnected = Arc<dyn Fn(TypeBridgeIdPeer) + Send + Sync>;
 
 /// Type alias for the callback invoked when a connection is disconnected.
-pub type EventOnDisconnected = Arc<dyn Fn(TypeBridgeEvent) + Send + Sync>;
+pub type EventBridgeOnDisconnected = Arc<dyn Fn(TypeBridgeIdPeer) + Send + Sync>;
 
 /// Type alias for the callback invoked when an error occurs.
-pub type EventOnError = Arc<dyn Fn(TypeBridgeEvent, Box<dyn Error>) + Send + Sync>;
+pub type EventBridgeOnError = Arc<dyn Fn(TypeBridgeIdPeer, Box<dyn Error>) + Send + Sync>;
 
 /// Type alias for the callback invoked when a message is received.
-pub type EventOnMessage = Arc<dyn Fn(TypeBridgeEvent, Vec<u8>) + Send + Sync>;
+pub type EventBridgeOnMessage = Arc<dyn Fn(TypeBridgeIdPeer, Vec<u8>) + Send + Sync>;
 
 /// IBridgeEvent event section
 pub trait IBridgeEvent {
@@ -57,7 +60,7 @@ pub trait IBridgeEvent {
     ///
     /// # Returns
     /// * `key` - A key used to reference the added event handler.
-    fn add_event_on_connected(&mut self, handler: EventOnConnected) -> TypeBridgeEventKey;
+    fn add_event_on_connected(&mut self, handler: EventBridgeOnConnected) -> TypeBridgeEventKey;
 
     /// Removes a handler for the connection established event.
     ///
@@ -74,7 +77,7 @@ pub trait IBridgeEvent {
     ///
     /// # Returns
     /// * `key` - A reference to the added event handler.
-    fn add_event_on_message(&mut self, handler: EventOnMessage) -> TypeBridgeEventKey;
+    fn add_event_on_message(&mut self, handler: EventBridgeOnMessage) -> TypeBridgeEventKey;
 
     /// Removes a handler for the message received event.
     ///
@@ -91,7 +94,7 @@ pub trait IBridgeEvent {
     ///
     /// # Returns
     /// * `key` - A key associated with the specific event handler.
-    fn add_event_on_disconnected(&mut self, handler: EventOnDisconnected) -> TypeBridgeEventKey;
+    fn add_event_on_disconnected(&mut self, handler: EventBridgeOnDisconnected) -> TypeBridgeEventKey;
 
     /// Removes a handler for the connection disconnected event.
     ///
@@ -108,7 +111,7 @@ pub trait IBridgeEvent {
     ///
     /// # Returns
     /// * `key` - A reference key for the registered event handler.
-    fn add_event_on_error(&mut self, handler: EventOnError) -> TypeBridgeEventKey;
+    fn add_event_on_error(&mut self, handler: EventBridgeOnError) -> TypeBridgeEventKey;
 
     /// Removes a handler for the error event.
     ///
