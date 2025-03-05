@@ -14,6 +14,8 @@ skinparam BackgroundColor transparent
 !define IFoundationColor #ffa600
 !define IGuiColor #b700ff
 
+ 
+
 ' Define the interfaces with their respective colors
 interface IEvo <<(I, IEvoColor)>> {
     +{static} get_evo_version() : u64
@@ -59,13 +61,7 @@ interface IMemory <<(I, IMemoryColor)>> IMemoryColor {
     + do_del<K, V>(id: &K)
 } 
 
-interface IFoundation <<(I, IFoundationColor)>> IFoundationColor {
-    + do_set<K, V>(entity: V)
-    + do_set_with_id<K, V>(id: K, entity: V)
-    + do_get<K, V>(id: &K) : Option<V>
-    + do_query<K, V, Q>(query: &Q) : Vec<V>
-    + do_del<K, V>(id: &K)
-}
+
 
 interface IGui<K> <<(I, IGuiColor)>> IGuiColor {
     + on_start() : Result<(), Box<dyn Error>>
@@ -76,23 +72,35 @@ interface IGui<K> <<(I, IGuiColor)>> IGuiColor {
 }
 
 
+
 ' Define the relationships between interfaces
-IEvo <|-- IControl
+IEvo <|-- IControl IControlColor
 
-IEvo <|-- IEntity
-ID <|-- IEntity
-ITime <|-- IEntity
+IEvo <|-- IEntity IEntityColor
+ID <|-- IEntity IEntityColor
+ITime <|-- IEntity IEntityColor
 
-IEvo <|-- IBridge
-ID <|-- IBridge
-ITime <|-- IBridge
+IEvo <|-- IBridge IBridgeColor
+ID <|-- IBridge IBridgeColor
 
-IEvo <|-- IMemory
 
-IEvo <|-- IFoundation
+IEvo <|-- IMemory IMemoryColor
 
-IEvo <|-- IGui
-ID <|-- IGui
+
+IEvo <|-- IGui IGuiColor
+ID <|-- IGui IGuiColor
+
+IEvo -down-> ID #transparent
+ID -left-> ITime #transparent
+ID -down-> IControl #transparent
+IMemory -left-> IBridge #transparent
+
+IControl -down-> IGui #transparent
+IEntity -down-> IGui #transparent
+IEntity -down-> IBridge #transparent
+IEntity -up-> IControl #transparent
+IMemory -down-> IGui #transparent
+IBridge -down-> IGui #transparent
 
 
 @enduml
