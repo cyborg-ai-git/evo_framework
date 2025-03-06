@@ -16,17 +16,17 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
-use wasm_bindgen::JsValue;
 use evo_framework::IEvo;
+use wasm_bindgen::JsValue;
 
 ///! A trait representing the control lifecycle of objects in the Evo framework.
 ///!
 ///! This trait extends [`IEvo`](crate::framework::i_evo::IEvo) and defines
 ///! methods for managing the lifecycle of objects, including initialization
-///! and termination. 
+///! and termination.
 ///!
 ///! Types implementing this trait should provide asynchronous implementations
-///! for `on_start` and `on_stop` functions. These functions handle custom 
+///! for `on_start` and `on_stop` functions. These functions handle custom
 ///! logic for when an object starts or stops.
 ///
 /// # Use Cases
@@ -45,7 +45,7 @@ use evo_framework::IEvo;
 ///
 /// # Methods
 ///
-/// - `on_start`: Invoked when the object starts. Allows the execution of initialization routines 
+/// - `on_start`: Invoked when the object starts. Allows the execution of initialization routines
 ///   or custom logic to prepare the object for use.
 /// - `on_stop`: Invoked when the object stops. Facilitates cleanup operations or other termination logic.
 ///
@@ -68,7 +68,7 @@ pub trait IControl: IEvo {
     /// - `Ok(())` if the operation was successful.
     /// - `Err(JsValue)` if an error occurs during the operation.
     ///
-    async fn on_start(&mut self) -> Result<(), JsValue>{
+    async fn on_start(&mut self) -> Result<(), JsValue> {
         Ok(())
     }
 
@@ -79,7 +79,7 @@ pub trait IControl: IEvo {
     ///
     /// - `Ok(())` if the operation was successful.
     /// - `Err(JsValue)` if an error occurs during the operation.
-    async fn on_stop(&mut self) -> Result<(), JsValue>{
+    async fn on_stop(&mut self) -> Result<(), JsValue> {
         Ok(())
     }
 }

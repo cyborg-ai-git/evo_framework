@@ -21,9 +21,7 @@ pub (crate) mod  i_query;
 */
 
 ///mod
-pub (crate) mod  control;
+pub(crate) mod control;
 
 ///mod
-pub (crate) mod bridge;
-
-
+pub(crate) mod bridge;

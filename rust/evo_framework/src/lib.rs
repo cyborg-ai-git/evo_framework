@@ -20,11 +20,13 @@
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
-const VERSION: u64 = 2025211521;
+//Evo framework Evo Version
+pub const VERSION: u64 = 2025211521;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 ///mod
-pub mod framework;
+mod framework;
 pub use framework::bridge::i_bridge::IBridge;
+pub use framework::bridge::i_bridge::TypeBridgeKind;
 pub use framework::bridge::i_bridge_event;
 pub use framework::control::i_control::IControl;
 pub use framework::entity::i_entity::IEntity;

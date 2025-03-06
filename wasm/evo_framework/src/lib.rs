@@ -4,7 +4,6 @@
 #![allow(dead_code)]
 #![allow(missing_docs)]
 // ---------------------------------------------------------------------------------------------------------------------------------------
-
 #![doc(html_logo_url = "https://avatars.githubusercontent.com/u/129898917?v=4")]
 #![doc(html_no_source)]
 //! [cyborgai_app_automation]: v20251191054 ()
@@ -25,12 +24,12 @@ const VERSION: u64 = 2025211521;
 // ---------------------------------------------------------------------------------------------------------------------------------------
 ///mod
 mod framework;
-pub use evo_framework::{IEvo, ID, TypeDefaultID, ITime, IEntity, IQuery, IMemory, IGui, IUtility} ;
+pub use evo_framework::{IEntity, IEvo, IGui, IMemory, IQuery, ITime, IUtility, TypeDefaultID, ID};
 
-pub use framework::control::i_control::IControl;
 pub use framework::bridge::i_bridge::IBridge;
 pub use framework::bridge::i_bridge_event;
+pub use framework::control::i_control::IControl;
 /*
 
- */
+*/
 // ---------------------------------------------------------------------------------------------------------------------------------------

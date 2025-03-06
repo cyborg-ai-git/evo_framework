@@ -13,6 +13,7 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
+use evo_framework::{ITime, ID};
 ///! This module defines the core traits and types for bridging components in the Evo framework.
 ///! Using these traits, developers can handle events such as connection, disconnection, errors
 ///! and message reception. It provides a structured mechanism for managing asynchronous operations and
@@ -25,12 +26,11 @@
 // ---------------------------------------------------------------------------------------------------------------------------------------
 use std::error::Error;
 use std::sync::Arc;
-use evo_framework::{ITime, ID};
 // ---------------------------------------------------------------------------------------------------------------------------------------
 
 /// TypeDefaultBridgeEvent
 #[allow(dead_code)]
-pub type TypeDefaultBridgeEvent = [u8;32];
+pub type TypeDefaultBridgeEvent = [u8; 32];
 
 /// Type alias for the callback invoked when a connection is disconnected.
 ///

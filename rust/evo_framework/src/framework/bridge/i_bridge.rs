@@ -3,6 +3,15 @@
 //#========================================================================================================================================
 
 // ---------------------------------------------------------------------------------------------------------------------------------------
+//! [![github]](https://github.com/dtolnay/async-trait)&ensp;[![crates-io]](https://crates.io/crates/async-trait)&ensp;[![docs-rs]](https://docs.rs/async-trait)
+//!
+//! [github]: https://img.shields.io/badge/github-8da0cb?style=for-the-badge&labelColor=555555&logo=github
+//! [crates-io]: https://img.shields.io/badge/crates.io-fc8d62?style=for-the-badge&labelColor=555555&logo=rust
+//! [docs-rs]: ./../../../../Documentation/data/evo_framework.svg
+//!
+//! <br>
+//!
+//! <h4>Type erasure for async trait methods</h4>
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## IBridge
 //!
@@ -31,7 +40,8 @@ use crate::framework::i_time::ITime;
 use crate::TypeDefaultID;
 use async_trait::async_trait;
 // ---------------------------------------------------------------------------------------------------------------------------------------
-pub type TypeBridge = u32;
+/// EnumBridgeKind
+pub type TypeBridgeKind = u8;
 /// Trait for managing bridge components within the Evo framework.
 ///
 /// This trait provides methods for configuring event handlers related to the connection lifecycle
@@ -42,12 +52,14 @@ pub type TypeBridge = u32;
 /// * `K` - The type representing the connection identifier.
 ///
 #[async_trait]
-pub trait IBridge: ID + IBridgeEvent + Send + Sync{
+pub trait IBridge: ID + IBridgeEvent + Send + Sync {
     /// Provides the type of the bridge as a 32-bit unsigned integer.
     ///
     /// # Returns
     /// * `TypeBridge` - The type of the bridge.
-    fn get_bridge_type()  -> TypeBridge where Self: Sized;
+    fn get_bridge_kind() -> TypeBridgeKind
+    where
+        Self: Sized;
 
     /// Initiates a new connection.
     ///
@@ -58,7 +70,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync{
     /// * `Result<(), Box<dyn std::error::Error>>`:
     ///   - `Ok(())` if the connection was successfully established.
     ///   - `Err(Box<dyn std::error::Error>)` if there is an error during the connection process.
-    async fn do_connect(&mut self) -> Result<(), Box<dyn std::error::Error>>;
+    async fn do_connect(&self) -> Result<(), Box<dyn std::error::Error>>;
 
     /// Terminates an active connection.
     ///
@@ -69,7 +81,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync{
     /// * `Result<(), Box<dyn std::error::Error>>`:
     ///   - `Ok(())` if the disconnection was successful.
     ///   - `Err(Box<dyn std::error::Error>)` if there is an error during the disconnection process.
-    async fn do_disconnect(&mut self) -> Result<(), Box<dyn std::error::Error>>;
+    async fn do_disconnect(&self) -> Result<(), Box<dyn std::error::Error>>;
 
     /// Sends data to a specific connection based on its identifier.
     ///

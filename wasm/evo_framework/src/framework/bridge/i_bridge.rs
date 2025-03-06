@@ -26,11 +26,10 @@
 #[allow(unused_imports)]
 pub type CallbackOnConnected<K> = Box<dyn Fn(K) + Send + Sync>;
 
-use evo_framework::{ITime, ID};
 use crate::framework::bridge::i_bridge_event::IBridgeEvent;
+use evo_framework::{ITime, ID};
 use wasm_bindgen::JsValue;
 // ---------------------------------------------------------------------------------------------------------------------------------------
-
 
 /// Trait for managing bridge components within the Evo framework.
 ///
@@ -70,11 +69,7 @@ pub trait IBridge<K>: ID + ITime + IBridgeEvent<K> {
     /// # Returns
     /// * `Result<(), JSValue>` - `Ok` if the data is successfully sent,
     ///   or an `Err` containing the error encountered.
-    async fn do_send(
-        &mut self,
-        _id_peer_to: K,
-        _data: &[u8],
-    ) -> Result<(), JsValue> {
+    async fn do_send(&mut self, _id_peer_to: K, _data: &[u8]) -> Result<(), JsValue> {
         Ok(())
     }
 }
