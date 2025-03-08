@@ -57,7 +57,20 @@ use crate::framework::i_evo::IEvo;
 use async_trait::async_trait;
 #[async_trait]
 pub trait IControl: IEvo {
-    /// Called when the object starts. This can be used to initialize
+    /// # do_init
+    /// Called when the object init. This can be used to initialize
+    /// or perform logic setup specific to the object.
+    ///
+    /// ## Returns
+    ///
+    /// - `Ok(())` if the operation was successful.
+    /// - `Err(Box<dyn std::error::Error>)` if an error occurs during the operation.
+    ///
+    async fn do_init(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+        Ok(())
+    }
+    /// # on_start
+    /// Called when the object starts.
     /// or perform logic setup specific to the object.
     ///
     /// # Returns
@@ -65,10 +78,11 @@ pub trait IControl: IEvo {
     /// - `Ok(())` if the operation was successful.
     /// - `Err(Box<dyn std::error::Error>)` if an error occurs during the operation.
     ///
-    async fn on_start(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+    async fn do_start(&self) -> Result<(), Box<dyn std::error::Error>> {
         Ok(())
     }
 
+    /// on_stop
     /// Called when the object stops. This can be used to clean up
     /// or perform shutdown logic specific to the object.
     ///
@@ -76,7 +90,7 @@ pub trait IControl: IEvo {
     ///
     /// - `Ok(())` if the operation was successful.
     /// - `Err(Box<dyn std::error::Error>)` if an error occurs during the operation.
-    async fn on_stop(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+    async fn do_stop(&self) -> Result<(), Box<dyn std::error::Error>> {
         Ok(())
     }
 }
