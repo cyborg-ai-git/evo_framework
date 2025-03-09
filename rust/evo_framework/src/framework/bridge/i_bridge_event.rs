@@ -2,7 +2,7 @@
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
 #![allow(dead_code)]
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## IBridge
 //!
@@ -22,7 +22,7 @@
 ///
 /// # Type Parameters
 /// * `key` - The type of the connection identifier.
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 #[allow(dead_code)]
 #[allow(unused_imports)]
 use std::error::Error;
@@ -30,7 +30,8 @@ use std::sync::Arc;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
 use async_trait::async_trait;
-// ---------------------------------------------------------------------------------------------------------------------------------------
+use crate::{EBridgeError, IError};
+//--------------------------------------------------------------------------------------------------
 
 /// Represents a default bridge event, identified by a SHA256.
 pub type TypeBridgeEvent = [u8; 32];
@@ -48,7 +49,7 @@ pub type EventBridgeOnConnected = Arc<dyn Fn(TypeBridgeIdPeer) + Send + Sync>;
 pub type EventBridgeOnDisconnected = Arc<dyn Fn(TypeBridgeIdPeer) + Send + Sync>;
 
 /// Type alias for the callback invoked when an error occurs.
-pub type EventBridgeOnError = Arc<dyn Fn(TypeBridgeIdPeer, Arc<Box<dyn Error>>) + Send + Sync>;
+pub type EventBridgeOnError = Arc<dyn Fn(TypeBridgeIdPeer, Arc<EBridgeError>) + Send + Sync>;
 
 /// Type alias for the callback invoked when a message is received.
 pub type EventBridgeOnMessage = Arc<dyn Fn(TypeBridgeIdPeer, Vec<u8>) + Send + Sync>;

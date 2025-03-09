@@ -2,7 +2,7 @@
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
 
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
 //! ### 202512321
@@ -19,7 +19,7 @@
 ///!
 ///! Types that implement this trait can store a time value and provide methods to retrieve or update it.
 ///! This is useful for entities that require a concept of time, such as temporal events or time-stamped entries.
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 pub trait ITime {
     /// Retrieves the time value associated with the entity.
     ///
@@ -35,4 +35,4 @@ pub trait ITime {
     /// * `time` - A `u64` representing the new time value to set.
     fn set_time(&mut self, time: u64);
 }
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------

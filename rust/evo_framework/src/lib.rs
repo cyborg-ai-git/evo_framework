@@ -2,7 +2,7 @@
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
 
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 
 #![doc(html_logo_url = "https://avatars.githubusercontent.com/u/129898917?v=4")]
 #![doc(html_no_source)]
@@ -19,15 +19,16 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 //Evo framework Evo Version
 pub const VERSION: u64 = 2025211521;
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 ///mod
 mod framework;
 pub use framework::bridge::i_bridge::IBridge;
 pub use framework::bridge::i_bridge::TypeBridgeKind;
 pub use framework::bridge::i_bridge_event;
+pub use framework::bridge::e_bridge_error::EBridgeError;
 pub use framework::control::i_control::IControl;
 pub use framework::entity::i_entity::IEntity;
 pub use framework::gui::i_gui::IGui;
@@ -36,6 +37,8 @@ pub use framework::i_id::TypeDefaultID;
 pub use framework::i_id::ID;
 pub use framework::i_query::IQuery;
 pub use framework::i_time::ITime;
+pub use framework::i_error::IError;
 pub use framework::memory::i_memory::IMemory;
 pub use framework::utility::iutility::IUtility;
-// ---------------------------------------------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------

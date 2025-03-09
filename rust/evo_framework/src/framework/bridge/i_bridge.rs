@@ -2,7 +2,7 @@
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
 
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 //! [![github]](https://github.com/dtolnay/async-trait)&ensp;[![crates-io]](https://crates.io/crates/async-trait)&ensp;[![docs-rs]](https://docs.rs/async-trait)
 //!
 //! [github]: https://img.shields.io/badge/github-8da0cb?style=for-the-badge&labelColor=555555&logo=github
@@ -31,15 +31,16 @@
 ///
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
 #[allow(dead_code)]
 #[allow(unused_imports)]
 use crate::framework::bridge::i_bridge_event::IBridgeEvent;
 use crate::framework::i_id::ID;
-use crate::framework::i_time::ITime;
-use crate::TypeDefaultID;
+use crate::{IError, TypeDefaultID};
 use async_trait::async_trait;
-// ---------------------------------------------------------------------------------------------------------------------------------------
+use crate::framework::bridge::e_bridge_error::EBridgeError;
+
+//--------------------------------------------------------------------------------------------------
 /// EnumBridgeKind
 pub type TypeBridgeKind = u8;
 /// Trait for managing bridge components within the Evo framework.
@@ -67,10 +68,10 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync {
     /// utilizing the IBridge functionality.
     ///
     /// # Returns
-    /// * `Result<(), Box<dyn std::error::Error>>`:
+    /// * `Result<(), Box<dyn IError>>`:
     ///   - `Ok(())` if the connection was successfully established.
-    ///   - `Err(Box<dyn std::error::Error>)` if there is an error during the connection process.
-    async fn do_connect(&self) -> Result<(), Box<dyn std::error::Error>>;
+    ///   - `Err(Box<dyn IError>)` if there is an error during the connection process.
+    async fn do_connect(&self) -> Result<(), EBridgeError>;
 
     /// Terminates an active connection.
     ///
@@ -78,10 +79,10 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync {
     /// established connection.
     ///
     /// # Returns
-    /// * `Result<(), Box<dyn std::error::Error>>`:
+    /// * `Result<(), Box<dyn IError>>`:
     ///   - `Ok(())` if the disconnection was successful.
-    ///   - `Err(Box<dyn std::error::Error>)` if there is an error during the disconnection process.
-    async fn do_disconnect(&self) -> Result<(), Box<dyn std::error::Error>>;
+    ///   - `Err(Box<dyn IError>)` if there is an error during the disconnection process.
+    async fn do_disconnect(&self) -> Result<(),EBridgeError>;
 
     /// Sends data to a specific connection based on its identifier.
     ///
@@ -95,13 +96,13 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync {
     /// * `data` - A reference to a byte slice containing the data to be transmitted.
     ///
     /// # Returns
-    /// * `Result<(), Box<dyn std::error::Error>>`:
+    /// * `Result<(), Box<dyn IError>>`:
     ///   - `Ok(())` if the data was successfully sent.
-    ///   - `Err(Box<dyn std::error::Error>)` if there is an error during the data transmission process.
+    ///   - `Err(Box<dyn IError>)` if there is an error during the data transmission process.
     async fn do_send(
         &self,
         _id_peer_to: &TypeDefaultID,
         _data: &[u8],
-    ) -> Result<(), Box<dyn std::error::Error>>;
+    ) -> Result<(), EBridgeError>;
 }
-// ---------------------------------------------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
