@@ -26,7 +26,7 @@ namespace
     #if !UNITY_EDITOR && (UNITY_IOS || UNITY_WEBGL)
         private const string dllName = "__Internal";
     #else
-        //private const string DDL_NAME = "libevo_package_api";
+        //private const string DDL_NAME = "libevo_core_api";
         private const string DDL_NAME = "/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/a_output_test/evo_package_test_entity-rust/evo_package_test_entity/target/release/libevo_package_test.so";
     #endif
 

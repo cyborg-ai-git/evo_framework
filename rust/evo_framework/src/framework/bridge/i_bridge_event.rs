@@ -26,6 +26,8 @@
 #[allow(dead_code)]
 #[allow(unused_imports)]
 use std::error::Error;
+use std::future::Future;
+use std::pin::Pin;
 use std::sync::Arc;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
@@ -43,16 +45,32 @@ pub type TypeBridgeIdPeer = [u8; 32];
 pub type TypeBridgeEventKey = u64;
 
 /// Type alias for the callback invoked when a connection is established.
-pub type EventBridgeOnConnected = Arc<dyn Fn(TypeBridgeIdPeer) + Send + Sync>;
+pub type EventBridgeOnConnected = Arc<
+    dyn Fn(TypeBridgeIdPeer) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
+    + Send
+    + Sync
+>;
 
 /// Type alias for the callback invoked when a connection is disconnected.
-pub type EventBridgeOnDisconnected = Arc<dyn Fn(TypeBridgeIdPeer) + Send + Sync>;
+pub type EventBridgeOnDisconnected = Arc<
+    dyn Fn(TypeBridgeIdPeer) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
+    + Send
+    + Sync
+>;
 
 /// Type alias for the callback invoked when an error occurs.
-pub type EventBridgeOnError = Arc<dyn Fn(TypeBridgeIdPeer, Arc<EBridgeError>) + Send + Sync>;
+pub type EventBridgeOnError = Arc<
+    dyn Fn(TypeBridgeIdPeer, Arc<EBridgeError>) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
+    + Send
+    + Sync
+>;
 
 /// Type alias for the callback invoked when a message is received.
-pub type EventBridgeOnMessage = Arc<dyn Fn(TypeBridgeIdPeer, Vec<u8>) + Send + Sync>;
+pub type EventBridgeOnMessage = Arc<
+    dyn Fn(TypeBridgeIdPeer, Vec<u8>) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
+    + Send
+    + Sync
+>;
 
 #[async_trait]
 /// IBridgeEvent event section

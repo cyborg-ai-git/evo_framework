@@ -37,7 +37,7 @@ use std::error::Error;
 //--------------------------------------------------------------------------------------------------
 
 ///IEntity
-pub trait IEntity: IEvo + ID + ITime {
+pub trait IEntity: IEvo + ID + ITime + Send + Sync {
     /// Serializes the object into a vector of bytes.
     ///
     /// # Returns
