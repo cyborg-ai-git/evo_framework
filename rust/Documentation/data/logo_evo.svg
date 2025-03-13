@@ -7,14 +7,13 @@
    viewBox="0 0 270.93333 270.93333"
    version="1.1"
    id="svg1"
-   inkscape:version="1.4.1-rc (832c77b156, 2025-02-28)"
+   inkscape:version="1.4.1-rc (d9e8dc1fe0, 2025-03-10)"
    sodipodi:docname="logo_evo.svg"
-   inkscape:export-filename="../291252e3/logo_evo.png"
+   inkscape:export-filename="../9807e3ef/logo_evo.png"
    inkscape:export-xdpi="96"
    inkscape:export-ydpi="96"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <sodipodi:namedview
@@ -27,14 +26,14 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="0.32443235"
-     inkscape:cx="419.19371"
-     inkscape:cy="806.0232"
-     inkscape:window-width="1440"
+     inkscape:zoom="0.63531639"
+     inkscape:cx="776.77832"
+     inkscape:cy="720.11364"
+     inkscape:window-width="2880"
      inkscape:window-height="1731"
-     inkscape:window-x="20"
-     inkscape:window-y="20"
-     inkscape:window-maximized="0"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
      inkscape:current-layer="layer1"
      showgrid="false">
     <inkscape:grid
@@ -53,196 +52,49 @@
        visible="false" />
   </sodipodi:namedview>
   <defs
-     id="defs1">
-    <linearGradient
-       id="linearGradient32"
-       inkscape:collect="always">
-      <stop
-         style="stop-color:#3584e4;stop-opacity:1;"
-         offset="0"
-         id="stop32" />
-      <stop
-         style="stop-color:#3584e4;stop-opacity:0;"
-         offset="1"
-         id="stop33" />
-    </linearGradient>
-    <linearGradient
-       id="linearGradient30"
-       inkscape:collect="always">
-      <stop
-         style="stop-color:#f6d32d;stop-opacity:1;"
-         offset="0"
-         id="stop30" />
-      <stop
-         style="stop-color:#f6d32d;stop-opacity:0;"
-         offset="1"
-         id="stop31" />
-    </linearGradient>
-    <linearGradient
-       id="linearGradient28"
-       inkscape:collect="always">
-      <stop
-         style="stop-color:#55ff55;stop-opacity:1;"
-         offset="0"
-         id="stop28" />
-      <stop
-         style="stop-color:#55ff55;stop-opacity:0;"
-         offset="1"
-         id="stop29" />
-    </linearGradient>
-    <linearGradient
-       id="linearGradient24"
-       inkscape:collect="always">
-      <stop
-         style="stop-color:#e01b24;stop-opacity:1;"
-         offset="0"
-         id="stop24" />
-      <stop
-         style="stop-color:#e01b24;stop-opacity:0;"
-         offset="1"
-         id="stop25" />
-    </linearGradient>
-    <linearGradient
-       id="linearGradient20"
-       inkscape:collect="always">
-      <stop
-         style="stop-color:#c061cb;stop-opacity:1;"
-         offset="0"
-         id="stop20" />
-      <stop
-         style="stop-color:#c061cb;stop-opacity:0;"
-         offset="1"
-         id="stop21" />
-    </linearGradient>
-    <linearGradient
-       inkscape:collect="always"
-       xlink:href="#linearGradient20"
-       id="linearGradient37"
-       gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(2.022348,0,0,2.0327837,-59.509617,-138.19221)"
-       x1="54.424454"
-       y1="98.670654"
-       x2="42.084633"
-       y2="69.548676" />
-    <linearGradient
-       inkscape:collect="always"
-       xlink:href="#linearGradient32"
-       id="linearGradient38"
-       gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(2.022348,0,0,2.0327837,-77.27762,-138.68391)"
-       x1="143.01791"
-       y1="97.334824"
-       x2="157.25084"
-       y2="59.916012" />
-    <linearGradient
-       inkscape:collect="always"
-       xlink:href="#linearGradient30"
-       id="linearGradient39"
-       gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(2.022348,0,0,2.0327837,-65.596535,-145.26907)"
-       x1="53.935421"
-       y1="176.7999"
-       x2="47.063343"
-       y2="190.54405" />
-    <linearGradient
-       inkscape:collect="always"
-       xlink:href="#linearGradient24"
-       id="linearGradient40"
-       gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(2.022348,0,0,2.0327837,-82.451643,-139.9371)"
-       x1="152.23413"
-       y1="173.60715"
-       x2="160.37236"
-       y2="190.76302" />
-    <linearGradient
-       inkscape:collect="always"
-       xlink:href="#linearGradient28"
-       id="linearGradient41"
-       gradientUnits="userSpaceOnUse"
-       gradientTransform="matrix(2.0223485,0,0,2.0327843,-74.839922,-137.61469)"
-       x1="104.6067"
-       y1="128.27914"
-       x2="103.16714"
-       y2="111.64445" />
-  </defs>
+     id="defs1" />
   <g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1">
     <ellipse
-       style="fill:url(#linearGradient37);fill-opacity:1;stroke-width:0.536456"
-       id="path1"
-       cx="61.133114"
-       cy="65.080276"
-       rx="43.597919"
-       ry="43.007584" />
-    <ellipse
-       style="fill:url(#linearGradient38);fill-opacity:1;stroke-width:0.536456"
-       id="ellipse1"
-       cx="211.64581"
-       cy="65.080276"
-       rx="43.597919"
-       ry="43.007584" />
-    <ellipse
-       style="fill:url(#linearGradient39);fill-opacity:1;stroke-width:0.536456"
-       id="ellipse2"
-       cx="55.230892"
-       cy="195.60149"
-       rx="43.597919"
-       ry="43.007584" />
-    <ellipse
-       style="fill:url(#linearGradient40);fill-opacity:1;stroke-width:0.536456"
-       id="ellipse3"
-       cx="211.64581"
-       cy="199.10391"
-       rx="43.597919"
-       ry="43.007584" />
-    <ellipse
-       style="fill:url(#linearGradient41);fill-opacity:1;stroke-width:0.536458"
-       id="ellipse4"
-       cx="135.14853"
-       cy="134.79362"
-       rx="43.597919"
-       ry="43.007584" />
-    <ellipse
        style="fill:#ff00ff;fill-opacity:1;stroke-width:0.536456"
        id="circle33"
-       cx="61.133114"
-       cy="65.080276"
+       cx="50.534603"
+       cy="112.84817"
        rx="43.597919"
        ry="43.007584" />
     <ellipse
        style="fill:#0066ff;fill-opacity:1;stroke-width:0.536456"
        id="circle34"
-       cx="211.64581"
-       cy="65.080276"
+       cx="134.17139"
+       cy="50.163795"
        rx="43.597919"
        ry="43.007584" />
     <ellipse
        style="fill:#00ff00;fill-opacity:1;stroke-width:0.536458"
        id="circle35"
-       cx="135.14853"
-       cy="134.79362"
-       rx="43.597919"
-       ry="43.007584" />
-    <ellipse
-       style="fill:#f6d32d;fill-opacity:1;stroke-width:0.536456"
-       id="circle36"
-       cx="55.230892"
-       cy="195.60149"
+       cx="136.62857"
+       cy="151.25319"
        rx="43.597919"
        ry="43.007584" />
     <ellipse
        style="fill:#e01b24;fill-opacity:1;stroke-width:0.536456"
        id="circle37"
-       cx="211.64581"
-       cy="199.10391"
+       cx="207.91785"
+       cy="214.29106"
        rx="43.597919"
        ry="43.007584" />
     <path
-       style="fill:#ffff00;stroke-width:1.37259"
-       d="m 191.47626,900.3833 c -1.13238,-0.22186 -6.69137,-1.15068 -12.35331,-2.06406 -30.96959,-4.99594 -62.89038,-21.67996 -86.47339,-45.197 C 73.590611,834.11659 60.274313,812.57775 52.305465,787.86648 22.913345,696.72201 80.333785,600.2798 175.69148,580.62983 c 54.04899,-11.13765 110.45559,5.87056 149.73419,45.14916 30.99313,30.99313 47.23243,69.96839 47.23243,113.36056 0,90.23044 -74.1863,162.80256 -165.39706,161.79826 -7.54924,-0.0831 -14.65239,-0.33264 -15.78478,-0.55451 z"
-       id="path2"
-       transform="scale(0.26458333)" />
+       style="fill:#ffff00;stroke-width:0.363164"
+       d="m 55.484821,257.51497 c -0.299609,-0.0587 -1.770425,-0.30445 -3.26848,-0.54611 -8.194037,-1.32185 -16.639746,-5.73616 -22.879417,-11.95838 -5.042681,-5.02858 -8.565951,-10.72739 -10.674375,-17.26558 -7.776666,-24.11531 7.415826,-49.63231 32.645882,-54.83137 14.300462,-2.94683 29.224708,1.55326 39.617171,11.94572 8.200258,8.20026 12.496908,18.51247 12.496908,29.99331 0,23.87347 -19.628453,43.07485 -43.761299,42.80913 -1.997403,-0.022 -3.876778,-0.088 -4.17639,-0.14672 z"
+       id="path2" />
+    <ellipse
+       style="fill:#00ffff;fill-opacity:1;stroke-width:0.536458"
+       id="ellipse5"
+       cx="222.26173"
+       cy="111.29754"
+       rx="43.597919"
+       ry="43.007584" />
   </g>
 </svg>

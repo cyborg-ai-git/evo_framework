@@ -13,13 +13,13 @@ skinparam BackgroundColor transparent
 !define IMemoryColor #fbff00
 !define IFoundationColor #ffa600
 !define IGuiColor #b700ff
-
+!define IApiColor #00eeff
  
 
 ' Define the interfaces with their respective colors
 interface IEvo <<(I, IEvoColor)>> {
-    +{static} get_evo_version() : u64
-    +get_version() : u64
+    +{static} evo_version() : TypeEvoVersion
+    +get_evo_version() : TypeEvoVersion
 }
 
 interface ID<K> <<(I, IDColor)>> {
@@ -28,8 +28,8 @@ interface ID<K> <<(I, IDColor)>> {
 }
 
 interface ITime <<(I, ITimeColor)>> {
-    +get_time() : u64
-    +set_time(time: u64)
+    +get_time() : TypeTime
+    +set_time(time: TypeTime)
 }
 interface IEntity<K> <<(I, IEntityColor)>> IEntityColor{
     +to_bytes() : Result<Vec<u8>, Box<dyn Error>>
@@ -39,6 +39,11 @@ interface IEntity<K> <<(I, IEntityColor)>> IEntityColor{
 
 
 interface IControl <<(I, IControlColor)>> IControlColor{
+    +on_start() : Result<(), Box<dyn Error>>
+    +on_stop() : Result<(), Box<dyn Error>>
+}
+
+interface IApi <<(I, IApiColor)>> IApiColor{
     +on_start() : Result<(), Box<dyn Error>>
     +on_stop() : Result<(), Box<dyn Error>>
 }
@@ -83,19 +88,22 @@ ITime <|-- IEntity IEntityColor
 IEvo <|-- IBridge IBridgeColor
 ID <|-- IBridge IBridgeColor
 
-
 IEvo <|-- IMemory IMemoryColor
-
 
 IEvo <|-- IGui IGuiColor
 ID <|-- IGui IGuiColor
 
+IEvo <|-- IApi IApiColor
+ID <|-- IApi IApiColor
+IControl <|-- IApi IApiColor
+
 IEvo -down-> ID #transparent
-ID -left-> ITime #transparent
-ID -down-> IControl #transparent
+'ID -left-> ITime #transparent
+'ID -down-> IControl #transparent
 IMemory -left-> IBridge #transparent
 
 IControl -down-> IGui #transparent
+IControl -right-> IApi #transparent
 IEntity -down-> IGui #transparent
 IEntity -down-> IBridge #transparent
 IEntity -up-> IControl #transparent
