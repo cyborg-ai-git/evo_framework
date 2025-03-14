@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Trait: `IMemory`"><title>IMemory in evo_framework - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2" crossorigin href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-46132b98.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="evo_framework" data-themes="" data-resource-suffix="" data-rustdoc-version="1.85.0 (4d91de4e4 2025-02-17)" data-channel="1.85.0" data-search-js="search-75f5ac3e.js" data-settings-js="settings-0f613d39.js" ><script src="../static.files/storage-59e33391.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-5f194d8c.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-893ab5e7.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-6580c154.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc trait"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="mobile-topbar"><button class="sidebar-menu-toggle" title="show sidebar"></button><a class="logo-container" href="../evo_framework/index.html"><img src="https://avatars.githubusercontent.com/u/129898917?v=4" alt=""></a></nav><nav class="sidebar"><div class="sidebar-crate"><a class="logo-container" href="../evo_framework/index.html"><img src="https://avatars.githubusercontent.com/u/129898917?v=4" alt="logo"></a><h2><a href="../evo_framework/index.html">evo_<wbr>framework</a><span class="version">2025.2.51300</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">IMemory</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#trait-imemory" title="Trait: `IMemory`">Trait: <code>IMemory</code></a><ul><li><a href="#key-features" title="Key Features:">Key Features:</a></li><li><a href="#type-parameters" title="Type Parameters:">Type Parameters:</a></li><li><a href="#dependencies" title="Dependencies:">Dependencies:</a></li><li><a href="#example-use-case" title="Example Use Case:">Example Use Case:</a></li><li><a href="#core-methods-overview" title="Core Methods Overview:">Core Methods Overview:</a></li><li><a href="#notes" title="Notes:">Notes:</a></li></ul></li></ul><h3><a href="#required-methods">Required Methods</a></h3><ul class="block"><li><a href="#tymethod.do_clear" title="do_clear">do_clear</a></li><li><a href="#tymethod.do_del" title="do_del">do_del</a></li><li><a href="#tymethod.do_get" title="do_get">do_get</a></li><li><a href="#tymethod.do_query" title="do_query">do_query</a></li><li><a href="#tymethod.do_set" title="do_set">do_set</a></li><li><a href="#tymethod.do_set_with_id" title="do_set_with_id">do_set_with_id</a></li><li><a href="#tymethod.from_bytes" title="from_bytes">from_bytes</a></li><li><a href="#tymethod.to_bytes" title="to_bytes">to_bytes</a></li></ul><h3><a href="#dyn-compatibility">Dyn Compatibility</a></h3><h3><a href="#implementors">Implementors</a></h3></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate evo_<wbr>framework</a></h2></div></div></nav><div class="sidebar-resizer"></div><main><div class="width-limiter"><rustdoc-search></rustdoc-search><section id="main-content" class="content"><div class="main-heading"><span class="rustdoc-breadcrumbs"><a href="index.html">evo_framework</a></span><h1>Trait <span class="trait">IMemory</span><button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"></span></div><pre class="rust item-decl"><code>pub trait IMemory&lt;V&gt;<div class="where">where
+    V: <a class="trait" href="trait.IEntity.html" title="trait evo_framework::IEntity">IEntity</a> + <a class="trait" href="https://doc.rust-lang.org/1.85.0/core/clone/trait.Clone.html" title="trait core::clone::Clone">Clone</a> + <a class="trait" href="https://doc.rust-lang.org/1.85.0/core/fmt/trait.Debug.html" title="trait core::fmt::Debug">Debug</a>,</div>{
+    // Required methods
+    fn <a href="#tymethod.do_set" class="fn">do_set</a>(&amp;mut self, entity: <a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;V&gt;);
+<span class="item-spacer"></span>    fn <a href="#tymethod.do_set_with_id" class="fn">do_set_with_id</a>(&amp;mut self, id: <a class="type" href="type.TypeDefaultID.html" title="type evo_framework::TypeDefaultID">TypeDefaultID</a>, entity: <a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;V&gt;);
+<span class="item-spacer"></span>    fn <a href="#tymethod.do_get" class="fn">do_get</a>(&amp;self, id: &amp;<a class="type" href="type.TypeDefaultID.html" title="type evo_framework::TypeDefaultID">TypeDefaultID</a>) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.85.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;<a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;V&gt;&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.do_query" class="fn">do_query</a>&lt;Q&gt;(&amp;self, query: <a class="primitive" href="https://doc.rust-lang.org/1.85.0/std/primitive.reference.html">&amp;Q</a>) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;&amp;<a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;V&gt;&gt;
+       <span class="where">where Q: <a class="trait" href="trait.IQuery.html" title="trait evo_framework::IQuery">IQuery</a>&lt;V&gt;</span>;
+<span class="item-spacer"></span>    fn <a href="#tymethod.do_del" class="fn">do_del</a>(&amp;mut self, id: &amp;<a class="type" href="type.TypeDefaultID.html" title="type evo_framework::TypeDefaultID">TypeDefaultID</a>);
+<span class="item-spacer"></span>    fn <a href="#tymethod.do_clear" class="fn">do_clear</a>(&amp;mut self);
+<span class="item-spacer"></span>    fn <a href="#tymethod.to_bytes" class="fn">to_bytes</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.85.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.85.0/std/primitive.u8.html">u8</a>&gt;, <a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.85.0/core/error/trait.Error.html" title="trait core::error::Error">Error</a>&gt;&gt;;
+<span class="item-spacer"></span>    fn <a href="#tymethod.from_bytes" class="fn">from_bytes</a>(data: &amp;[<a class="primitive" href="https://doc.rust-lang.org/1.85.0/std/primitive.u8.html">u8</a>]) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.85.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;Self, <a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.85.0/core/error/trait.Error.html" title="trait core::error::Error">Error</a>&gt;&gt;
+       <span class="where">where Self: <a class="trait" href="https://doc.rust-lang.org/1.85.0/core/marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a></span>;
+}</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><h2 id="trait-imemory"><a class="doc-anchor" href="#trait-imemory">§</a>Trait: <code>IMemory</code></h2>
+<p>This trait is part of the foundational abstractions within the Evo framework, enabling the management
+of entity collections. It focuses on core capabilities to interact with the entities logically stored.</p>
+<h3 id="key-features"><a class="doc-anchor" href="#key-features">§</a>Key Features:</h3>
+<ul>
+<li>Insert or update (<code>do_set</code>): Adds an entity to the collection or updates it if it already exists.</li>
+<li>Retrieve (<code>do_get</code>): Fetch entities based on their unique keys.</li>
+<li>Query (<code>do_query</code>): Search entities fulfilling specific conditions.</li>
+<li>Delete (<code>do_del</code>): Remove entities using their identifier.</li>
+<li>Clear (<code>do_clear</code>): Wipes the entire entity collection.</li>
+<li>Serialization and Deserialization: Convert entity collections to and from binary forms.</li>
+</ul>
+<h3 id="type-parameters"><a class="doc-anchor" href="#type-parameters">§</a>Type Parameters:</h3>
+<ul>
+<li><code>K</code>: This represents the key or identifier for each entity. It must implement traits like
+<code>Eq</code>, <code>Hash</code>, <code>Clone</code>, and <code>Debug</code> to ensure reliable storage and lookup properties.</li>
+<li><code>V</code>: The type representing the entities themselves. They must adhere to conformants such as
+implementing <code>IEntity</code>, <code>Clone</code>, and <code>Debug</code>.</li>
+</ul>
+<h3 id="dependencies"><a class="doc-anchor" href="#dependencies">§</a>Dependencies:</h3>
+<p>This trait heavily interacts with:</p>
+<ul>
+<li><strong><code>IEntity</code></strong>: Ensures the types used as entities maintain consistent version management
+and time tracking.</li>
+<li><strong><code>IQuery</code></strong>: Defines the means for querying the collection effectively.</li>
+</ul>
+<h3 id="example-use-case"><a class="doc-anchor" href="#example-use-case">§</a>Example Use Case:</h3>
+<p>This abstraction may be utilized to systemize caching mechanisms where flexible storage
+and streamlined retrieval of structured data (entities) are focal points. It interacts
+with concurrent environments owing to its compatibility with <code>Arc</code>-wrapped entities.</p>
+<h3 id="core-methods-overview"><a class="doc-anchor" href="#core-methods-overview">§</a>Core Methods Overview:</h3><div><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>do_set</code></td><td>Inserts or updates an entity in the collection.</td></tr>
+<tr><td><code>do_set_with_id</code></td><td>Adds or updates an entity identified by a unique id.</td></tr>
+<tr><td><code>do_get</code></td><td>Retrieves an entity based on its identifier.</td></tr>
+<tr><td><code>do_query</code></td><td>Searches entities matching a specific condition (query).</td></tr>
+<tr><td><code>do_del</code></td><td>Deletes an entity identified by a key.</td></tr>
+<tr><td><code>do_clear</code></td><td>Clears the entire collection.</td></tr>
+<tr><td><code>to_bytes</code></td><td>Serializes the collection into a binary format for storage or transmission.</td></tr>
+<tr><td><code>from_bytes</code></td><td>Deserializes a previously serialized collection into a usable format.</td></tr>
+</tbody></table>
+</div><h3 id="notes"><a class="doc-anchor" href="#notes">§</a>Notes:</h3>
+<ul>
+<li>All methods must be implemented with thread safety and reliability in mind.</li>
+<li>The flexibility of generics allows this trait to adapt to a wide variety of applications where entity
+management is a critical requirement.</li>
+</ul>
+<p>For more detailed information, refer to the documentation of each method.</p>
+</div></details><h2 id="required-methods" class="section-header">Required Methods<a href="#required-methods" class="anchor">§</a></h2><div class="methods"><details class="toggle method-toggle" open><summary><section id="tymethod.do_set" class="method"><h4 class="code-header">fn <a href="#tymethod.do_set" class="fn">do_set</a>(&amp;mut self, entity: <a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;V&gt;)</h4></section></summary><div class="docblock"><p>Inserts or updates an entity in the collection.</p>
+<h5 id="parameters"><a class="doc-anchor" href="#parameters">§</a>Parameters</h5>
+<ul>
+<li><code>entity</code> - An <code>Arc</code>-wrapped instance of the entity to be added or updated.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.do_set_with_id" class="method"><h4 class="code-header">fn <a href="#tymethod.do_set_with_id" class="fn">do_set_with_id</a>(&amp;mut self, id: <a class="type" href="type.TypeDefaultID.html" title="type evo_framework::TypeDefaultID">TypeDefaultID</a>, entity: <a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;V&gt;)</h4></section></summary><div class="docblock"><p>Inserts or updates an entity in the collection with its associated identifier.</p>
+<h5 id="parameters-1"><a class="doc-anchor" href="#parameters-1">§</a>Parameters</h5>
+<ul>
+<li><code>id</code> - The unique identifier of the entity.</li>
+<li><code>entity</code> - An <code>Arc</code>-wrapped instance of the entity to be added or updated.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.do_get" class="method"><h4 class="code-header">fn <a href="#tymethod.do_get" class="fn">do_get</a>(&amp;self, id: &amp;<a class="type" href="type.TypeDefaultID.html" title="type evo_framework::TypeDefaultID">TypeDefaultID</a>) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.85.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;&amp;<a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;V&gt;&gt;</h4></section></summary><div class="docblock"><p>Retrieves an entity from the collection based on its identifier.</p>
+<h5 id="parameters-2"><a class="doc-anchor" href="#parameters-2">§</a>Parameters</h5>
+<ul>
+<li><code>id</code> - A reference to the unique identifier of the entity.</li>
+</ul>
+<h5 id="returns"><a class="doc-anchor" href="#returns">§</a>Returns</h5>
+<ul>
+<li><code>Option&lt;&amp;Arc&lt;V&gt;&gt;</code> - A reference to the <code>Arc</code>-wrapped entity if found, otherwise <code>None</code>.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.do_query" class="method"><h4 class="code-header">fn <a href="#tymethod.do_query" class="fn">do_query</a>&lt;Q&gt;(&amp;self, query: <a class="primitive" href="https://doc.rust-lang.org/1.85.0/std/primitive.reference.html">&amp;Q</a>) -&gt; <a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;&amp;<a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/sync/struct.Arc.html" title="struct alloc::sync::Arc">Arc</a>&lt;V&gt;&gt;<div class="where">where
+    Q: <a class="trait" href="trait.IQuery.html" title="trait evo_framework::IQuery">IQuery</a>&lt;V&gt;,</div></h4></section></summary><div class="docblock"><p>Queries the collection for entities matching the specified query.</p>
+<h5 id="parameters-3"><a class="doc-anchor" href="#parameters-3">§</a>Parameters</h5>
+<ul>
+<li><code>query</code> - A reference to an object implementing the <code>IQuery</code> trait.</li>
+</ul>
+<h5 id="returns-1"><a class="doc-anchor" href="#returns-1">§</a>Returns</h5>
+<ul>
+<li><code>Vec&lt;&amp;Arc&lt;V&gt;&gt;</code> - A list of references to <code>Arc</code>-wrapped entities that match the query criteria.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.do_del" class="method"><h4 class="code-header">fn <a href="#tymethod.do_del" class="fn">do_del</a>(&amp;mut self, id: &amp;<a class="type" href="type.TypeDefaultID.html" title="type evo_framework::TypeDefaultID">TypeDefaultID</a>)</h4></section></summary><div class="docblock"><p>Deletes an entity from the collection based on its identifier.</p>
+<h5 id="parameters-4"><a class="doc-anchor" href="#parameters-4">§</a>Parameters</h5>
+<ul>
+<li><code>id</code> - A reference to the unique identifier of the entity to be deleted.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.do_clear" class="method"><h4 class="code-header">fn <a href="#tymethod.do_clear" class="fn">do_clear</a>(&amp;mut self)</h4></section></summary><div class="docblock"><p>Clears the collection, removing all entities.</p>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.to_bytes" class="method"><h4 class="code-header">fn <a href="#tymethod.to_bytes" class="fn">to_bytes</a>(&amp;self) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.85.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;<a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/vec/struct.Vec.html" title="struct alloc::vec::Vec">Vec</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/1.85.0/std/primitive.u8.html">u8</a>&gt;, <a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.85.0/core/error/trait.Error.html" title="trait core::error::Error">Error</a>&gt;&gt;</h4></section></summary><div class="docblock"><p>Serializes the collection into a vector of bytes.</p>
+<h5 id="returns-2"><a class="doc-anchor" href="#returns-2">§</a>Returns</h5>
+<ul>
+<li><code>Ok(Vec&lt;u8&gt;)</code> if serialization is successful.</li>
+<li><code>Err(Box&lt;dyn Error&gt;)</code> if serialization fails.</li>
+</ul>
+</div></details><details class="toggle method-toggle" open><summary><section id="tymethod.from_bytes" class="method"><h4 class="code-header">fn <a href="#tymethod.from_bytes" class="fn">from_bytes</a>(data: &amp;[<a class="primitive" href="https://doc.rust-lang.org/1.85.0/std/primitive.u8.html">u8</a>]) -&gt; <a class="enum" href="https://doc.rust-lang.org/1.85.0/core/result/enum.Result.html" title="enum core::result::Result">Result</a>&lt;Self, <a class="struct" href="https://doc.rust-lang.org/1.85.0/alloc/boxed/struct.Box.html" title="struct alloc::boxed::Box">Box</a>&lt;dyn <a class="trait" href="https://doc.rust-lang.org/1.85.0/core/error/trait.Error.html" title="trait core::error::Error">Error</a>&gt;&gt;<div class="where">where
+    Self: <a class="trait" href="https://doc.rust-lang.org/1.85.0/core/marker/trait.Sized.html" title="trait core::marker::Sized">Sized</a>,</div></h4></section></summary><div class="docblock"><p>Deserializes a collection from a slice of bytes.</p>
+<h5 id="parameters-5"><a class="doc-anchor" href="#parameters-5">§</a>Parameters</h5>
+<ul>
+<li><code>data</code> - A slice of bytes representing the serialized collection.</li>
+</ul>
+<h5 id="returns-3"><a class="doc-anchor" href="#returns-3">§</a>Returns</h5>
+<ul>
+<li><code>Ok(Self)</code> if deserialization is successful.</li>
+<li><code>Err(Box&lt;dyn Error&gt;)</code> if deserialization fails.</li>
+</ul>
+</div></details></div><h2 id="dyn-compatibility" class="section-header">Dyn Compatibility<a href="#dyn-compatibility" class="anchor">§</a></h2><div class="dyn-compatibility-info"><p>This trait is <b>not</b> <a href="https://doc.rust-lang.org/1.85.0/reference/items/traits.html#object-safety">dyn compatible</a>.</p><p><i>In older versions of Rust, dyn compatibility was called "object safety", so this trait is not object safe.</i></p></div><h2 id="implementors" class="section-header">Implementors<a href="#implementors" class="anchor">§</a></h2><div id="implementors-list"></div><script src="../trait.impl/evo_framework/framework/memory/i_memory/trait.IMemory.js" async></script></section></div></main></body></html>

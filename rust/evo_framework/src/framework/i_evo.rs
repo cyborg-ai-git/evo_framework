@@ -28,11 +28,11 @@ pub trait IEvo {
     /// # Returns
     ///
     /// A `u64` representing the global version of the framework.
-    fn get_evo_version() -> u64
+    fn evo_version() -> u64
     where
         Self: Sized,
     {
-        crate::VERSION
+        crate::EVO_VERSION
     }
 
     /// Retrieves the version of the current instance.
@@ -40,8 +40,8 @@ pub trait IEvo {
     /// # Returns
     ///
     /// A `u64` representing the version specific to the current instance.
-    fn get_version(&self) -> u64 {
-        crate::VERSION
+    fn get_evo_version(&self) -> u64 {
+        crate::EVO_VERSION
     }
 }
 //--------------------------------------------------------------------------------------------------

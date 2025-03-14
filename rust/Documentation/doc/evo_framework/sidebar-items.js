@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["framework"]};
+window.SIDEBAR_ITEMS = {"constant":["VERSION"],"mod":["i_bridge_event"],"struct":["EBridgeError"],"trait":["IBridge","IControl","ID","IEntity","IError","IEvo","IGui","IMemory","IQuery","ITime","IUtility"],"type":["TypeBridgeKind","TypeDefaultID"]};

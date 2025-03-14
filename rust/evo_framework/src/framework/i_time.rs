@@ -15,10 +15,15 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
-///! The `ITime` trait provides an interface for managing time-related information in a structured and standardized way.
-///!
-///! Types that implement this trait can store a time value and provide methods to retrieve or update it.
-///! This is useful for entities that require a concept of time, such as temporal events or time-stamped entries.
+
+//--------------------------------------------------------------------------------------------------
+///Default type time ULONG unix timestamp utc
+pub type TypeTime= u64;
+//--------------------------------------------------------------------------------------------------
+/// The `ITime` trait provides an interface for managing time-related information in a structured and standardized way.
+///
+/// Types that implement this trait can store a time value and provide methods to retrieve or update it.
+/// This is useful for entities that require a concept of time, such as temporal events or time-stamped entries.
 //--------------------------------------------------------------------------------------------------
 pub trait ITime {
     /// Retrieves the time value associated with the entity.
@@ -26,13 +31,13 @@ pub trait ITime {
     /// # Returns
     ///
     /// A `u64` representing the time value.
-    fn get_time(&self) -> u64;
+    fn get_time(&self) -> TypeTime;
 
     /// Updates the time value associated with the entity.
     ///
     /// # Parameters
     ///
     /// * `time` - A `u64` representing the new time value to set.
-    fn set_time(&mut self, time: u64);
+    fn set_time(&mut self, time: TypeTime);
 }
 //--------------------------------------------------------------------------------------------------
