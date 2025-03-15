@@ -75,7 +75,7 @@ impl IEntity for EBridgeError {
     }
 
     /// Deserializes the error from a byte slice.
-    fn from_bytes(data: &[u8]) -> Result<Self, Box<dyn Error>> {
+    fn from_bytes(_data: &[u8]) -> Result<Self, Box<dyn Error>> {
         Ok(EBridgeError::new())
     }
 

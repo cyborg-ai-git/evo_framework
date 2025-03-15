@@ -1,7 +1,7 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-#![allow(dead_code)]
+#![allow(unused_imports)]
 //--------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## IBridge
@@ -23,8 +23,7 @@
 /// # Type Parameters
 /// * `key` - The type of the connection identifier.
 //--------------------------------------------------------------------------------------------------
-#[allow(dead_code)]
-#[allow(unused_imports)]
+
 use std::error::Error;
 use std::future::Future;
 use std::pin::Pin;

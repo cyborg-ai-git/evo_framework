@@ -1,7 +1,8 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-
+#![allow(dead_code)]
+#![allow(unused_imports)]
 //--------------------------------------------------------------------------------------------------
 //! [![github]](https://github.com/dtolnay/async-trait)&ensp;[![crates-io]](https://crates.io/crates/async-trait)&ensp;[![docs-rs]](https://docs.rs/async-trait)
 //!
@@ -32,8 +33,6 @@
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
 //--------------------------------------------------------------------------------------------------
-#[allow(dead_code)]
-#[allow(unused_imports)]
 use crate::framework::bridge::i_bridge_event::IBridgeEvent;
 use crate::framework::i_id::ID;
 use crate::{IError, TypeDefaultID};
