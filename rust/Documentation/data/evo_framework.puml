@@ -22,30 +22,30 @@ interface IEvo <<(I, IEvoColor)>> {
     +get_evo_version() : TypeEvoVersion
 }
 
-interface ID<K> <<(I, IDColor)>> {
-    +get_id() : K
-    +set_id(id: K)
+interface ID<TypeID> <<(I, IDColor)>> {
+    +get_id() : TypeID
+    +set_id(id: TypeID)
 }
 
 interface ITime <<(I, ITimeColor)>> {
     +get_time() : TypeTime
     +set_time(time: TypeTime)
 }
-interface IEntity<K> <<(I, IEntityColor)>> IEntityColor{
-    +to_bytes() : Result<Vec<u8>, Box<dyn Error>>
-    +from_bytes(data: &[u8]) : Result<Self, Box<dyn Error>>
-    +to_string() : String
+interface IEntity<TypeID> <<(I, IEntityColor)>> IEntityColor{
+    +to_bytes() : BYTES
+    +from_bytes(data: BYTES) : IEntity
+    +to_string() : STRING
 }
 
 
 interface IControl <<(I, IControlColor)>> IControlColor{
-    +on_start() : Result<(), Box<dyn Error>>
-    +on_stop() : Result<(), Box<dyn Error>>
+    +on_start()
+    +on_stop()
 }
 
 interface IApi <<(I, IApiColor)>> IApiColor{
-    +on_start() : Result<(), Box<dyn Error>>
-    +on_stop() : Result<(), Box<dyn Error>>
+    +on_start()
+    +on_stop()
 }
 
 
@@ -54,26 +54,26 @@ interface IBridge<K> <<(I, IBridgeColor)>> IBridgeColor{
     +set_on_disconnected(callback: OnDisconnected<K>)
     +set_on_error(callback: OnError<K>)
     +set_on_message(callback: OnMessage<K>)
-    +do_connect() : Result<(), Box<dyn Error>>
-    +do_disconnect() : Result<(), Box<dyn Error>>
+    +do_connect()
+    +do_disconnect()
 }
 
-interface IMemory <<(I, IMemoryColor)>> IMemoryColor {
-    + do_set<K, V>(entity: V)
-    + do_set_with_id<K, V>(id: K, entity: V)
-    + do_get<K, V>(id: &K) : Option<V>
-    + do_query<K, V, Q>(query: &Q) : Vec<V>
-    + do_del<K, V>(id: &K)
+interface IMemory<TypeID, IEntity> <<(I, IMemoryColor)>> IMemoryColor {
+    + do_set(entity: IEntity)
+    + do_set_with_id(id: TypeID, entity: IEntity)
+    + do_get(id: TypeID) : IEntity?
+    + do_query<TypeID, IEntity, Q>(query: IQuery) : [IEntity]
+    + do_del(id: TypeID)
 } 
 
 
 
 interface IGui<K> <<(I, IGuiColor)>> IGuiColor {
-    + on_start() : Result<(), Box<dyn Error>>
-    + on_stop() : Result<(), Box<dyn Error>>
-    + do_view(obj: Option<&dyn std::any::Any>) : Result<(), Box<dyn Error>>
-    + do_hide(obj: Option<&dyn std::any::Any>) : Result<(), Box<dyn Error>>
-    + do_update(obj: Option<&dyn std::any::Any>) : Result<(), Box<dyn Error>>
+    + on_start()
+    + on_stop()
+    + do_view(obj: Any?)
+    + do_hide(obj: Any?)
+    + do_update(obj: Any?)
 }
 
 

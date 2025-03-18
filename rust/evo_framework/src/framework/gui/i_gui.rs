@@ -38,7 +38,7 @@ use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 
 //--------------------------------------------------------------------------------------------------
-pub trait IGui<K>: ID + IEvo {
+pub trait IGui<Input, Output>: ID + IEvo {
     ///! Invoked when the object becomes visible or active within the graphics system.
     ///! This method is typically used to handle initialization tasks or set up
     ///! logic specific to the object.
@@ -46,7 +46,9 @@ pub trait IGui<K>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for initialization.
-    fn on_start(&mut self);
+    fn on_view(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+        Ok(())
+    }
 
     ///! Invoked when the object is hidden or removed from the graphics system.
     ///! Commonly used for resource cleanup or de-initialization tasks.
@@ -54,7 +56,9 @@ pub trait IGui<K>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for cleanup.
-    fn on_stop(&mut self);
+    fn on_hide(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+        Ok(())
+    }
 
     ///! Invoked when the object becomes visible or active within the graphics system.
     ///! This method is typically used to handle initialization tasks or set up
@@ -63,7 +67,10 @@ pub trait IGui<K>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for initialization.
-    fn do_view(&mut self, obj: Option<&dyn std::any::Any>);
+    fn do_view(
+        &mut self,
+        obj: Input,
+    ) -> Result<Output, Box<dyn std::error::Error>> ;
 
     ///! Invoked when the object is hidden or removed from the graphics system.
     ///! Commonly used for resource cleanup or de-initialization tasks.
@@ -71,7 +78,12 @@ pub trait IGui<K>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for cleanup.
-    fn do_hide(&mut self, obj: Option<&dyn std::any::Any>);
+    fn do_hide(
+        &mut self,
+        _obj: Input,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        Ok(())
+    }
 
     ///! Called during periodic update cycles to enable the object to
     ///! perform runtime updates, logic processing, or respond to external changes.
@@ -79,6 +91,9 @@ pub trait IGui<K>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be useful during the update.
-    fn do_update(&mut self, obj: Option<&dyn std::any::Any>);
+    fn do_update(
+        &mut self,
+        _obj: Input,
+    ) -> Result<Output, Box<dyn std::error::Error>>;
 }
 //--------------------------------------------------------------------------------------------------
