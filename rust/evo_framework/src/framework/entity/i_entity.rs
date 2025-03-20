@@ -94,5 +94,28 @@ pub trait IEntity: IEvo + ID + ITime + Send + Sync {
     /// - This method is typically used with reflection-like patterns
     ///   or type inspections in highly dynamic use cases.
     fn as_any(&self) -> &dyn Any;
+
+    /// Converts the object into a type-erased reference.
+    ///
+    /// # Returns
+    ///
+    /// A reference to the object as a dynamic `Any` trait, which enables
+    /// dynamic downcasting and runtime type information retrieval.
+    ///
+    /// # Details
+    ///
+    /// This method is particularly useful in scenarios where multiple
+    /// different types need to be stored or passed around in a type-erased
+    /// fashion. The returned value can then be downcast using the `Any`
+    /// trait to retrieve the original type, if known.
+    ///
+    /// ### Caveats
+    ///
+    /// - This method does not guarantee the success of downcasting; you must
+    ///   ensure that the type you downcast to matches the original type of
+    ///   the object.
+    /// - This method is typically used with reflection-like patterns
+    ///   or type inspections in highly dynamic use cases.
+    fn as_any_mut(&mut self) -> &mut dyn Any;
 }
 //--------------------------------------------------------------------------------------------------

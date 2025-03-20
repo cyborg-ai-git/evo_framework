@@ -88,6 +88,12 @@ impl IEntity for EBridgeError {
     fn as_any(&self) -> &dyn Any {
         todo!()
     }
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        todo!()
+    }
+
+
 }
 
 impl Error for EBridgeError {}
