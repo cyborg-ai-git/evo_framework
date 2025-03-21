@@ -7,6 +7,7 @@ use std::fmt::{Debug, Display, Formatter};
 ///
 /// This error type includes details like error code, message, stack trace,
 /// source ID, and timestamps for tracking error propagation across components.
+//#[derive(Clone)]
 pub struct EBridgeError {
     id: TypeDefaultID,
     time: u64,
@@ -79,6 +80,18 @@ impl IEntity for EBridgeError {
         Ok(EBridgeError::new())
     }
 
+
+        /// Implemntation of entity `{entity_name}`
+        fn from_bytes_instance(&self, data: &[u8]) -> Result<Box<dyn IEntity>, Box<dyn Error>>  where
+            Self: Sized{
+            Self::from_bytes(data)
+                .map(|instance| Box::new(instance) as Box<dyn IEntity>)
+        }
+
+
+    //..............................................................................................
+
+
     /// Converts the error to a string representation.
     fn to_string(&self) -> String {
         todo!()
@@ -93,7 +106,7 @@ impl IEntity for EBridgeError {
         todo!()
     }
 
-
+    //..............................................................................................
 }
 
 impl Error for EBridgeError {}

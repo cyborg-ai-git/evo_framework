@@ -60,6 +60,10 @@ pub trait IEntity: IEvo + ID + ITime + Send + Sync {
     where
         Self: Sized;
 
+
+    ///for
+    fn from_bytes_instance(&self, data: &[u8]) -> Result<Box<dyn IEntity>, Box<dyn Error>>  ;
+
     /// Outputs a human-readable string representation of the object.
     ///
     /// # Returns
@@ -70,7 +74,7 @@ pub trait IEntity: IEvo + ID + ITime + Send + Sync {
     ///
     /// This method uses the `Debug` trait by default. Override this method
     /// to provide a custom representation.
-    fn to_string(&self) -> String;
+    fn to_string(&self) -> String ;
 
     /// Converts the object into a type-erased reference.
     ///
