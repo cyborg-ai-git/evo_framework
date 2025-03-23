@@ -16,6 +16,9 @@ categories = [ "algorithms", "wasm", "games", "data-structures"]
 authors = ["CyborgAI <cyborgai.mail@gmail.com>"]
 edition = "2021"
 publish = ["kellnr"]
+
+[http]
+check-revoke = false  # Disables SSL verification (use cautiously)
 #---------------------------------------------------------------------------------------------------------------------------------------
 [dependencies]
 async-trait = {version ="0.1.86"}
