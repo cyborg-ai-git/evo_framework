@@ -9,7 +9,7 @@
 index = "sparse+http://172.20.10.2:8000/api/v1/crates/"
 # Optional: Add if your registry requires authentication
 #credential-provider = ["cargo:token"]
-token = "qqsVnigRkaVdIwwfwWoRV1KncGbpxuKX"
+token = "7a4ATjfpVfV4zTHrrncGRDTokuK1MtDd"
 #--------------------------------------------------------------------------------------------------
 # For Apple macOS x86_64
 [target.x86_64-apple-darwin]
