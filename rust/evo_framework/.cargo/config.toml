@@ -1,0 +1,22 @@
+##=================================================================================================
+# CyborgAI
+# CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+# github: https:#github.com/cyborg-ai-git
+##=================================================================================================
+
+# From automation_config.yaml
+[registries.kellnr]
+index = "http://172.20.10.2/git/index"
+# Optional: Add if your registry requires authentication
+#token = "12345"
+#--------------------------------------------------------------------------------------------------
+# For Apple macOS x86_64
+[target.x86_64-apple-darwin]
+linker = "x86_64-apple-darwin21.4-clang"
+ar = "x86_64-apple-darwin21.4-ar"
+#--------------------------------------------------------------------------------------------------
+# For APpple macOS aarch64
+[target.aarch64-apple-darwin]
+linker = "aarch64-apple-darwin21.4-clang"
+ar = "aarch64-apple-darwin21.4-ar"
+#--------------------------------------------------------------------------------------------------

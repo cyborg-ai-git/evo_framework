@@ -18,6 +18,7 @@ sh ../run_git_push.sh
 
 cd "$PACKAGE_NAME" || exit
 
-cargo publish
+#cargo publish
+cargo publish --registry kellnr
 
 cd "$CURRENT_DIRECTORY" || exit

@@ -4,7 +4,7 @@
 #---------------------------------------------------------------------------------------------------------------------------------------
 [package]
 name = "evo_framework"
-version = "2025.2.51300"
+version = "2025.3.231400"
 description = "Evo(lution) framework: A powerful framework designed for ai"
 readme = "README.md"
 license-file  = "LICENSE.txt"
@@ -15,6 +15,7 @@ keywords = [ "framework", "simulations", "ai"]
 categories = [ "algorithms", "wasm", "games", "data-structures"]
 authors = ["CyborgAI <cyborgai.mail@gmail.com>"]
 edition = "2021"
+publish = ["kellnr"]
 #---------------------------------------------------------------------------------------------------------------------------------------
 [dependencies]
 async-trait = {version ="0.1.86"}
