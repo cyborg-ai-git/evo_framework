@@ -37,7 +37,7 @@ use std::error::Error;
 //--------------------------------------------------------------------------------------------------
 
 ///IEntity
-pub trait IEntity: IEvo + ID + ITime + Send + Sync {
+pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
     /// Serializes the object into a vector of bytes.
     ///
     /// # Returns
@@ -121,5 +121,10 @@ pub trait IEntity: IEvo + ID + ITime + Send + Sync {
     /// - This method is typically used with reflection-like patterns
     ///   or type inspections in highly dynamic use cases.
     fn as_any_mut(&mut self) -> &mut dyn Any;
+
+
+    fn into_any(self: Box<Self>) -> Box<dyn Any> where Self: Sized + 'static {
+        self
+    }
 }
 //--------------------------------------------------------------------------------------------------
