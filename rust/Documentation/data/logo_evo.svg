@@ -26,9 +26,9 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     inkscape:zoom="0.63531639"
-     inkscape:cx="776.77832"
-     inkscape:cy="720.11364"
+     inkscape:zoom="0.80221277"
+     inkscape:cx="681.24071"
+     inkscape:cy="569.05103"
      inkscape:window-width="2880"
      inkscape:window-height="1731"
      inkscape:window-x="0"
@@ -57,44 +57,60 @@
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1">
-    <ellipse
-       style="fill:#ff00ff;fill-opacity:1;stroke-width:0.536456"
-       id="circle33"
-       cx="50.534603"
-       cy="112.84817"
-       rx="43.597919"
-       ry="43.007584" />
-    <ellipse
-       style="fill:#0066ff;fill-opacity:1;stroke-width:0.536456"
-       id="circle34"
-       cx="134.17139"
-       cy="50.163795"
-       rx="43.597919"
-       ry="43.007584" />
-    <ellipse
-       style="fill:#00ff00;fill-opacity:1;stroke-width:0.536458"
+    <circle
+       style="fill:#00ff00;fill-opacity:1;stroke-width:0.495554"
        id="circle35"
-       cx="136.62857"
-       cy="151.25319"
-       rx="43.597919"
-       ry="43.007584" />
+       cx="135.46666"
+       cy="135.46666"
+       r="40" />
     <ellipse
-       style="fill:#e01b24;fill-opacity:1;stroke-width:0.536456"
+       style="fill:#00ffff;fill-opacity:1;stroke-width:0.495543"
+       id="circle33"
+       cx="182.61983"
+       cy="-138.9877"
+       rx="40.150696"
+       ry="39.848732"
+       transform="matrix(0.50188826,0.86493247,-0.86711165,0.49811382,0,0)" />
+    <ellipse
+       style="fill:#ff0000;fill-opacity:1;stroke-width:0.495543"
+       id="circle34"
+       cx="47.173553"
+       cy="-271.99326"
+       rx="40.150696"
+       ry="39.848732"
+       transform="matrix(-0.50188841,0.86493238,-0.86711157,-0.49811397,0,0)" />
+    <ellipse
+       style="fill:#ff6600;fill-opacity:1;stroke-width:0.495543"
        id="circle37"
-       cx="207.91785"
-       cy="214.29106"
-       rx="43.597919"
-       ry="43.007584" />
+       cx="-183.00101"
+       cy="-36.140446"
+       rx="40.150696"
+       ry="39.848732"
+       transform="matrix(-0.50188826,-0.86493247,0.86711165,-0.49811382,0,0)" />
     <path
-       style="fill:#ffff00;stroke-width:0.363164"
-       d="m 55.484821,257.51497 c -0.299609,-0.0587 -1.770425,-0.30445 -3.26848,-0.54611 -8.194037,-1.32185 -16.639746,-5.73616 -22.879417,-11.95838 -5.042681,-5.02858 -8.565951,-10.72739 -10.674375,-17.26558 -7.776666,-24.11531 7.415826,-49.63231 32.645882,-54.83137 14.300462,-2.94683 29.224708,1.55326 39.617171,11.94572 8.200258,8.20026 12.496908,18.51247 12.496908,29.99331 0,23.87347 -19.628453,43.07485 -43.761299,42.80913 -1.997403,-0.022 -3.876778,-0.088 -4.17639,-0.14672 z"
+       style="fill:#0000ff;stroke-width:0.336972"
+       d="m 132.03835,85.281323 c -0.27613,-0.0549 -1.63169,-0.284415 -3.01234,-0.510164 -7.5519,-1.234826 -15.33575,-5.358525 -21.08644,-11.171113 -4.64751,-4.697538 -7.89468,-10.02115 -9.837868,-16.128913 -7.167244,-22.527702 6.834678,-46.364806 30.087538,-51.2216024 13.1798,-2.752826 26.93449,1.4510082 36.51254,11.1592914 7.55762,7.660405 11.51757,17.293713 11.51757,28.018718 0,22.301793 -18.09026,40.239051 -40.3319,39.990842 -1.84087,-0.02064 -3.57297,-0.08225 -3.8491,-0.137059 z"
        id="path2" />
-    <ellipse
-       style="fill:#00ffff;fill-opacity:1;stroke-width:0.536458"
+    <circle
+       style="fill:#ff00ff;fill-opacity:1;stroke-width:0.495554"
        id="ellipse5"
-       cx="222.26173"
-       cy="111.29754"
-       rx="43.597919"
-       ry="43.007584" />
+       cx="-136.03653"
+       cy="-220.37196"
+       transform="scale(-1)"
+       r="40" />
+    <ellipse
+       style="fill:#ffff00;fill-opacity:1;stroke-width:0.495543"
+       id="ellipse1"
+       cx="-46.792442"
+       cy="96.865044"
+       rx="40.150696"
+       ry="39.848732"
+       transform="matrix(0.50188826,-0.86493247,0.86711165,0.49811382,0,0)" />
+    <circle
+       style="display:none;fill:#f2f2f2;fill-opacity:0.66277;stroke-width:0.326476"
+       id="path1"
+       cx="136.63364"
+       cy="132.99991"
+       r="87.563477" />
   </g>
 </svg>
