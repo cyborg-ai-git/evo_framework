@@ -38,6 +38,9 @@ use crate::{EBridgeError, IError};
 pub type TypeBridgeEvent = [u8; 32];
 
 /// Represents a unique key for identifying bridge events, defined as a ULONG.
+pub type TypeBridgeId = [u8; 32];
+
+/// Represents a unique key for identifying bridge events, defined as a ULONG.
 pub type TypeBridgeIdPeer = [u8; 32];
 
 /// Represents a unique key for identifying bridge events, defined as a ULONG.
@@ -45,28 +48,28 @@ pub type TypeBridgeEventKey = u64;
 
 /// Type alias for the callback invoked when a connection is established.
 pub type EventBridgeOnConnected = Arc<
-    dyn Fn(TypeBridgeIdPeer) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
+    dyn Fn(TypeBridgeId, TypeBridgeIdPeer) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
     + Send
     + Sync
 >;
 
 /// Type alias for the callback invoked when a connection is disconnected.
 pub type EventBridgeOnDisconnected = Arc<
-    dyn Fn(TypeBridgeIdPeer) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
+    dyn Fn(TypeBridgeId, TypeBridgeIdPeer) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
     + Send
     + Sync
 >;
 
 /// Type alias for the callback invoked when an error occurs.
 pub type EventBridgeOnError = Arc<
-    dyn Fn(TypeBridgeIdPeer, Arc<EBridgeError>) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
+    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Arc<EBridgeError>) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
     + Send
     + Sync
 >;
 
 /// Type alias for the callback invoked when a message is received.
 pub type EventBridgeOnMessage = Arc<
-    dyn Fn(TypeBridgeIdPeer, Vec<u8>) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
+    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Vec<u8>) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
     + Send
     + Sync
 >;

@@ -23,6 +23,7 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
+use std::fmt::Debug;
 ///! This module defines the core traits and types for bridging components in the Evo framework.
 ///! Using these traits, developers can handle events such as connection, disconnection, errors
 ///! and message reception. It provides a structured mechanism for managing asynchronous operations and
@@ -52,7 +53,7 @@ pub type TypeBridgeKind = u8;
 /// * `K` - The type representing the connection identifier.
 ///
 #[async_trait]
-pub trait IBridge: ID + IBridgeEvent + Send + Sync {
+pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     /// Provides the type of the bridge as a 32-bit unsigned integer.
     ///
     /// # Returns
