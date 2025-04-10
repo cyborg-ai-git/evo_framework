@@ -62,6 +62,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     where
         Self: Sized;
 
+    async fn do_init(&mut self) -> Result<(), EBridgeError>;
     /// Initiates a new connection.
     ///
     /// This is an asynchronous method that attempts to establish a connection
@@ -82,7 +83,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     /// * `Result<(), Box<dyn IError>>`:
     ///   - `Ok(())` if the disconnection was successful.
     ///   - `Err(Box<dyn IError>)` if there is an error during the disconnection process.
-    async fn do_disconnect(&self) -> Result<(),EBridgeError>;
+    async fn do_disconnect(&mut self) -> Result<(),EBridgeError>;
 
     /// Sends data to a specific connection based on its identifier.
     ///
