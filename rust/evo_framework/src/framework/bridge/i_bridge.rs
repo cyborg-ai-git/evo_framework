@@ -38,7 +38,7 @@ use crate::framework::bridge::i_bridge_event::IBridgeEvent;
 use crate::framework::i_id::ID;
 use crate::{IError, TypeDefaultID};
 use async_trait::async_trait;
-use crate::framework::bridge::e_bridge_error::EBridgeError;
+use crate::framework::bridge::e_error_bridge::EErrorBridge;
 
 //--------------------------------------------------------------------------------------------------
 /// EnumBridgeKind
@@ -62,7 +62,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     where
         Self: Sized;
 
-    async fn do_init(&mut self) -> Result<(), EBridgeError>;
+    async fn do_init(&mut self) -> Result<(), EErrorBridge>;
     /// Initiates a new connection.
     ///
     /// This is an asynchronous method that attempts to establish a connection
@@ -72,7 +72,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     /// * `Result<(), Box<dyn IError>>`:
     ///   - `Ok(())` if the connection was successfully established.
     ///   - `Err(Box<dyn IError>)` if there is an error during the connection process.
-    async fn do_connect(&self) -> Result<(), EBridgeError>;
+    async fn do_connect(&self) -> Result<(), EErrorBridge>;
 
     /// Terminates an active connection.
     ///
@@ -83,7 +83,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     /// * `Result<(), Box<dyn IError>>`:
     ///   - `Ok(())` if the disconnection was successful.
     ///   - `Err(Box<dyn IError>)` if there is an error during the disconnection process.
-    async fn do_disconnect(&mut self) -> Result<(),EBridgeError>;
+    async fn do_disconnect(&mut self) -> Result<(), EErrorBridge>;
 
     /// Sends data to a specific connection based on its identifier.
     ///
@@ -104,6 +104,6 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
         &self,
         _id_peer_to: &TypeDefaultID,
         _data: &[u8],
-    ) -> Result<(), EBridgeError>;
+    ) -> Result<(), EErrorBridge>;
 }
 //--------------------------------------------------------------------------------------------------

@@ -19,6 +19,7 @@
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
+use crate::EErrorEntity;
 use std::any::Any;
 ///! A base trait representing an object-safe entity, commonly used for
 ///! serialization, deserialization, and string representation.
@@ -33,7 +34,6 @@ use std::any::Any;
 /// - Converting the object to a human-readable string representation.
 //--------------------------------------------------------------------------------------------------
 use std::error::Error;
-
 //--------------------------------------------------------------------------------------------------
 
 ///IEntity
@@ -44,7 +44,7 @@ pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
     ///
     /// - `Ok(Vec<u8>)` containing the serialized bytes if successful.
     /// - `Err(Box<dyn Error>)` if serialization fails.
-    fn to_bytes(&self) -> Result<Vec<u8>, Box<dyn Error>>;
+    fn to_bytes(&self) -> Result<Vec<u8>, Box<EErrorEntity>>;
 
     /// Deserializes an object from a slice of bytes.
     ///
@@ -56,13 +56,12 @@ pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
     ///
     /// - `Ok(Self)` if deserialization is successful.
     /// - `Err(Box<dyn Error>)` if deserialization fails.
-    fn from_bytes(data: &[u8]) -> Result<Self, Box<dyn Error>>
+    fn from_bytes(data: &[u8]) -> Result<Self, Box<EErrorEntity>>
     where
         Self: Sized;
 
-
     ///for
-    fn from_bytes_instance(&self, data: &[u8]) -> Result<Box<dyn IEntity>, Box<dyn Error>>  ;
+    fn from_bytes_instance(&self, data: &[u8]) -> Result<Box<dyn IEntity>, Box<EErrorEntity>>;
 
     /// Outputs a human-readable string representation of the object.
     ///
@@ -74,7 +73,7 @@ pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
     ///
     /// This method uses the `Debug` trait by default. Override this method
     /// to provide a custom representation.
-    fn to_string(&self) -> String ;
+    fn to_string(&self) -> String;
 
     /// Converts the object into a type-erased reference.
     ///
@@ -122,8 +121,10 @@ pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
     ///   or type inspections in highly dynamic use cases.
     fn as_any_mut(&mut self) -> &mut dyn Any;
 
-
-    fn into_any(self: Box<Self>) -> Box<dyn Any> where Self: Sized + 'static {
+    fn into_any(self: Box<Self>) -> Box<dyn Any>
+    where
+        Self: Sized + 'static,
+    {
         self
     }
 }

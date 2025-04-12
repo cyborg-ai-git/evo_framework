@@ -31,7 +31,7 @@ use std::sync::Arc;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
 use async_trait::async_trait;
-use crate::{EBridgeError, IError};
+use crate::{EErrorBridge, IError};
 //--------------------------------------------------------------------------------------------------
 
 /// Represents a default bridge event, identified by a SHA256.
@@ -62,7 +62,7 @@ pub type EventBridgeOnDisconnected = Arc<
 
 /// Type alias for the callback invoked when an error occurs.
 pub type EventBridgeOnError = Arc<
-    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Arc<EBridgeError>) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
+    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Arc<EErrorBridge>) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
     + Send
     + Sync
 >;

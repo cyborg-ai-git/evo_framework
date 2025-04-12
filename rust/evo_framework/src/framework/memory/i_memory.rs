@@ -34,7 +34,7 @@
 //--------------------------------------------------------------------------------------------------
 use crate::framework::entity::i_entity::IEntity;
 use crate::framework::i_query::IQuery;
-use crate::TypeDefaultID;
+use crate::{EErrorEntity, IError, TypeDefaultID};
 use std::error::Error;
 use std::fmt;
 use std::sync::Arc;
@@ -150,7 +150,7 @@ where
     ///
     /// * `Ok(Vec<u8>)` if serialization is successful.
     /// * `Err(Box<dyn Error>)` if serialization fails.
-    fn to_bytes(&self) -> Result<Vec<u8>, Box<dyn Error>>;
+    fn to_bytes(&self) -> Result<Vec<u8>, Box<EErrorEntity>>;
 
     /// Deserializes a collection from a slice of bytes.
     ///
@@ -162,7 +162,7 @@ where
     ///
     /// * `Ok(Self)` if deserialization is successful.
     /// * `Err(Box<dyn Error>)` if deserialization fails.
-    fn from_bytes(data: &[u8]) -> Result<Self, Box<dyn Error>>
+    fn from_bytes(data: &[u8]) -> Result<Self,Box<EErrorEntity> >
     where
         Self: Sized;
 }
