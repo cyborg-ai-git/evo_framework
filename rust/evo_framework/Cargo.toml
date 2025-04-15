@@ -4,7 +4,7 @@
 #---------------------------------------------------------------------------------------------------------------------------------------
 [package]
 name = "evo_framework"
-version = "2025.3.231400"
+version = "2025.4.151347"
 description = "Evo(lution) framework: A powerful framework designed for ai"
 readme = "README.md"
 license-file  = "LICENSE.txt"
@@ -12,16 +12,16 @@ repository = "https://github.com/cyborg-ai-git/evo_framework"
 homepage = "https://github.com/cyborg-ai-git"
 documentation = "https://github.com/cyborg-ai-git/evo_framework"
 keywords = [ "framework", "simulations", "ai"]
-categories = [ "algorithms", "wasm", "games", "data-structures"]
+categories = [ "algorithms", "wasm", "games", "data-structures", "cryptography", "api-bindings"]
 authors = ["CyborgAI <cyborgai.mail@gmail.com>"]
 edition = "2021"
-publish = ["kellnr"]
+#publish = ["cyborgai"]
 
-[http]
-check-revoke = false  # Disables SSL verification (use cautiously)
+#[http]
+#check-revoke = false  # Disables SSL verification (use cautiously)
 #---------------------------------------------------------------------------------------------------------------------------------------
 [dependencies]
-async-trait = {version ="0.1.86"}
+async-trait = {version ="0.1.88"}
 #---------------------------------------------------------------------------------------------------------------------------------------
 [features]
 default = ["doc-uml"]
