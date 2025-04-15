@@ -133,7 +133,7 @@ impl Debug for EErrorEntity {
 
 impl Display for EErrorEntity {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("EApiError")
+        f.debug_struct("EErrorEntity")
             .field("code", &self.code)
             .field("message", &self.message)
             .field("stack", &self.stack)

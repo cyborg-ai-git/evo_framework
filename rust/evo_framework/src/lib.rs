@@ -41,8 +41,11 @@ pub use framework::control::i_control::IControl;
 pub use framework::entity::i_entity::IEntity;
 pub use framework::entity::e_error_entity::EErrorEntity;
 pub use framework::entity::enum_error_entity::EnumErrorEntity;
+
 //Gui
 pub use framework::gui::i_gui::IGui;
+pub use framework::gui::e_error_gui::EErrorGui;
+pub use framework::gui::enum_error_gui::EnumErrorGui;
 
 //Memory
 pub use framework::memory::i_memory::IMemory;

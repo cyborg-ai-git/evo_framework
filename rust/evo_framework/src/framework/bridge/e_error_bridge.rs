@@ -288,6 +288,10 @@ impl IError for EErrorBridge {
     fn set_from(&mut self, from: TypeDefaultID) {
         self.from = from;
     }
+
+    fn get_id(&self) -> TypeDefaultID {
+        self.id
+    }
 }
 
 unsafe impl Send for EErrorBridge {}

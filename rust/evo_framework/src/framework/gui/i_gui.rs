@@ -16,6 +16,7 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
+use crate::framework::gui::e_error_gui::EErrorGui;
 ///! A core trait for graphical objects in the Evo framework.
 ///!
 ///! This trait provides an interface for graphical objects to interact with
@@ -46,7 +47,7 @@ pub trait IGui<Input, Output>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for initialization.
-    fn on_view(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+    fn on_view(&mut self) -> Result<(), Box<EErrorGui>> {
         Ok(())
     }
 
@@ -56,7 +57,7 @@ pub trait IGui<Input, Output>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for cleanup.
-    fn on_hide(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+    fn on_hide(&mut self) -> Result<(), Box<EErrorGui>> {
         Ok(())
     }
 
@@ -67,10 +68,7 @@ pub trait IGui<Input, Output>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for initialization.
-    fn do_view(
-        &mut self,
-        obj: Input,
-    ) -> Result<Output, Box<dyn std::error::Error>> ;
+    fn do_view(&mut self, obj: Input) -> Result<Output, Box<EErrorGui>>;
 
     ///! Invoked when the object is hidden or removed from the graphics system.
     ///! Commonly used for resource cleanup or de-initialization tasks.
@@ -78,10 +76,7 @@ pub trait IGui<Input, Output>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for cleanup.
-    fn do_hide(
-        &mut self,
-        _obj: Input,
-    ) -> Result<(), Box<dyn std::error::Error>> {
+    fn do_hide(&mut self, _obj: Input) -> Result<(), Box<EErrorGui>> {
         Ok(())
     }
 
@@ -91,9 +86,6 @@ pub trait IGui<Input, Output>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be useful during the update.
-    fn do_update(
-        &mut self,
-        _obj: Input,
-    ) -> Result<Output, Box<dyn std::error::Error>>;
+    fn do_update(&mut self, _obj: Input) -> Result<Output, Box<EErrorGui>>;
 }
 //--------------------------------------------------------------------------------------------------

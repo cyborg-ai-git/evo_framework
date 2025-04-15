@@ -51,4 +51,5 @@ pub trait IError: Error + Send + Sync {
     /// # Parameters
     /// - `from`: A `TypeDefaultID` representing the source or originating ID.
     fn set_from(&mut self, from: TypeDefaultID);
+    fn get_id(&self) -> TypeDefaultID;
 }
