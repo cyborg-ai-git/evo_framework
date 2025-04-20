@@ -1,3 +1,4 @@
+name: Apple
 
 on:
   workflow_dispatch:
