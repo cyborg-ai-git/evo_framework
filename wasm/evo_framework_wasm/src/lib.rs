@@ -24,7 +24,7 @@ const EVO_VERSION: u64 = 2025211521;
 //--------------------------------------------------------------------------------------------------
 ///mod
 mod framework;
-pub use evo_framework::{IEntity, IEvo, IGui, IMemory, IQuery, ITime, IUtility, TypeDefaultID, ID};
+pub use evo_framework::{IEntity, IEvo, IGui, IMemory, IQuery, ITime, IUtility, TypeID, ID};
 
 pub use framework::bridge::i_bridge::IBridge;
 pub use framework::bridge::i_bridge_event;

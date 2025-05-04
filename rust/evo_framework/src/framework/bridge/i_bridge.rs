@@ -88,7 +88,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     /// target.
     ///
     /// # Arguments
-    /// * `id_peer_to` - A reference to `TypeDefaultID`, representing the identifier
+    /// * `id_peer_to` - A reference to `TypeID`, representing the identifier
     ///   of the peer connection where the data is sent.
     /// * `data` - A reference to a byte slice containing the data to be transmitted.
     ///

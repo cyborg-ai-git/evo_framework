@@ -43,13 +43,13 @@ pub trait IError: Error + Send + Sync {
     /// Retrieves the originating ID of the error.
     ///
     /// # Returns
-    /// A `TypeDefaultID` representing the source or originating ID of the error.
+    /// A `TypeID` representing the source or originating ID of the error.
     fn get_from(&self) -> TypeID;
 
     /// Sets the originating ID of the error.
     ///
     /// # Parameters
-    /// - `from`: A `TypeDefaultID` representing the source or originating ID.
+    /// - `from`: A `TypeID` representing the source or originating ID.
     fn set_from(&mut self, from: TypeID);
     fn get_id(&self) -> TypeID;
 }

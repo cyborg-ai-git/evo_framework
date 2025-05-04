@@ -24,7 +24,7 @@
 /// # Type Parameters
 ///
 /// * `K` - The type of the unique identifier.
-pub type TypeDefaultID = [u8; 32];
+pub type TypeID = [u8; 32];
 //--------------------------------------------------------------------------------------------------
 
 /// A trait that represents a unique identifier functionality for an entity.
@@ -42,7 +42,7 @@ pub trait ID
     ///
     /// A value of type `KType` that represents the unique identifier.
 
-    fn get_id(&self) -> TypeDefaultID;
+    fn get_id(&self) -> TypeID;
 
     /// Set the unique identifier of the entity.
     ///
@@ -50,7 +50,7 @@ pub trait ID
     ///
     /// * `id` - A value of type `KType` representing the new unique identifier to be set.
 
-    fn set_id(&mut self, id: TypeDefaultID);
+    fn set_id(&mut self, id: TypeID);
 }
 //--------------------------------------------------------------------------------------------------
 */
