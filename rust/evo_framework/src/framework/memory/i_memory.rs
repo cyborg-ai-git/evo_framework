@@ -1,8 +1,6 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-
-//--------------------------------------------------------------------------------------------------
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
 //! ### 202512321
@@ -34,10 +32,8 @@
 //--------------------------------------------------------------------------------------------------
 use crate::framework::entity::i_entity::IEntity;
 use crate::framework::i_query::IQuery;
-use crate::{EErrorEntity, IError, TypeDefaultID};
-use std::error::Error;
+use crate::{IError, TypeID};
 use std::fmt;
-use std::sync::Arc;
 //--------------------------------------------------------------------------------------------------
 
 ///
@@ -69,7 +65,7 @@ use std::sync::Arc;
 /// ## Example Use Case:
 /// This abstraction may be utilized to systemize caching mechanisms where flexible storage
 /// and streamlined retrieval of structured data (entities) are focal points. It interacts
-/// with concurrent environments owing to its compatibility with `Arc`-wrapped entities.
+/// with concurrent environments owing to its compatibility with `Box`-wrapped entities.
 ///
 /// ## Core Methods Overview:
 ///
@@ -99,16 +95,16 @@ where
     ///
     /// # Parameters
     ///
-    /// * `entity` - An `Arc`-wrapped instance of the entity to be added or updated.
-    fn do_set(&mut self, entity: Arc<V>);
+    /// * `entity` - An `Box`-wrapped instance of the entity to be added or updated.
+    fn do_set(&mut self, entity: Box<V>);
 
     /// Inserts or updates an entity in the collection with its associated identifier.
     ///
     /// # Parameters
     ///
     /// * `id` - The unique identifier of the entity.
-    /// * `entity` - An `Arc`-wrapped instance of the entity to be added or updated.
-    fn do_set_with_id(&mut self, id: TypeDefaultID, entity: Arc<V>);
+    /// * `entity` - An `Box`-wrapped instance of the entity to be added or updated.
+    fn do_set_with_id(&mut self, id: TypeID, entity: Box<V>);
 
     /// Retrieves an entity from the collection based on its identifier.
     ///
@@ -118,8 +114,19 @@ where
     ///
     /// # Returns
     ///
-    /// * `Option<&Arc<V>>` - A reference to the `Arc`-wrapped entity if found, otherwise `None`.
-    fn do_get(&self, id: &TypeDefaultID) -> Option<&Arc<V>>;
+    /// * `Option<&Box<V>>` - A reference to the `Box`-wrapped entity if found, otherwise `None`.
+    fn do_get(&self, id: &TypeID) -> Option<&Box<V>>;
+
+    /// Retrieves an entity from the collection based on its identifier.
+    ///
+    /// # Parameters
+    ///
+    /// * `id` - A reference to the unique identifier of the entity.
+    ///
+    /// # Returns
+    ///
+    /// * `Option<&Box<V>>` - A reference to the `Box`-wrapped entity if found, otherwise `None`.
+    fn do_get_mut(&self, id: &TypeID) -> Option<&mut Box<V>>;
 
     /// Queries the collection for entities matching the specified query.
     ///
@@ -129,8 +136,8 @@ where
     ///
     /// # Returns
     ///
-    /// * `Vec<&Arc<V>>` - A list of references to `Arc`-wrapped entities that match the query criteria.
-    fn do_query<Q>(&self, query: &Q) -> Vec<&Arc<V>>
+    /// * `Vec<&Box<V>>` - A list of references to `Box`-wrapped entities that match the query criteria.
+    fn do_query<Q>(&self, query: &Q) -> Vec<&Box<V>>
     where
         Q: IQuery<V>;
 
@@ -139,7 +146,7 @@ where
     /// # Parameters
     ///
     /// * `id` - A reference to the unique identifier of the entity to be deleted.
-    fn do_del(&mut self, id: &TypeDefaultID);
+    fn do_del(&mut self, id: &TypeID);
 
     /// Clears the collection, removing all entities.
     fn do_clear(&mut self);
@@ -150,7 +157,7 @@ where
     ///
     /// * `Ok(Vec<u8>)` if serialization is successful.
     /// * `Err(Box<dyn Error>)` if serialization fails.
-    fn to_bytes(&self) -> Result<Vec<u8>, Box<EErrorEntity>>;
+    fn to_bytes(&self) -> Result<Vec<u8>, Box<dyn IError>>;
 
     /// Deserializes a collection from a slice of bytes.
     ///
@@ -162,7 +169,7 @@ where
     ///
     /// * `Ok(Self)` if deserialization is successful.
     /// * `Err(Box<dyn Error>)` if deserialization fails.
-    fn from_bytes(data: &[u8]) -> Result<Self,Box<EErrorEntity> >
+    fn from_bytes(data: &[u8]) -> Result<Self,Box<dyn IError>>
     where
         Self: Sized;
 }

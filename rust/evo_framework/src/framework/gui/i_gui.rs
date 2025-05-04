@@ -1,8 +1,8 @@
-//#========================================================================================================================================
-//#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
-//#========================================================================================================================================
-
-//--------------------------------------------------------------------------------------------------
+//#=================================================================================================
+//# CyborgAI
+//# CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+//# github: https:#github.com/cyborg-ai-git
+//#=================================================================================================
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
 //! ### 202512321
@@ -16,7 +16,6 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
-use crate::framework::gui::e_error_gui::EErrorGui;
 ///! A core trait for graphical objects in the Evo framework.
 ///!
 ///! This trait provides an interface for graphical objects to interact with
@@ -37,6 +36,7 @@ use crate::framework::gui::e_error_gui::EErrorGui;
 //--------------------------------------------------------------------------------------------------
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
+use crate::IError;
 
 //--------------------------------------------------------------------------------------------------
 pub trait IGui<Input, Output>: ID + IEvo {
@@ -47,7 +47,7 @@ pub trait IGui<Input, Output>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for initialization.
-    fn on_view(&mut self) -> Result<(), Box<EErrorGui>> {
+    fn on_view(&mut self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
@@ -57,7 +57,7 @@ pub trait IGui<Input, Output>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for cleanup.
-    fn on_hide(&mut self) -> Result<(), Box<EErrorGui>> {
+    fn on_hide(&mut self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
@@ -68,7 +68,7 @@ pub trait IGui<Input, Output>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for initialization.
-    fn do_view(&mut self, obj: Input) -> Result<Output, Box<EErrorGui>>;
+    fn do_view(&mut self, obj: Input) -> Result<Output, Box<dyn IError>>;
 
     ///! Invoked when the object is hidden or removed from the graphics system.
     ///! Commonly used for resource cleanup or de-initialization tasks.
@@ -76,7 +76,7 @@ pub trait IGui<Input, Output>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be needed for cleanup.
-    fn do_hide(&mut self, _obj: Input) -> Result<(), Box<EErrorGui>> {
+    fn do_hide(&mut self, _obj: Input) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
@@ -86,6 +86,6 @@ pub trait IGui<Input, Output>: ID + IEvo {
     ///! # Parameters
     ///! - `obj`: An optional reference to custom context or additional data that may
     ///!          be useful during the update.
-    fn do_update(&mut self, _obj: Input) -> Result<Output, Box<EErrorGui>>;
+    fn do_update(&mut self, _obj: Input) -> Result<Output, Box<dyn IError>>;
 }
 //--------------------------------------------------------------------------------------------------

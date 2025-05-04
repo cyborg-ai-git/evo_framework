@@ -1,9 +1,6 @@
 //#========================================================================================================================================
 //#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
 //#========================================================================================================================================
-#![allow(dead_code)]
-#![allow(unused_imports)]
-//--------------------------------------------------------------------------------------------------
 //! [![github]](https://github.com/dtolnay/async-trait)&ensp;[![crates-io]](https://crates.io/crates/async-trait)&ensp;[![docs-rs]](https://docs.rs/async-trait)
 //!
 //! [github]: https://img.shields.io/badge/github-8da0cb?style=for-the-badge&labelColor=555555&logo=github
@@ -24,6 +21,7 @@
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
 use std::fmt::Debug;
+use async_trait::async_trait;
 ///! This module defines the core traits and types for bridging components in the Evo framework.
 ///! Using these traits, developers can handle events such as connection, disconnection, errors
 ///! and message reception. It provides a structured mechanism for managing asynchronous operations and
@@ -36,9 +34,7 @@ use std::fmt::Debug;
 //--------------------------------------------------------------------------------------------------
 use crate::framework::bridge::i_bridge_event::IBridgeEvent;
 use crate::framework::i_id::ID;
-use crate::{IError, TypeDefaultID};
-use async_trait::async_trait;
-use crate::framework::bridge::e_error_bridge::EErrorBridge;
+use crate::{IError, TypeID};
 
 //--------------------------------------------------------------------------------------------------
 /// EnumBridgeKind
@@ -62,7 +58,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     where
         Self: Sized;
 
-    async fn do_init(&mut self) -> Result<(), EErrorBridge>;
+    async fn do_init(&mut self) -> Result<(), Box<dyn IError>>;
     /// Initiates a new connection.
     ///
     /// This is an asynchronous method that attempts to establish a connection
@@ -72,7 +68,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     /// * `Result<(), Box<dyn IError>>`:
     ///   - `Ok(())` if the connection was successfully established.
     ///   - `Err(Box<dyn IError>)` if there is an error during the connection process.
-    async fn do_connect(&self) -> Result<(), EErrorBridge>;
+    async fn do_connect(&self) -> Result<(),  Box<dyn IError>>;
 
     /// Terminates an active connection.
     ///
@@ -83,7 +79,7 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     /// * `Result<(), Box<dyn IError>>`:
     ///   - `Ok(())` if the disconnection was successful.
     ///   - `Err(Box<dyn IError>)` if there is an error during the disconnection process.
-    async fn do_disconnect(&mut self) -> Result<(), EErrorBridge>;
+    async fn do_disconnect(&mut self) -> Result<(),  Box<dyn IError>>;
 
     /// Sends data to a specific connection based on its identifier.
     ///
@@ -100,10 +96,6 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     /// * `Result<(), Box<dyn IError>>`:
     ///   - `Ok(())` if the data was successfully sent.
     ///   - `Err(Box<dyn IError>)` if there is an error during the data transmission process.
-    async fn do_send(
-        &self,
-        _id_peer_to: &TypeDefaultID,
-        _data: &[u8],
-    ) -> Result<(), EErrorBridge>;
+    async fn do_send( &self,_id_peer_to: &TypeID, _data: &[u8], ) -> Result<(),  Box<dyn IError>>;
 }
 //--------------------------------------------------------------------------------------------------

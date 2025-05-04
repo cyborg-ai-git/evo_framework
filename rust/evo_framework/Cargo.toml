@@ -1,10 +1,12 @@
-##========================================================================================================================================
-##   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https:#github.com/cyborg-ai-git
-##========================================================================================================================================
-#---------------------------------------------------------------------------------------------------------------------------------------
+#==================================================================================================
+# CyborgAI
+# CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+# github: https:#github.com/cyborg-ai-git
+#==================================================================================================
 [package]
 name = "evo_framework"
-version = "2025.4.151347"
+version.workspace = true
+edition.workspace = true
 description = "Evo(lution) framework: A powerful framework designed for ai"
 readme = "README.md"
 license-file  = "LICENSE.txt"
@@ -14,16 +16,13 @@ documentation = "https://github.com/cyborg-ai-git/evo_framework"
 keywords = [ "framework", "simulations", "ai"]
 categories = [ "algorithms", "wasm", "games", "data-structures", "cryptography", "api-bindings"]
 authors = ["CyborgAI <cyborgai.mail@gmail.com>"]
-edition = "2021"
 #publish = ["cyborgai"]
-
-#[http]
-#check-revoke = false  # Disables SSL verification (use cautiously)
-#---------------------------------------------------------------------------------------------------------------------------------------
+#==================================================================================================
 [dependencies]
 async-trait = {version ="0.1.88"}
-#---------------------------------------------------------------------------------------------------------------------------------------
+futures = { version = "0.3.31" }
+#==================================================================================================
 [features]
-default = ["doc-uml"]
+#default = ["doc-uml"]
 doc-uml = []
-#---------------------------------------------------------------------------------------------------------------------------------------
+#==================================================================================================

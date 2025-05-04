@@ -19,7 +19,7 @@
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
-use crate::EErrorEntity;
+use crate::{IError};
 use std::any::Any;
 ///! A base trait representing an object-safe entity, commonly used for
 ///! serialization, deserialization, and string representation.
@@ -44,7 +44,7 @@ pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
     ///
     /// - `Ok(Vec<u8>)` containing the serialized bytes if successful.
     /// - `Err(Box<dyn Error>)` if serialization fails.
-    fn to_bytes(&self) -> Result<Vec<u8>, Box<EErrorEntity>>;
+    fn to_bytes(&self) -> Result<Vec<u8>, Box<dyn IError>>;
 
     /// Deserializes an object from a slice of bytes.
     ///
@@ -56,12 +56,12 @@ pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
     ///
     /// - `Ok(Self)` if deserialization is successful.
     /// - `Err(Box<dyn Error>)` if deserialization fails.
-    fn from_bytes(data: &[u8]) -> Result<Self, Box<EErrorEntity>>
+    fn from_bytes(data: &[u8]) -> Result<Self, Box<dyn IError>>
     where
         Self: Sized;
 
     ///for
-    fn from_bytes_instance(&self, data: &[u8]) -> Result<Box<dyn IEntity>, Box<EErrorEntity>>;
+    fn from_bytes_instance(&self, data: &[u8]) -> Result<Box<dyn IEntity>, Box<dyn IError>>;
 
     /// Outputs a human-readable string representation of the object.
     ///

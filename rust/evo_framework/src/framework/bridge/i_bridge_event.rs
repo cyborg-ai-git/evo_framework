@@ -1,8 +1,8 @@
-//#========================================================================================================================================
-//#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
-//#========================================================================================================================================
-#![allow(unused_imports)]
-//--------------------------------------------------------------------------------------------------
+//#=================================================================================================
+//# CyborgAI
+//# CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+//# github: https:#github.com/cyborg-ai-git
+//#=================================================================================================
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## IBridge
 //!
@@ -23,18 +23,13 @@
 /// # Type Parameters
 /// * `key` - The type of the connection identifier.
 //--------------------------------------------------------------------------------------------------
-
-use std::error::Error;
-use std::future::Future;
-use std::pin::Pin;
 use std::sync::Arc;
-use crate::framework::i_id::ID;
-use crate::framework::i_time::ITime;
 use async_trait::async_trait;
-use crate::{EErrorBridge, IError};
+use crate::{IError};
+use futures::future::BoxFuture;
 //--------------------------------------------------------------------------------------------------
 
-/// Represents a default bridge event, identified by a SHA256.
+/// Represents a default bridge event, 
 pub type TypeBridgeEvent = [u8; 32];
 
 /// Represents a unique key for identifying bridge events, defined as a ULONG.
@@ -48,32 +43,21 @@ pub type TypeBridgeEventKey = u64;
 
 /// Type alias for the callback invoked when a connection is established.
 pub type EventBridgeOnConnected = Arc<
-    dyn Fn(TypeBridgeId, TypeBridgeIdPeer) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
-    + Send
-    + Sync
->;
+    dyn Fn(TypeBridgeId, TypeBridgeIdPeer) -> BoxFuture<'static, ()> + Send + Sync>;
 
 /// Type alias for the callback invoked when a connection is disconnected.
 pub type EventBridgeOnDisconnected = Arc<
-    dyn Fn(TypeBridgeId, TypeBridgeIdPeer) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
-    + Send
-    + Sync
->;
+    dyn Fn(TypeBridgeId, TypeBridgeIdPeer) -> BoxFuture<'static, ()> + Send + Sync>;
+
 
 /// Type alias for the callback invoked when an error occurs.
 pub type EventBridgeOnError = Arc<
-    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Arc<EErrorBridge>) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
-    + Send
-    + Sync
->;
+    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Box<dyn IError>) -> BoxFuture<'static, ()> + Send + Sync>;
 
 /// Type alias for the callback invoked when a message is received.
 pub type EventBridgeOnMessage = Arc<
-    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Vec<u8>) -> Pin<Box<dyn Future<Output = ()> + Send + 'static>>
-    + Send
-    + Sync
->;
-
+    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Vec<u8>)-> BoxFuture<'static, ()> + Send + Sync>;
+//---------------------------------------------------------------------------------------------------
 #[async_trait]
 /// IBridgeEvent event section
 pub trait IBridgeEvent {

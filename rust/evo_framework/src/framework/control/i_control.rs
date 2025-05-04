@@ -55,6 +55,8 @@ use crate::framework::i_evo::IEvo;
 ///
 /// Implementers of this trait should ensure thread-safety and idempotence for repeated calls to `on_start`
 use async_trait::async_trait;
+use crate::IError;
+
 #[async_trait]
 pub trait IControl: IEvo {
     /// # do_init
@@ -66,7 +68,7 @@ pub trait IControl: IEvo {
     /// - `Ok(())` if the operation was successful.
     /// - `Err(Box<dyn std::error::Error>)` if an error occurs during the operation.
     ///
-    async fn do_init(&mut self) -> Result<(), Box<dyn std::error::Error>> {
+    async fn do_init(&mut self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
     /// # on_start
@@ -78,7 +80,7 @@ pub trait IControl: IEvo {
     /// - `Ok(())` if the operation was successful.
     /// - `Err(Box<dyn std::error::Error>)` if an error occurs during the operation.
     ///
-    async fn do_start(&self) -> Result<(), Box<dyn std::error::Error>> {
+    async fn do_start(&self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
@@ -90,7 +92,7 @@ pub trait IControl: IEvo {
     ///
     /// - `Ok(())` if the operation was successful.
     /// - `Err(Box<dyn std::error::Error>)` if an error occurs during the operation.
-    async fn do_stop(&self) -> Result<(), Box<dyn std::error::Error>> {
+    async fn do_stop(&self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 }

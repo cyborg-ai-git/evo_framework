@@ -1,5 +1,5 @@
 use std::error::Error;
-use crate::TypeDefaultID;
+use crate::TypeID;
 
 /// A thread-safe and async-safe error trait, extending the standard Error trait.
 /// Provides methods for managing error codes, messages, stack details, and originating IDs.
@@ -7,14 +7,14 @@ pub trait IError: Error + Send + Sync {
     /// Retrieves the error's code.
     ///
     /// # Returns
-    /// A `u8` representing the code of the error.
-    fn get_code(&self) -> u8;
+    /// A `u64` representing the code of the error.
+    fn get_code(&self) -> u64;
 
     /// Sets the error's code.
     ///
     /// # Parameters
-    /// - `code`: A `u8` value representing the code of the error.
-    fn set_code(&mut self, code: u8);
+    /// - `code`: A `u64` value representing the code of the error.
+    fn set_code(&mut self, code: u64);
 
     /// Retrieves the error's message.
     ///
@@ -44,12 +44,12 @@ pub trait IError: Error + Send + Sync {
     ///
     /// # Returns
     /// A `TypeDefaultID` representing the source or originating ID of the error.
-    fn get_from(&self) -> TypeDefaultID;
+    fn get_from(&self) -> TypeID;
 
     /// Sets the originating ID of the error.
     ///
     /// # Parameters
     /// - `from`: A `TypeDefaultID` representing the source or originating ID.
-    fn set_from(&mut self, from: TypeDefaultID);
-    fn get_id(&self) -> TypeDefaultID;
+    fn set_from(&mut self, from: TypeID);
+    fn get_id(&self) -> TypeID;
 }
