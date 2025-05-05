@@ -126,7 +126,7 @@ where
     /// # Returns
     ///
     /// * `Option<&Box<V>>` - A reference to the `Box`-wrapped entity if found, otherwise `None`.
-    fn do_get_mut(&self, id: &TypeID) -> Option<&mut Box<V>>;
+    fn do_get_mut(&mut self, id: &TypeID) -> Option<&mut Box<V>>;
 
     /// Queries the collection for entities matching the specified query.
     ///
