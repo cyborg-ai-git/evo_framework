@@ -34,6 +34,7 @@ use crate::framework::entity::i_entity::IEntity;
 use crate::framework::i_query::IQuery;
 use crate::{IError, TypeID};
 use std::fmt;
+use std::sync::Arc;
 //--------------------------------------------------------------------------------------------------
 
 ///
@@ -96,7 +97,7 @@ where
     /// # Parameters
     ///
     /// * `entity` - An `Box`-wrapped instance of the entity to be added or updated.
-    fn do_set(&mut self, entity: Box<V>);
+    fn do_set(&mut self, entity: Arc<V>);
 
     /// Inserts or updates an entity in the collection with its associated identifier.
     ///
@@ -104,7 +105,7 @@ where
     ///
     /// * `id` - The unique identifier of the entity.
     /// * `entity` - An `Box`-wrapped instance of the entity to be added or updated.
-    fn do_set_with_id(&mut self, id: TypeID, entity: Box<V>);
+    fn do_set_with_id(&mut self, id: TypeID, entity: Arc<V>);
 
     /// Retrieves an entity from the collection based on its identifier.
     ///
@@ -115,7 +116,7 @@ where
     /// # Returns
     ///
     /// * `Option<&Box<V>>` - A reference to the `Box`-wrapped entity if found, otherwise `None`.
-    fn do_get(&self, id: &TypeID) -> Option<&Box<V>>;
+    fn do_get(&self, id: &TypeID) -> Option<&Arc<V>>;
 
     /// Retrieves an entity from the collection based on its identifier.
     ///
@@ -126,7 +127,7 @@ where
     /// # Returns
     ///
     /// * `Option<&Box<V>>` - A reference to the `Box`-wrapped entity if found, otherwise `None`.
-    fn do_get_mut(&mut self, id: &TypeID) -> Option<&mut Box<V>>;
+    fn do_get_mut(&mut self, id: &TypeID) -> Option<&mut Arc<V>>;
 
     /// Queries the collection for entities matching the specified query.
     ///
@@ -137,7 +138,7 @@ where
     /// # Returns
     ///
     /// * `Vec<&Box<V>>` - A list of references to `Box`-wrapped entities that match the query criteria.
-    fn do_query<Q>(&self, query: &Q) -> Vec<&Box<V>>
+    fn do_query<Q>(&self, query: &Q) -> Vec<&Arc<V>>
     where
         Q: IQuery<V>;
 
