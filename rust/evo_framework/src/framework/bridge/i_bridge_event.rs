@@ -52,7 +52,7 @@ pub type EventBridgeOnDisconnected = Arc<
 
 /// Type alias for the callback invoked when an error occurs.
 pub type EventBridgeOnError = Arc<
-    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Box<dyn IError>) -> BoxFuture<'static, ()> + Send + Sync>;
+    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Arc<dyn IError>) -> BoxFuture<'static, ()> + Send + Sync>;
 
 /// Type alias for the callback invoked when a message is received.
 pub type EventBridgeOnMessage = Arc<
