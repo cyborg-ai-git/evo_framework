@@ -8,13 +8,13 @@ pub trait IError: Error + IEntity + Send + Sync {
     ///
     /// # Returns
     /// A `u64` representing the code of the error.
-    fn get_code(&self) -> u64;
+    fn get_code(&self) -> u8;
 
     /// Sets the error's code.
     ///
     /// # Parameters
     /// - `code`: A `u64` value representing the code of the error.
-    fn set_code(&mut self, code: u64);
+    fn set_code(&mut self, code: u8);
 
     /// Retrieves the error's message.
     ///
