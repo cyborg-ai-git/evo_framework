@@ -53,7 +53,4 @@ pub use framework::memory::i_memory::IMemory;
 pub use framework::bridge::i_bridge::TypeBridgeKind;
 pub use framework::bridge::i_bridge_event;
 pub use framework::bridge::i_bridge::IBridge;
-
-//Utility
-pub use framework::utility::i_utility::IUtility;
 //#=================================================================================================

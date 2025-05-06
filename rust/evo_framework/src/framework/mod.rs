@@ -19,4 +19,3 @@ pub(crate) mod i_query;
 ///mod
 pub(crate) mod memory;
 ///mod
-pub(crate) mod utility;
