@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"mod":["bridge","control","entity","foundation","graphic","i_evo","i_id","i_time","foundation"]};
