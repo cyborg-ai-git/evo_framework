@@ -16,10 +16,10 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
+use crate::IError;
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
-use crate::{IError};
 use std::any::Any;
 ///! A base trait representing an object-safe entity, commonly used for
 ///! serialization, deserialization, and string representation.
@@ -34,6 +34,7 @@ use std::any::Any;
 /// - Converting the object to a human-readable string representation.
 //--------------------------------------------------------------------------------------------------
 use std::error::Error;
+use std::sync::Arc;
 //--------------------------------------------------------------------------------------------------
 
 ///IEntity
@@ -61,7 +62,9 @@ pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
         Self: Sized;
 
     ///for
-    fn from_bytes_instance(&self, data: &[u8]) -> Result<Box<dyn IEntity>, Box<dyn IError>>;
+    fn from_bytes_instance(&self, data: &[u8]) -> Result<Self, Box<dyn IError>>
+    where
+        Self: Sized;
 
     /// Outputs a human-readable string representation of the object.
     ///
@@ -122,6 +125,13 @@ pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
     fn as_any_mut(&mut self) -> &mut dyn Any;
 
     fn into_any(self: Box<Self>) -> Box<dyn Any>
+    where
+        Self: Sized + 'static,
+    {
+        self
+    }
+
+    fn into_any_arc(self: Arc<Self>) -> Arc<dyn Any>
     where
         Self: Sized + 'static,
     {
