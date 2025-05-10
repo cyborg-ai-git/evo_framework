@@ -62,9 +62,7 @@ pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
         Self: Sized;
 
     ///for
-    fn from_bytes_instance(&self, data: &[u8]) -> Result<Self, Box<dyn IError>>
-    where
-        Self: Sized;
+    fn from_bytes_instance(&self, data: &[u8]) -> Result<Arc<dyn IEntity>, Box<dyn IError>>;
 
     /// Outputs a human-readable string representation of the object.
     ///
