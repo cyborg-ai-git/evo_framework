@@ -131,11 +131,6 @@ pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
         self
     }
 
-    fn into_any_arc(self: Arc<Self>) -> Arc<dyn Any>
-    where
-        Self: Sized + 'static,
-    {
-        self
-    }
+
 }
 //--------------------------------------------------------------------------------------------------
