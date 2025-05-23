@@ -13,6 +13,9 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
+use crate::IError;
+use async_trait::async_trait;
+use futures::future::BoxFuture;
 ///! This module defines the core traits and types for bridging components in the Evo framework.
 ///! Using these traits, developers can handle events such as connection, disconnection, errors
 ///! and message reception. It provides a structured mechanism for managing asynchronous operations and
@@ -24,14 +27,7 @@
 /// * `key` - The type of the connection identifier.
 //--------------------------------------------------------------------------------------------------
 use std::sync::Arc;
-use async_trait::async_trait;
-use crate::{IError};
-use futures::future::BoxFuture;
 //--------------------------------------------------------------------------------------------------
-
-/// Represents a default bridge event, 
-pub type TypeBridgeEvent = [u8; 32];
-
 /// Represents a unique key for identifying bridge events, defined as a ULONG.
 pub type TypeBridgeId = [u8; 32];
 
@@ -42,21 +38,19 @@ pub type TypeBridgeIdPeer = [u8; 32];
 pub type TypeBridgeEventKey = u64;
 
 /// Type alias for the callback invoked when a connection is established.
-pub type EventBridgeOnConnected = Arc<
-    dyn Fn(TypeBridgeId, TypeBridgeIdPeer) -> BoxFuture<'static, ()> + Send + Sync>;
+pub type EventBridgeOnConnected = Arc<dyn Fn(TypeBridgeId, TypeBridgeIdPeer) -> BoxFuture<'static, ()> + Send + Sync>;
 
 /// Type alias for the callback invoked when a connection is disconnected.
-pub type EventBridgeOnDisconnected = Arc<
-    dyn Fn(TypeBridgeId, TypeBridgeIdPeer) -> BoxFuture<'static, ()> + Send + Sync>;
-
+pub type EventBridgeOnDisconnected =
+    Arc<dyn Fn(TypeBridgeId, TypeBridgeIdPeer) -> BoxFuture<'static, ()> + Send + Sync>;
 
 /// Type alias for the callback invoked when an error occurs.
-pub type EventBridgeOnError = Arc<
-    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Arc<dyn IError>) -> BoxFuture<'static, ()> + Send + Sync>;
+pub type EventBridgeOnError =
+    Arc<dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Arc<dyn IError>) -> BoxFuture<'static, ()> + Send + Sync>;
 
 /// Type alias for the callback invoked when a message is received.
-pub type EventBridgeOnMessage = Arc<
-    dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Vec<u8>)-> BoxFuture<'static, ()> + Send + Sync>;
+pub type EventBridgeOnMessage =
+    Arc<dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Vec<u8>) -> BoxFuture<'static, ()> + Send + Sync>;
 //---------------------------------------------------------------------------------------------------
 #[async_trait]
 /// IBridgeEvent event section
@@ -70,13 +64,13 @@ pub trait IBridgeEvent {
     ///
     /// # Returns
     /// * `key` - A key used to reference the added event handler.
-    async fn add_event_on_connected(&mut self, handler: EventBridgeOnConnected) -> TypeBridgeEventKey;
+    async fn add_event_on_connected(&mut self, handler: EventBridgeOnConnected);
 
     /// Removes a handler for the connection established event.
     ///
     /// # Arguments
     /// * `key` - A reference key used to identify the event handler to be removed.
-    async fn remove_event_on_connected(&mut self, key: TypeBridgeEventKey);
+    async fn remove_event_on_connected(&mut self);
 
     /// Adds a handler for the message received event.
     ///
@@ -87,13 +81,13 @@ pub trait IBridgeEvent {
     ///
     /// # Returns
     /// * `key` - A reference to the added event handler.
-    async fn add_event_on_message(&mut self, handler: EventBridgeOnMessage) -> TypeBridgeEventKey;
+    async fn add_event_on_message(&mut self, handler: EventBridgeOnMessage);
 
     /// Removes a handler for the message received event.
     ///
     /// # Arguments
     /// * `key` - A unique identifier corresponding to the registered handler to be removed.
-    async fn remove_event_on_message(&mut self, key: TypeBridgeEventKey);
+    async fn remove_event_on_message(&mut self);
 
     /// Adds a handler for the connection disconnected event.
     ///
@@ -104,16 +98,13 @@ pub trait IBridgeEvent {
     ///
     /// # Returns
     /// * `key` - A key associated with the specific event handler.
-    async fn add_event_on_disconnected(
-        &mut self,
-        handler: EventBridgeOnDisconnected,
-    ) -> TypeBridgeEventKey;
+    async fn add_event_on_disconnected(&mut self, handler: EventBridgeOnDisconnected);
 
     /// Removes a handler for the connection disconnected event.
     ///
     /// # Arguments
     /// * `key` - The reference to the event handler being removed.
-    async fn remove_event_on_disconnected(&mut self, key: TypeBridgeEventKey);
+    async fn remove_event_on_disconnected(&mut self);
 
     /// Adds a handler for the error event.
     ///
@@ -124,11 +115,12 @@ pub trait IBridgeEvent {
     ///
     /// # Returns
     /// * `key` - A reference key for the registered event handler.
-    async fn add_event_on_error(&mut self, handler: EventBridgeOnError) -> TypeBridgeEventKey;
+    async fn add_event_on_error(&mut self, handler: EventBridgeOnError);
 
     /// Removes a handler for the error event.
     ///
     /// # Arguments
     /// * `key` - The unique identifier of the handler to be removed.
-    async fn remove_event_on_error(&mut self, key: TypeBridgeEventKey);
+    async fn remove_event_on_error(&mut self);
 }
+//#=================================================================================================
