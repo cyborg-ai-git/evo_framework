@@ -1,8 +1,8 @@
-//#=================================================================================================
-//# CyborgAI
-//# CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
-//# github: https:#github.com/cyborg-ai-git
-//#=================================================================================================
+//==================================================================================================
+// CyborgAI
+// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+// github: https:#github.com/cyborg-ai-git
+//==================================================================================================
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## IBridge
 //!
@@ -12,11 +12,6 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
-
-use crate::{IError, TypeID};
-use async_trait::async_trait;
-use futures::future::BoxFuture;
-
 ///! This module defines the core traits and types for bridging components in the Evo framework.
 ///! Using these traits, developers can handle events such as connection, disconnection, errors
 ///! and message reception. It provides a structured mechanism for managing asynchronous operations and
@@ -26,9 +21,12 @@ use futures::future::BoxFuture;
 ///
 /// # Type Parameters
 /// * `key` - The type of the connection identifier.
-//--------------------------------------------------------------------------------------------------
+//==================================================================================================
 use std::sync::Arc;
-//--------------------------------------------------------------------------------------------------
+use crate::{IError, TypeID};
+use async_trait::async_trait;
+use futures::future::BoxFuture;
+//==================================================================================================
 /// Represents a unique key for identifying bridge events, defined as a ULONG.
 pub type TypeBridgeId = [u8; 32];
 
@@ -49,7 +47,7 @@ pub type EventBridgeOnError =
 /// Type alias for the callback invoked when a message is received.
 pub type EventBridgeOnMessage =
     Arc<dyn Fn(TypeBridgeId, TypeBridgeIdPeer, Vec<u8>) -> BoxFuture<'static, ()> + Send + Sync>;
-//---------------------------------------------------------------------------------------------------
+//==================================================================================================
 #[async_trait]
 /// IBridgeEvent event section
 pub trait IBridgeEvent {
