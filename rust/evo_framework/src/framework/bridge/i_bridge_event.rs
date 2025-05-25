@@ -83,7 +83,7 @@ pub trait IBridgeEvent {
     ///
     /// # Arguments
     /// * `key` - A unique identifier corresponding to the registered handler to be removed.
-    async fn remove_event_on_message(&mut self, id: TypeID);
+    async fn remove_event_on_message(&mut self, id: &TypeID);
 
     /// Adds a handler for the connection disconnected event.
     ///
