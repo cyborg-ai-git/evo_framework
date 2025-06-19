@@ -34,11 +34,12 @@ use std::any::Any;
 /// - Converting the object to a human-readable string representation.
 //--------------------------------------------------------------------------------------------------
 use std::error::Error;
+use std::fmt::Debug;
 use std::sync::Arc;
 //--------------------------------------------------------------------------------------------------
 
 ///IEntity
-pub trait IEntity: Any + IEvo + ID + ITime + Send + Sync {
+pub trait IEntity: Any + IEvo + ID + ITime + Debug + Send + Sync {
     /// Serializes the object into a vector of bytes.
     ///
     /// # Returns

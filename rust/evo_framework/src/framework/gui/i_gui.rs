@@ -16,6 +16,7 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 
+use std::fmt::Debug;
 ///! A core trait for graphical objects in the Evo framework.
 ///!
 ///! This trait provides an interface for graphical objects to interact with
@@ -39,7 +40,7 @@ use crate::framework::i_id::ID;
 use crate::IError;
 
 //--------------------------------------------------------------------------------------------------
-pub trait IGui<Input, Output>: ID + IEvo {
+pub trait IGui<Input, Output>: ID + IEvo + Debug {
     ///! Invoked when the object becomes visible or active within the graphics system.
     ///! This method is typically used to handle initialization tasks or set up
     ///! logic specific to the object.

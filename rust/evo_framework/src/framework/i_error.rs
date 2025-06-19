@@ -1,9 +1,10 @@
 use std::error::Error;
+use std::fmt::Debug;
 use crate::{IEntity, TypeID};
 
 /// A thread-safe and async-safe error trait, extending the standard Error trait.
 /// Provides methods for managing error codes, messages, stack details, and originating IDs.
-pub trait IError: Error + IEntity + Send + Sync {
+pub trait IError: Error + IEntity + Debug + Send + Sync + 'static {
     /// Retrieves the error's code.
     ///
     /// # Returns
