@@ -1,15 +1,8 @@
-//#========================================================================================================================================
-//#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
-//#========================================================================================================================================
-//! [![github]](https://github.com/dtolnay/async-trait)&ensp;[![crates-io]](https://crates.io/crates/async-trait)&ensp;[![docs-rs]](https://docs.rs/async-trait)
-//!
-//! [github]: https://img.shields.io/badge/github-8da0cb?style=for-the-badge&labelColor=555555&logo=github
-//! [crates-io]: https://img.shields.io/badge/crates.io-fc8d62?style=for-the-badge&labelColor=555555&logo=rust
-//! [docs-rs]: https://commons.wikimedia.org/wiki/File:Rustacean-orig-noshadow.svg#/media/File:Rustacean-orig-noshadow.svg
-//!
-//! <br>
-//!
-//! <h4>Type erasure for async trait methods</h4>
+//==================================================================================================
+// CyborgAI 
+// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  
+// https://github.com/cyborg-ai-git
+//==================================================================================================
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## IBridge
 //!
@@ -18,8 +11,7 @@
     doc = include_str!("./../../../../Documentation/data/evo_framework.svg")
 )]
 //!
-//! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
-
+//==================================================================================================
 use std::fmt::Debug;
 use async_trait::async_trait;
 ///! This module defines the core traits and types for bridging components in the Evo framework.
@@ -31,12 +23,10 @@ use async_trait::async_trait;
 ///
 /// # Type Parameters
 /// * `K` - The type of the connection identifier.
-//--------------------------------------------------------------------------------------------------
-use crate::framework::bridge::i_bridge_event::IBridgeEvent;
+//==================================================================================================
 use crate::framework::i_id::ID;
 use crate::{IError, TypeID};
-
-//--------------------------------------------------------------------------------------------------
+//==================================================================================================
 /// EnumBridgeKind
 pub type TypeBridgeKind = u8;
 /// Trait for managing bridge components within the Evo framework.
@@ -49,7 +39,7 @@ pub type TypeBridgeKind = u8;
 /// * `K` - The type representing the connection identifier.
 ///
 #[async_trait]
-pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
+pub trait IBridge: ID + Send + Sync + Debug{
     /// Provides the type of the bridge as a 32-bit unsigned integer.
     ///
     /// # Returns
@@ -96,6 +86,6 @@ pub trait IBridge: ID + IBridgeEvent + Send + Sync + Debug{
     /// * `Result<(), Box<dyn IError>>`:
     ///   - `Ok(())` if the data was successfully sent.
     ///   - `Err(Box<dyn IError>)` if there is an error during the data transmission process.
-    async fn do_send( &self,_id_peer_to: &TypeID, _data: &[u8], ) -> Result<(),  Box<dyn IError>>;
+    async fn do_send( &self,_id_peer_to: &TypeID, _data: &[u8] ) -> Result<(),  Box<dyn IError>>;
 }
-//--------------------------------------------------------------------------------------------------
+//==================================================================================================
