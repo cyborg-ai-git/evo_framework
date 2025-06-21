@@ -1,8 +1,8 @@
-//#=================================================================================================
-//# CyborgAI
-//# CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
-//# github: https:#github.com/cyborg-ai-git
-//#=================================================================================================
+//==================================================================================================
+// CyborgAI
+// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+// github: https:#github.com/cyborg-ai-git
+//==================================================================================================
 #![doc(html_logo_url = "https://avatars.githubusercontent.com/u/129898917?v=4")]
 #![doc(html_no_source)]
 //! # Evo Framework
@@ -51,7 +51,7 @@
 
 //--------------------------------------------------------------------------------------------------
 //Evo framework Evo Version
-pub const EVO_VERSION: u64 = 202542355;
+pub const EVO_VERSION: u64 = 2025211731;
 //--------------------------------------------------------------------------------------------------
 ///mod
 mod framework;
@@ -65,8 +65,9 @@ pub use framework::i_time::TypeTime;
 pub use framework::i_error::IError;
 
 //Ai
-
+//Inside evo_core_ai
 //Api
+//Inside evo_core_api
 
 //Control
 pub use framework::control::i_control::IControl;
@@ -82,6 +83,5 @@ pub use framework::memory::i_memory::IMemory;
 
 //Bridge
 pub use framework::bridge::i_bridge::TypeBridgeKind;
-pub use framework::bridge::i_bridge_event;
 pub use framework::bridge::i_bridge::IBridge;
 //#=================================================================================================
