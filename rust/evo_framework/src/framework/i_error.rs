@@ -1,7 +1,12 @@
+//==================================================================================================
+// CyborgAI 
+// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  
+// https://github.com/cyborg-ai-git
+//==================================================================================================
 use std::error::Error;
 use std::fmt::Debug;
 use crate::{IEntity, TypeID};
-
+//==================================================================================================
 /// A thread-safe and async-safe error trait, extending the standard Error trait.
 /// Provides methods for managing error codes, messages, stack details, and originating IDs.
 pub trait IError: Error + IEntity + Debug + Send + Sync + 'static {
@@ -53,3 +58,4 @@ pub trait IError: Error + IEntity + Debug + Send + Sync + 'static {
     /// - `from`: A `TypeID` representing the source or originating ID.
     fn set_from(&mut self, from: TypeID);
 }
+//==================================================================================================

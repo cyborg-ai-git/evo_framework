@@ -3,9 +3,15 @@
 // CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  
 // https://github.com/cyborg-ai-git
 //==================================================================================================
-//! [cyborgai_app_automation]: v20251191054 ()
 //! ## IBridge
+//! The bridge interface module provides functionality for managing connections and data transfer
+//! between components in the Evo framework.
 //!
+//! This module defines traits and types that enable:
+//! - Bridge type identification
+//! - Connection establishment and termination
+//! - Asynchronous data transmission between peers
+//! - Error handling for bridge operations
 #![cfg_attr(
     all(doc, feature = "doc-uml"),
     doc = include_str!("./../../../../Documentation/data/evo_framework.svg")
@@ -14,78 +20,59 @@
 //==================================================================================================
 use std::fmt::Debug;
 use async_trait::async_trait;
-///! This module defines the core traits and types for bridging components in the Evo framework.
-///! Using these traits, developers can handle events such as connection, disconnection, errors
-///! and message reception. It provides a structured mechanism for managing asynchronous operations and
-///! lifecycle events in the framework.
-
-/// Type alias for the callback invoked when a connection is established.
-///
-/// # Type Parameters
-/// * `K` - The type of the connection identifier.
-//==================================================================================================
 use crate::framework::i_id::ID;
 use crate::{IError, TypeID};
 //==================================================================================================
-/// EnumBridgeKind
+
+/// Type alias for the bridge kind identifier. Uses an 8-bit unsigned integer
+/// to categorize different types of bridges in the system.
 pub type TypeBridgeKind = u8;
-/// Trait for managing bridge components within the Evo framework.
+//==================================================================================================
+
+/// Defines the core interface for bridge components that enable communication 
+/// between different parts of the system.
 ///
-/// This trait provides methods for configuring event handlers related to the connection lifecycle
-/// (such as connection establishment, disconnection, error handling, and message reception)
-/// and for defining connection-related operations.
-///
-/// # Type Parameters
-/// * `K` - The type representing the connection identifier.
-///
+/// This trait extends ID, Send, Sync and Debug to provide unique identification
+/// and thread-safe asynchronous communication capabilities.
 #[async_trait]
-pub trait IBridge: ID + Send + Sync + Debug{
-    /// Provides the type of the bridge as a 32-bit unsigned integer.
+pub trait IBridge: ID + Send + Sync + Debug {
+    /// Returns the kind/type identifier for this bridge implementation.
+    ///
+    /// The bridge kind helps categorize and identify different types of bridges
+    /// in the system for appropriate handling.
     ///
     /// # Returns
-    /// * `TypeBridge` - The type of the bridge.
+    /// * `TypeBridgeKind` - An 8-bit identifier representing the bridge type
     fn get_bridge_kind() -> TypeBridgeKind
     where
         Self: Sized;
 
+    /// Initializes the bridge component with required setup.
+    ///
+    /// # Returns
+    /// * `Result<(), Box<dyn IError>>` - Success or error during initialization
     async fn do_init(&mut self) -> Result<(), Box<dyn IError>>;
-    /// Initiates a new connection.
-    ///
-    /// This is an asynchronous method that attempts to establish a connection
-    /// utilizing the IBridge functionality.
-    ///
-    /// # Returns
-    /// * `Result<(), Box<dyn IError>>`:
-    ///   - `Ok(())` if the connection was successfully established.
-    ///   - `Err(Box<dyn IError>)` if there is an error during the connection process.
-    async fn do_connect(&self) -> Result<(),  Box<dyn IError>>;
 
-    /// Terminates an active connection.
+    /// Establishes a connection through the bridge.
     ///
-    /// This is an asynchronous method that gracefully shuts down a previously
-    /// established connection.
-    ///
-    /// # Returns
-    /// * `Result<(), Box<dyn IError>>`:
-    ///   - `Ok(())` if the disconnection was successful.
-    ///   - `Err(Box<dyn IError>)` if there is an error during the disconnection process.
-    async fn do_disconnect(&mut self) -> Result<(),  Box<dyn IError>>;
+    /// # Returns  
+    /// * `Result<(), Box<dyn IError>>` - Success or error during connection
+    async fn do_connect(&self) -> Result<(), Box<dyn IError>>;
 
-    /// Sends data to a specific connection based on its identifier.
-    ///
-    /// This asynchronous method attempts to transmit data to a remote connection
-    /// identified by `id_peer_to`. If successful, the data is delivered to the
-    /// target.
-    ///
-    /// # Arguments
-    /// * `id_peer_to` - A reference to `TypeID`, representing the identifier
-    ///   of the peer connection where the data is sent.
-    /// * `data` - A reference to a byte slice containing the data to be transmitted.
+    /// Terminates an existing bridge connection.
     ///
     /// # Returns
-    /// * `Result<(), Box<dyn IError>>`:
-    ///   - `Ok(())` if the data was successfully sent.
-    ///   - `Err(Box<dyn IError>)` if there is an error during the data transmission process.
-    async fn do_send( &self,_id_peer_to: &TypeID, _data: &[u8] ) -> Result<(),  Box<dyn IError>>;
+    /// * `Result<(), Box<dyn IError>>` - Success or error during disconnection  
+    async fn do_disconnect(&mut self) -> Result<(), Box<dyn IError>>;
+
+    /// Transmits data to a specific peer through the bridge.
+    ///
+    /// # Parameters
+    /// * `id_peer_to` - Unique identifier of the destination peer
+    /// * `data` - Raw bytes to be transmitted
+    ///
+    /// # Returns
+    /// * `Result<(), Box<dyn IError>>` - Success or error during transmission
+    async fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), Box<dyn IError>>;
 }
 //==================================================================================================

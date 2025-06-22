@@ -1,8 +1,8 @@
-//#=================================================================================================
-//# CyborgAI
-//# CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
-//# github: https:#github.com/cyborg-ai-git
-//#=================================================================================================
+//==================================================================================================
+// CyborgAI 
+// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  
+// https://github.com/cyborg-ai-git
+//==================================================================================================
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
 //! ### 202512321
@@ -15,78 +15,100 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
-
+//==================================================================================================
 use std::fmt::Debug;
-///! A core trait for graphical objects in the Evo framework.
-///!
-///! This trait provides an interface for graphical objects to interact with
-///! the underlying system, allowing the handling of initialization, updates
-///! and cleanup tasks. Graphical objects implementing this trait are expected
-///! to provide concrete implementations for lifecycle methods (`on_view`
-///! `on_hide`, and `on_update`) as well as functionalities from the `ID`
-///! and `IEvo` traits.
-///!
-///! # Associated Traits
-///! - [`ID`]: Used for managing unique identifiers of the graphical object.
-///! - [`IEvo`]: Provides versioning and other Evo-specific functionalities for
-///!   the graphical object.
-
-///! # Notes
-///! The `on_view`, `on_hide`, and `on_update` methods are designed as callbacks
-///! that the Evo framework will invoke during the object's lifecycle events.
-//--------------------------------------------------------------------------------------------------
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 use crate::IError;
-
-//--------------------------------------------------------------------------------------------------
+//==================================================================================================
+/// A trait for implementing graphical user interface components.
+///
+/// The `IGui` trait provides a standard interface for GUI components that can be viewed,
+/// hidden, and updated. It includes both lifecycle methods (view/hide) and update logic.
+///
+/// # Type Parameters
+///
+/// * `Input` - The type of input data the GUI component accepts
+/// * `Output` - The type of output data the GUI component produces
+///
+/// # Required Traits
+///
+/// This trait requires implementations of:
+/// * `ID` - For unique identification
+/// * `IEvo` - For version information
+/// * `Debug` - For debugging support
 pub trait IGui<Input, Output>: ID + IEvo + Debug {
-    ///! Invoked when the object becomes visible or active within the graphics system.
-    ///! This method is typically used to handle initialization tasks or set up
-    ///! logic specific to the object.
-    ///!
-    ///! # Parameters
-    ///! - `obj`: An optional reference to custom context or additional data that may
-    ///!          be needed for initialization.
+    /// Handles initialization when the GUI component becomes visible.
+    ///
+    /// Called when the component transitions to a visible state. Use this method
+    /// to set up resources, initialize state, or prepare the component for display.
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(())` - Initialization succeeded
+    /// * `Err(Box<dyn IError>)` - Initialization failed
     fn on_view(&mut self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
-    ///! Invoked when the object is hidden or removed from the graphics system.
-    ///! Commonly used for resource cleanup or de-initialization tasks.
-    ///!
-    ///! # Parameters
-    ///! - `obj`: An optional reference to custom context or additional data that may
-    ///!          be needed for cleanup.
+    /// Handles cleanup when the GUI component is hidden.
+    ///
+    /// Called when the component transitions to a hidden state. Use this method
+    /// to clean up resources or perform state cleanup.
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(())` - Cleanup succeeded  
+    /// * `Err(Box<dyn IError>)` - Cleanup failed
     fn on_hide(&mut self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
-    ///! Invoked when the object becomes visible or active within the graphics system.
-    ///! This method is typically used to handle initialization tasks or set up
-    ///! logic specific to the object.
-    ///!
-    ///! # Parameters
-    ///! - `obj`: An optional reference to custom context or additional data that may
-    ///!          be needed for initialization.
+    /// Processes input data when the component becomes visible.
+    ///
+    /// Called to handle input data during the visibility transition. Implementations
+    /// should process the input and return appropriate output.
+    ///
+    /// # Parameters
+    ///
+    /// * `obj` - Input data to process
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(Output)` - Processing succeeded with output
+    /// * `Err(Box<dyn IError>)` - Processing failed
     fn do_view(&mut self, obj: Input) -> Result<Output, Box<dyn IError>>;
 
-    ///! Invoked when the object is hidden or removed from the graphics system.
-    ///! Commonly used for resource cleanup or de-initialization tasks.
-    ///!
-    ///! # Parameters
-    ///! - `obj`: An optional reference to custom context or additional data that may
-    ///!          be needed for cleanup.
+    /// Processes input data when the component is hidden.
+    ///
+    /// Called to handle input data during the hiding transition. The default
+    /// implementation does nothing.
+    ///
+    /// # Parameters
+    ///
+    /// * `_obj` - Input data to process
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(())` - Processing succeeded
+    /// * `Err(Box<dyn IError>)` - Processing failed
     fn do_hide(&mut self, _obj: Input) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
-    ///! Called during periodic update cycles to enable the object to
-    ///! perform runtime updates, logic processing, or respond to external changes.
-    ///!
-    ///! # Parameters
-    ///! - `obj`: An optional reference to custom context or additional data that may
-    ///!          be useful during the update.
+    /// Updates the component state with new input data.
+    ///
+    /// Called periodically to process updates. Implementations should handle the
+    /// input data and return updated output.
+    ///
+    /// # Parameters
+    ///
+    /// * `_obj` - Input data for the update
+    ///
+    /// # Returns
+    ///
+    /// * `Ok(Output)` - Update succeeded with output
+    /// * `Err(Box<dyn IError>)` - Update failed
     fn do_update(&mut self, _obj: Input) -> Result<Output, Box<dyn IError>>;
 }
-//--------------------------------------------------------------------------------------------------
+//==================================================================================================

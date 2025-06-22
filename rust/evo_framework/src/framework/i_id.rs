@@ -1,8 +1,8 @@
-//#========================================================================================================================================
-//#   CyborgAI CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  https://github.com/cyborg-ai-git
-//#========================================================================================================================================
-
-//--------------------------------------------------------------------------------------------------
+//==================================================================================================
+// CyborgAI 
+// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  
+// https://github.com/cyborg-ai-git
+//==================================================================================================
 //! [cyborgai_app_automation]: v20251191054 ()
 //! ## evo_framework
 //! ### 202512321
@@ -19,13 +19,12 @@
 ///
 /// This trait provides methods to retrieve and set the identifier of an entity.
 /// The identifier can be of any type that implements the generic type parameter `K`.
-
+//==================================================================================================
 /// # Type Parameters
 ///
 /// * `K` - The type of the unique identifier.
 pub type TypeID = [u8; 32];
-//--------------------------------------------------------------------------------------------------
-
+//==================================================================================================
 /// A trait that represents a unique identifier functionality for an entity.
 ///
 /// This trait provides methods to retrieve and assign a unique identifier
@@ -49,4 +48,4 @@ pub trait ID {
 
     fn set_id(&mut self, id: TypeID);
 }
-//--------------------------------------------------------------------------------------------------
+//==================================================================================================

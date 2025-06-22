@@ -1,7 +1,7 @@
 #==================================================================================================
 # CyborgAI
 # CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
-# github: https:#github.com/cyborg-ai-git
+# github: https://github.com/cyborg-ai-git
 #==================================================================================================
 [package]
 name = "evo_framework"
@@ -14,8 +14,8 @@ repository = "https://github.com/cyborg-ai-git/evo_framework"
 homepage = "https://github.com/cyborg-ai-git"
 documentation = "https://github.com/cyborg-ai-git/evo_framework"
 keywords = [ "framework", "simulations", "ai"]
-categories = [ "algorithms", "wasm", "games", "data-structures", "cryptography", "api-bindings"]
-authors = ["CyborgAI <cyborgai.mail@gmail.com>"]
+categories = [  "algorithms", "wasm", "games", "data-structures"]
+authors = ["CyborgAI <https://github.com/cyborg-ai-git>"]
 #publish = ["cyborgai"]
 #==================================================================================================
 [dependencies]
@@ -23,6 +23,6 @@ async-trait = {version ="0.1.88"}
 futures = { version = "0.3.31" }
 #==================================================================================================
 [features]
-#default = ["doc-uml"]
+default = ["doc-uml"]
 doc-uml = []
 #==================================================================================================
