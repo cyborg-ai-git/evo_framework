@@ -43,9 +43,8 @@ pub trait IBridge: ID + Send + Sync + Debug {
     ///
     /// # Returns
     /// * `TypeBridgeKind` - An 8-bit identifier representing the bridge type
-    fn get_bridge_kind() -> TypeBridgeKind
-    where
-        Self: Sized;
+    fn get_bridge_kind(&self) -> TypeBridgeKind;
+
 
     /// Initializes the bridge component with required setup.
     ///
@@ -57,7 +56,7 @@ pub trait IBridge: ID + Send + Sync + Debug {
     ///
     /// # Returns  
     /// * `Result<(), Box<dyn IError>>` - Success or error during connection
-    async fn do_connect(&self) -> Result<(), Box<dyn IError>>;
+    async fn do_connect(&mut self) -> Result<(), Box<dyn IError>>;
 
     /// Terminates an existing bridge connection.
     ///
