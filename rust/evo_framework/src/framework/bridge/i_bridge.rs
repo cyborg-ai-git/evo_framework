@@ -34,7 +34,10 @@ pub type TypeBridgeKind = u8;
 ///
 /// This trait extends ID, Send, Sync and Debug to provide unique identification
 /// and thread-safe asynchronous communication capabilities.
-#[async_trait]
+
+
+#[cfg(not(target_arch = "wasm32"))]
+#[async_trait]  // This keeps Send requirement for non-WASM
 pub trait IBridge: ID + Send + Sync + Debug {
     /// Returns the kind/type identifier for this bridge implementation.
     ///
@@ -56,13 +59,55 @@ pub trait IBridge: ID + Send + Sync + Debug {
     ///
     /// # Returns  
     /// * `Result<(), Box<dyn IError>>` - Success or error during connection
-    async fn do_connect(&mut self) -> Result<(), Box<dyn IError>>;
+    async fn do_connect(&self) -> Result<(), Box<dyn IError>>;
 
     /// Terminates an existing bridge connection.
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during disconnection  
-    async fn do_disconnect(&mut self) -> Result<(), Box<dyn IError>>;
+    async fn do_disconnect(&self) -> Result<(), Box<dyn IError>>;
+
+    /// Transmits data to a specific peer through the bridge.
+    ///
+    /// # Parameters
+    /// * `id_peer_to` - Unique identifier of the destination peer
+    /// * `data` - Raw bytes to be transmitted
+    ///
+    /// # Returns
+    /// * `Result<(), Box<dyn IError>>` - Success or error during transmission
+    async fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), Box<dyn IError>>;
+}
+//==================================================================================================
+#[cfg(target_arch = "wasm32")]
+#[async_trait(?Send)] // This keeps Send requirement for non-WASM
+pub trait IBridge: ID + Sync + Debug {
+    /// Returns the kind/type identifier for this bridge implementation.
+    ///
+    /// The bridge kind helps categorize and identify different types of bridges
+    /// in the system for appropriate handling.
+    ///
+    /// # Returns
+    /// * `TypeBridgeKind` - An 8-bit identifier representing the bridge type
+    fn get_bridge_kind(&self) -> TypeBridgeKind;
+
+
+    /// Initializes the bridge component with required setup.
+    ///
+    /// # Returns
+    /// * `Result<(), Box<dyn IError>>` - Success or error during initialization
+    async fn do_init(&mut self) -> Result<(), Box<dyn IError>>;
+
+    /// Establishes a connection through the bridge.
+    ///
+    /// # Returns
+    /// * `Result<(), Box<dyn IError>>` - Success or error during connection
+    async fn do_connect(&self) -> Result<(), Box<dyn IError>>;
+
+    /// Terminates an existing bridge connection.
+    ///
+    /// # Returns
+    /// * `Result<(), Box<dyn IError>>` - Success or error during disconnection
+    async fn do_disconnect(&self) -> Result<(), Box<dyn IError>>;
 
     /// Transmits data to a specific peer through the bridge.
     ///
