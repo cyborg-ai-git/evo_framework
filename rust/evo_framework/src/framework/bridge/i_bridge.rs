@@ -59,13 +59,13 @@ pub trait IBridge: ID + Send + Sync + Debug {
     ///
     /// # Returns  
     /// * `Result<(), Box<dyn IError>>` - Success or error during connection
-    async fn do_connect(&self) -> Result<(), Box<dyn IError>>;
+    async fn do_connect(&mut self) -> Result<(), Box<dyn IError>>;
 
     /// Terminates an existing bridge connection.
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during disconnection  
-    async fn do_disconnect(&self) -> Result<(), Box<dyn IError>>;
+    async fn do_disconnect(&mut self) -> Result<(), Box<dyn IError>>;
 
     /// Transmits data to a specific peer through the bridge.
     ///
@@ -101,13 +101,13 @@ pub trait IBridge: ID + Sync + Debug {
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during connection
-    async fn do_connect(&self) -> Result<(), Box<dyn IError>>;
+    async fn do_connect(&mut self) -> Result<(), Box<dyn IError>>;
 
     /// Terminates an existing bridge connection.
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during disconnection
-    async fn do_disconnect(&self) -> Result<(), Box<dyn IError>>;
+    async fn do_disconnect(&mut self) -> Result<(), Box<dyn IError>>;
 
     /// Transmits data to a specific peer through the bridge.
     ///
