@@ -1,6 +1,6 @@
 //==================================================================================================
-// CyborgAI 
-// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  
+// CyborgAI
+// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
 // https://github.com/cyborg-ai-git
 //==================================================================================================
 //! [cyborgai_app_automation]: v20251191054 ()
@@ -18,11 +18,11 @@
 
 /// A trait representing the control lifecycle of objects in the Evo framework.
 ///
-/// The IControl trait provides methods for managing an object's lifecycle through 
+/// The IControl trait provides methods for managing an object's lifecycle through
 /// initialization, starting, and stopping phases. It extends the IEvo trait to
 /// incorporate versioning capabilities alongside lifecycle control.
 ///
-/// This trait uses async/await patterns to handle potentially long-running 
+/// This trait uses async/await patterns to handle potentially long-running
 /// lifecycle operations without blocking. All methods provide default no-op
 /// implementations that can be overridden as needed.
 ///
@@ -44,6 +44,7 @@
 use crate::framework::i_evo::IEvo;
 //--------------------------------------------------------------------------------------------------
 
+use crate::IError;
 /// Defines the core lifecycle control interface for objects in the Evo framework.
 ///
 /// # Overview
@@ -51,7 +52,7 @@ use crate::framework::i_evo::IEvo;
 /// The IControl trait provides three key lifecycle methods:
 ///
 /// - Initialization (`do_init`)
-/// - Starting (`do_start`) 
+/// - Starting (`do_start`)
 /// - Stopping (`do_stop`)
 ///
 /// Each method returns a Result to properly handle potential errors during
@@ -73,10 +74,7 @@ use crate::framework::i_evo::IEvo;
 ///
 /// The trait is designed for use in async contexts and implementations must
 /// ensure thread-safety.
-use async_trait::async_trait;
-use crate::IError;
 
-#[async_trait]
 pub trait IControl: IEvo {
     /// Initializes the object and its resources.
     ///
@@ -92,7 +90,7 @@ pub trait IControl: IEvo {
     ///
     /// * `Ok(())` - Initialization succeeded
     /// * `Err(Box<dyn IError>)` - Initialization failed with specific error
-    async fn do_init(&mut self) -> Result<(), Box<dyn IError>> {
+    fn do_init(&mut self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
@@ -110,7 +108,7 @@ pub trait IControl: IEvo {
     ///
     /// * `Ok(())` - Start succeeded  
     /// * `Err(Box<dyn IError>)` - Start failed with specific error
-    async fn do_start(&self) -> Result<(), Box<dyn IError>> {
+    fn do_start(&self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
@@ -128,7 +126,7 @@ pub trait IControl: IEvo {
     ///
     /// * `Ok(())` - Stop succeeded
     /// * `Err(Box<dyn IError>)` - Stop failed with specific error
-    async fn do_stop(&self) -> Result<(), Box<dyn IError>> {
+    fn do_stop(&self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 }
