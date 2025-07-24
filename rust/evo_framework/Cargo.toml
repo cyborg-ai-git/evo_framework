@@ -19,7 +19,7 @@ authors = ["CyborgAI <https://github.com/cyborg-ai-git>"]
 #publish = ["cyborgai"]
 #==================================================================================================
 [dependencies]
-#async-trait = {version ="0.1.88"}
+async-trait = {version ="0.1.88"}
 #==================================================================================================
 [features]
 default = ["doc-uml"]

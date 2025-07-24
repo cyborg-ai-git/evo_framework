@@ -19,6 +19,7 @@
 //!
 //==================================================================================================
 use std::fmt::Debug;
+use async_trait::async_trait;
 use crate::framework::i_id::ID;
 use crate::{IError, TypeID};
 //==================================================================================================
@@ -36,7 +37,7 @@ pub type TypeBridgeKind = u8;
 
 
 #[cfg(not(target_arch = "wasm32"))]
-// This keeps Send requirement for non-WASM
+#[async_trait]  // This keeps Send requirement for non-WASM
 pub trait IBridge: ID + Send + Sync + Debug {
     /// Returns the kind/type identifier for this bridge implementation.
     ///
@@ -52,19 +53,19 @@ pub trait IBridge: ID + Send + Sync + Debug {
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during initialization
-    fn do_init(&mut self) -> Result<(), Box<dyn IError>>;
+    async fn do_init(&mut self) -> Result<(), Box<dyn IError>>;
 
     /// Establishes a connection through the bridge.
     ///
     /// # Returns  
     /// * `Result<(), Box<dyn IError>>` - Success or error during connection
-    fn do_connect(&mut self) -> Result<(), Box<dyn IError>>;
+    async fn do_connect(&mut self) -> Result<(), Box<dyn IError>>;
 
     /// Terminates an existing bridge connection.
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during disconnection  
-    fn do_disconnect(&mut self) -> Result<(), Box<dyn IError>>;
+    async fn do_disconnect(&mut self) -> Result<(), Box<dyn IError>>;
 
     /// Transmits data to a specific peer through the bridge.
     ///
@@ -74,11 +75,11 @@ pub trait IBridge: ID + Send + Sync + Debug {
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during transmission
-    fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), Box<dyn IError>>;
+    async fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), Box<dyn IError>>;
 }
 //==================================================================================================
 #[cfg(target_arch = "wasm32")]
- // This keeps Send requirement for non-WASM
+#[async_trait(?Send)] // This keeps Send requirement for non-WASM
 pub trait IBridge: ID + Sync + Debug {
     /// Returns the kind/type identifier for this bridge implementation.
     ///
@@ -88,24 +89,25 @@ pub trait IBridge: ID + Sync + Debug {
     /// # Returns
     /// * `TypeBridgeKind` - An 8-bit identifier representing the bridge type
     fn get_bridge_kind(&self) -> TypeBridgeKind;
-    
+
+
     /// Initializes the bridge component with required setup.
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during initialization
-    fn do_init(&mut self) -> Result<(), Box<dyn IError>>;
+    async fn do_init(&mut self) -> Result<(), Box<dyn IError>>;
 
     /// Establishes a connection through the bridge.
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during connection
-    fn do_connect(&mut self) -> Result<(), Box<dyn IError>>;
+    async fn do_connect(&self) -> Result<(), Box<dyn IError>>;
 
     /// Terminates an existing bridge connection.
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during disconnection
-    fn do_disconnect(&mut self) -> Result<(), Box<dyn IError>>;
+    async fn do_disconnect(&self) -> Result<(), Box<dyn IError>>;
 
     /// Transmits data to a specific peer through the bridge.
     ///
@@ -115,6 +117,6 @@ pub trait IBridge: ID + Sync + Debug {
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during transmission
-    fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), Box<dyn IError>>;
+    async fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), Box<dyn IError>>;
 }
 //==================================================================================================
