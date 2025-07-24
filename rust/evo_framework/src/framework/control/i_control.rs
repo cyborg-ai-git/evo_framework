@@ -74,7 +74,7 @@ use crate::IError;
 ///
 /// The trait is designed for use in async contexts and implementations must
 /// ensure thread-safety.
-
+#[async_trait::async_trait]
 pub trait IControl: IEvo {
     /// Initializes the object and its resources.
     ///
@@ -90,7 +90,7 @@ pub trait IControl: IEvo {
     ///
     /// * `Ok(())` - Initialization succeeded
     /// * `Err(Box<dyn IError>)` - Initialization failed with specific error
-    fn do_init(&mut self) -> Result<(), Box<dyn IError>> {
+    async fn do_init(&mut self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
@@ -108,7 +108,7 @@ pub trait IControl: IEvo {
     ///
     /// * `Ok(())` - Start succeeded  
     /// * `Err(Box<dyn IError>)` - Start failed with specific error
-    fn do_start(&self) -> Result<(), Box<dyn IError>> {
+    async fn do_start(&self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 
@@ -126,7 +126,7 @@ pub trait IControl: IEvo {
     ///
     /// * `Ok(())` - Stop succeeded
     /// * `Err(Box<dyn IError>)` - Stop failed with specific error
-    fn do_stop(&self) -> Result<(), Box<dyn IError>> {
+    async fn do_stop(&self) -> Result<(), Box<dyn IError>> {
         Ok(())
     }
 }
