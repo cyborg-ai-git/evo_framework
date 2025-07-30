@@ -48,6 +48,14 @@ pub trait IBridge: ID + Send + Sync + Debug {
     /// * `TypeBridgeKind` - An 8-bit identifier representing the bridge type
     fn get_bridge_kind(&self) -> TypeBridgeKind;
 
+    /// Checks if the bridge currently has an active connection.
+    ///
+    /// Returns the current connection status of the bridge, indicating whether
+    /// it is actively connected and able to transmit data.
+    ///
+    /// # Returns
+    /// * `bool` - true if connected, false otherwise
+    fn is_connected(&self) -> bool;
 
     /// Initializes the bridge component with required setup.
     ///
@@ -90,6 +98,14 @@ pub trait IBridge: ID + Sync + Debug {
     /// * `TypeBridgeKind` - An 8-bit identifier representing the bridge type
     fn get_bridge_kind(&self) -> TypeBridgeKind;
 
+    /// Checks if the bridge currently has an active connection.
+    ///
+    /// Returns the current connection status of the bridge, indicating whether
+    /// it is actively connected and able to transmit data.
+    ///
+    /// # Returns
+    /// * `bool` - true if connected, false otherwise
+    fn is_connected(&self) -> bool;
 
     /// Initializes the bridge component with required setup.
     ///
