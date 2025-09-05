@@ -81,6 +81,6 @@ pub trait IBridge: ID + Send + Sync + Debug {
     ///
     /// # Returns
     /// * `Result<(), Box<dyn IError>>` - Success or error during transmission
-    fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), Box<dyn IError>>;
+    async fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), Box<dyn IError>>;
 }
 //==================================================================================================
