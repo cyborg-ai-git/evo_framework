@@ -44,7 +44,7 @@
 use crate::framework::i_evo::IEvo;
 //--------------------------------------------------------------------------------------------------
 
-use crate::IError;
+use crate::{IError, ID};
 /// Defines the core lifecycle control interface for objects in the Evo framework.
 ///
 /// # Overview
@@ -75,7 +75,7 @@ use crate::IError;
 /// The trait is designed for use in async contexts and implementations must
 /// ensure thread-safety.
 #[async_trait::async_trait]
-pub trait IControl: IEvo {
+pub trait IControl: ID {
     /// Initializes the object and its resources.
     ///
     /// This method handles any one-time setup required before the object can be started.

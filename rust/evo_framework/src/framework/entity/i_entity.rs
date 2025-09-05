@@ -40,7 +40,6 @@ use std::any::Any;
 use std::fmt::Debug;
 use std::sync::Arc;
 //==================================================================================================
-
 /// The IEntity trait combines core entity behaviors with type system capabilities
 pub trait IEntity: Any + IEvo + ID + ITime + Debug + Send + Sync {
     /// Serializes this entity instance into a byte vector.
