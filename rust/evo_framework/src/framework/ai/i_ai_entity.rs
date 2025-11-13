@@ -7,7 +7,7 @@
 use std::fmt::Debug;
 use crate::IError;
 //==================================================================================================
-pub trait IAIEntity: Debug + Send + Sync {
+pub trait IAiEntity: Debug + Send + Sync {
 
     fn get_ai_schema() -> &'static str;
     fn to_ai(&self) ->String;
