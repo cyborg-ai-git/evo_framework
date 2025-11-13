@@ -15,13 +15,15 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
-
+//==================================================================================================
 use crate::IError;
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
 use std::any::Any;
-
+use std::fmt::Debug;
+use std::sync::Arc;
+//==================================================================================================
 /// A base trait representing an object-safe entity for data modeling and persistence.
 ///
 /// The IEntity trait defines core functionality needed for objects that need to be:
@@ -36,9 +38,6 @@ use std::any::Any;
 /// By combining key traits like ID, IEvo, and ITime with serialization and 
 /// type erasure capabilities, IEntity provides a complete interface for managing
 /// stateful domain objects in a type-safe and thread-safe way.
-//==================================================================================================
-use std::fmt::Debug;
-use std::sync::Arc;
 //==================================================================================================
 /// The IEntity trait combines core entity behaviors with type system capabilities
 pub trait IEntity: Any + IEvo + ID + ITime + Debug + Send + Sync {

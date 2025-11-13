@@ -7,19 +7,19 @@
 name = "evo_framework"
 version.workspace = true
 edition.workspace = true
-description = "Evo(lution) framework: A powerful framework designed for ai"
-readme = "README.md"
-license-file  = "LICENSE.txt"
-repository = "https://github.com/cyborg-ai-git/evo_framework"
-homepage = "https://github.com/cyborg-ai-git"
-documentation = "https://github.com/cyborg-ai-git/evo_framework"
-keywords = [ "framework", "simulations", "ai"]
-categories = [  "algorithms", "wasm", "games", "data-structures"]
-authors = ["CyborgAI <https://github.com/cyborg-ai-git>"]
+description.workspace = true
+readme.workspace = true
+license-file.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories.workspace = true
+authors.workspace = true
 #publish = ["cyborgai"]
 #==================================================================================================
 [dependencies]
-async-trait = {version ="0.1.88"}
+async-trait = {version ="0.1.89"}
 #==================================================================================================
 [features]
 default = ["doc-uml"]

@@ -8,3 +8,4 @@ pub(crate) mod gui;
 pub(crate) mod i_error;
 pub(crate) mod i_query;
 pub(crate) mod memory;
+pub(crate) mod ai;
