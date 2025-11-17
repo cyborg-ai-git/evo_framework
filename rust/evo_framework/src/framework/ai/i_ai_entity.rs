@@ -8,7 +8,7 @@ use std::fmt::Debug;
 use crate::IError;
 //==================================================================================================
 pub trait IAiEntity: Debug + Send + Sync {
-    
+    fn get_ai_schema(id:&str) -> &'static str;
     fn to_ai(&self, level:u8) -> Result<String, Box<dyn IError>>;
     fn from_ai( code: &str, level:u8) -> Result<Self, Box<dyn IError>>
     where
