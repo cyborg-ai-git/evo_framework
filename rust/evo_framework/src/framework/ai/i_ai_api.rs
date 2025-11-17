@@ -9,7 +9,6 @@ use crate::IError;
 //==================================================================================================
 pub trait IAiApi: Debug + Send + Sync {
 
-    fn get_ai_schema() -> &'static str;
     fn to_ai(&self) ->String;
     fn from_ai( code: &str) ->Result<Self, Box<dyn IError>>
     where
