@@ -46,6 +46,7 @@ pub trait IError: Error + IEntity + Debug + Send + Sync + 'static {
     /// - `stack`: A `&str` representing the stack trace or contextual details.
     fn set_stack(&mut self, stack: String);
 
+    /*
     /// Retrieves the originating ID of the error.
     ///
     /// # Returns
@@ -57,5 +58,7 @@ pub trait IError: Error + IEntity + Debug + Send + Sync + 'static {
     /// # Parameters
     /// - `from`: A `TypeID` representing the source or originating ID.
     fn set_from(&mut self, from: TypeID);
+    
+     */
 }
 //==================================================================================================
