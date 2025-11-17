@@ -69,6 +69,7 @@ pub use framework::i_error::IError;
 pub use framework::ai::i_ai_api::IAiApi;
 pub use framework::ai::i_ai_entity::IAiEntity;
 pub use framework::ai::i_ai_enum::IAiEnum;
+pub use framework::ai::i_ai_schema::IAiSchema;
 //Api
 //Inside evo_core_api
 
