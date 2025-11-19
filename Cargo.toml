@@ -8,7 +8,7 @@ resolver = "2"
 members = ["rust/evo_framework"]
 #==================================================================================================
 [workspace.package]
-version = "2025.11.191843"
+version = "2025.11.191958"
 edition = "2024"
 is_production = false
 level = 1
