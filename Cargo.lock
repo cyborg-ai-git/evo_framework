@@ -15,7 +15,7 @@ dependencies = [
 
 [[package]]
 name = "evo_framework"
-version = "2025.11.191344"
+version = "2025.11.191438"
 dependencies = [
  "async-trait",
 ]
