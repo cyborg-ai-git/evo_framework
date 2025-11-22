@@ -5,11 +5,10 @@
 //==================================================================================================
 //use std::borrow::Cow;
 use std::fmt::Debug;
-use crate::IError;
+use crate::{IError, IEvo};
 //==================================================================================================
-pub trait IAiEnum: Debug + Send + Sync {
-
-    fn get_ai_id() -> &'static str;
+pub trait IAiEnum: IEvo + Debug + Send + Sync {
+    
     fn get_ai_schema() -> &'static str;
     fn to_ai(&self) ->String;
     fn from_ai( code: &str) ->Result<Self, Box<dyn IError>>
