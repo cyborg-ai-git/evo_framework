@@ -51,11 +51,11 @@
 
 //--------------------------------------------------------------------------------------------------
 //Evo framework Evo Version
-pub const EVO_VERSION: u64 = 2025211731;
+pub const EVO_VERSION: u64 = 202511240002;
 //--------------------------------------------------------------------------------------------------
 ///mod
 mod framework;
-
+//..................................................................................................
 pub use framework::i_evo::IEvo;
 pub use framework::i_id::TypeID;
 pub use framework::i_id::ID;
@@ -63,28 +63,29 @@ pub use framework::i_query::IQuery;
 pub use framework::i_time::ITime;
 pub use framework::i_time::TypeTime;
 pub use framework::i_error::IError;
-
+pub use framework::enum_error::EnumError;
+//..................................................................................................
 //Ai
 //Inside evo_core_ai
 pub use framework::ai::i_ai_api::IAiApi;
 pub use framework::ai::i_ai_entity::IAiEntity;
 pub use framework::ai::i_ai_enum::IAiEnum;
-
+//..................................................................................................
 //Api
 //Inside evo_core_api
-
+//..................................................................................................
 //Control
 pub use framework::control::i_control::IControl;
-
+//..................................................................................................
 //Entity
 pub use framework::entity::i_entity::IEntity;
-
+//..................................................................................................
 //Gui
 pub use framework::gui::i_gui::IGui;
-
+//..................................................................................................
 //Memory
 pub use framework::memory::i_memory::IMemory;
-
+//..................................................................................................
 //Bridge
 pub use framework::bridge::i_bridge::TypeBridgeKind;
 pub use framework::bridge::i_bridge::IBridge;

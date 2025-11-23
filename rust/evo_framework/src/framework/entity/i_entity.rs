@@ -16,7 +16,7 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 //==================================================================================================
-use crate::IError;
+use crate::{EnumError, IError};
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
@@ -47,8 +47,8 @@ pub trait IEntity: Any + IEvo + ID + ITime + Debug + Send + Sync {
     ///
     /// Returns a Result containing either:
     /// - `Ok(Vec<u8>)` - Serialized bytes on success
-    /// - `Err(Box<dyn IError>)` - Error details on failure
-    fn to_bytes(&self) -> Result<Vec<u8>, Box<dyn IError>>;
+    /// - `Err(EnumError)` - Error details on failure
+    fn to_bytes(&self) -> Result<Vec<u8>, EnumError>;
 
     /// Creates a new entity instance from serialized bytes.
     ///
@@ -60,8 +60,8 @@ pub trait IEntity: Any + IEvo + ID + ITime + Debug + Send + Sync {
     ///
     /// Returns a Result containing either:
     /// - `Ok(Self)` - New entity instance on success
-    /// - `Err(Box<dyn IError>)` - Error details on failure
-    fn from_bytes(data: &[u8]) -> Result<Self, Box<dyn IError>>
+    /// - `Err(EnumError)` - Error details on failure
+    fn from_bytes(data: &[u8]) -> Result<Self, EnumError>
     where
         Self: Sized;
 
@@ -75,8 +75,8 @@ pub trait IEntity: Any + IEvo + ID + ITime + Debug + Send + Sync {
     ///
     /// Returns a Result containing either:
     /// - `Ok(Arc<dyn IEntity>)` - Type-erased entity reference on success
-    /// - `Err(Box<dyn IError>)` - Error details on failure
-    fn from_bytes_instance(&self, data: &[u8]) -> Result<Arc<dyn IEntity>, Box<dyn IError>>;
+    /// - `Err(EnumError)` - Error details on failure
+    fn from_bytes_instance(&self, data: &[u8]) -> Result<Arc<dyn IEntity>, EnumError>;
 
     /// Returns a human-readable string representation of this entity.
     ///

@@ -15,11 +15,11 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
-//==================================================================================================
-use std::fmt::Debug;
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
-use crate::IError;
+use crate::EnumError;
+//==================================================================================================
+use std::fmt::Debug;
 //==================================================================================================
 /// A trait for implementing graphical user interface components.
 ///
@@ -46,8 +46,8 @@ pub trait IGui<Input, Output>: ID + IEvo + Debug {
     /// # Returns
     ///
     /// * `Ok(())` - Initialization succeeded
-    /// * `Err(Box<dyn IError>)` - Initialization failed
-    fn on_view(&mut self) -> Result<(), Box<dyn IError>> {
+    /// * `Err(EnumError)` - Initialization failed
+    fn on_view(&mut self) -> Result<(), EnumError> {
         Ok(())
     }
 
@@ -59,8 +59,8 @@ pub trait IGui<Input, Output>: ID + IEvo + Debug {
     /// # Returns
     ///
     /// * `Ok(())` - Cleanup succeeded  
-    /// * `Err(Box<dyn IError>)` - Cleanup failed
-    fn on_hide(&mut self) -> Result<(), Box<dyn IError>> {
+    /// * `Err(EnumError)` - Cleanup failed
+    fn on_hide(&mut self) -> Result<(), EnumError> {
         Ok(())
     }
 
@@ -76,8 +76,8 @@ pub trait IGui<Input, Output>: ID + IEvo + Debug {
     /// # Returns
     ///
     /// * `Ok(Output)` - Processing succeeded with output
-    /// * `Err(Box<dyn IError>)` - Processing failed
-    fn do_view(&mut self, obj: Input) -> Result<Output, Box<dyn IError>>;
+    /// * `Err(EnumError)` - Processing failed
+    fn do_view(&mut self, obj: Input) -> Result<Output, EnumError>;
 
     /// Processes input data when the component is hidden.
     ///
@@ -91,8 +91,8 @@ pub trait IGui<Input, Output>: ID + IEvo + Debug {
     /// # Returns
     ///
     /// * `Ok(())` - Processing succeeded
-    /// * `Err(Box<dyn IError>)` - Processing failed
-    fn do_hide(&mut self, _obj: Input) -> Result<(), Box<dyn IError>> {
+    /// * `Err(EnumError)` - Processing failed
+    fn do_hide(&mut self, _obj: Input) -> Result<(), EnumError> {
         Ok(())
     }
 
@@ -108,7 +108,7 @@ pub trait IGui<Input, Output>: ID + IEvo + Debug {
     /// # Returns
     ///
     /// * `Ok(Output)` - Update succeeded with output
-    /// * `Err(Box<dyn IError>)` - Update failed
-    fn do_update(&mut self, _obj: Input) -> Result<Output, Box<dyn IError>>;
+    /// * `Err(EnumError)` - Update failed
+    fn do_update(&mut self, _obj: Input) -> Result<Output, EnumError>;
 }
 //==================================================================================================

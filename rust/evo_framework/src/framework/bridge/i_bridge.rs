@@ -19,7 +19,7 @@
 //!
 //==================================================================================================
 use crate::framework::i_id::ID;
-use crate::{IError, TypeID};
+use crate::{EnumError, TypeID};
 use async_trait::async_trait;
 use std::fmt::Debug;
 //==================================================================================================
@@ -58,20 +58,20 @@ pub trait IBridge: ID + Send + Sync + Debug {
     /// Initializes the bridge component with required setup.
     ///
     /// # Returns
-    /// * `Result<(), Box<dyn IError>>` - Success or error during initialization
-    async fn do_init(&mut self) -> Result<(), Box<dyn IError>>;
+    /// * `Result<(), EnumError>` - Success or error during initialization
+    async fn do_init(&mut self) -> Result<(), EnumError>;
 
     /// Establishes a connection through the bridge.
     ///
     /// # Returns  
-    /// * `Result<(), Box<dyn IError>>` - Success or error during connection
-    async fn do_connect(&self) -> Result<(), Box<dyn IError>>;
+    /// * `Result<(), EnumError>` - Success or error during connection
+    async fn do_connect(&self) -> Result<(), EnumError>;
 
     /// Terminates an existing bridge connection.
     ///
     /// # Returns
-    /// * `Result<(), Box<dyn IError>>` - Success or error during disconnection  
-    async fn do_disconnect(&self, id_client: Option<TypeID>) -> Result<(), Box<dyn IError>>;
+    /// * `Result<(), EnumError>` - Success or error during disconnection
+    async fn do_disconnect(&self, id_client: Option<TypeID>) -> Result<(), EnumError>;
 
     /// Transmits data to a specific peer through the bridge.
     ///
@@ -80,7 +80,7 @@ pub trait IBridge: ID + Send + Sync + Debug {
     /// * `data` - Raw bytes to be transmitted
     ///
     /// # Returns
-    /// * `Result<(), Box<dyn IError>>` - Success or error during transmission
-    async fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), Box<dyn IError>>;
+    /// * `Result<(), EnumError>` - Success or error during transmission
+    async fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), EnumError>;
 }
 //==================================================================================================

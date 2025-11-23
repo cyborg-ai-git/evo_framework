@@ -15,36 +15,8 @@
 )]
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
-
-/// A trait representing the control lifecycle of objects in the Evo framework.
-///
-/// The IControl trait provides methods for managing an object's lifecycle through
-/// initialization, starting, and stopping phases. It extends the IEvo trait to
-/// incorporate versioning capabilities alongside lifecycle control.
-///
-/// This trait uses async/await patterns to handle potentially long-running
-/// lifecycle operations without blocking. All methods provide default no-op
-/// implementations that can be overridden as needed.
-///
-/// # Purpose
-///
-/// The trait enables standardized lifecycle management across different types
-/// of objects in the framework. This includes:
-///
-/// - Initial setup and resource allocation
-/// - Activation and deactivation of functionality
-/// - Proper cleanup and resource release
-///
-/// # Thread Safety
-///
-/// Implementations should ensure thread-safety and idempotency for all lifecycle
-/// methods. Multiple calls to the same method should be handled gracefully.
-///
-//--------------------------------------------------------------------------------------------------
-use crate::framework::i_evo::IEvo;
-//--------------------------------------------------------------------------------------------------
-
-use crate::{IError, ID};
+//==================================================================================================
+use crate::{EnumError, ID};
 /// Defines the core lifecycle control interface for objects in the Evo framework.
 ///
 /// # Overview
@@ -89,8 +61,8 @@ pub trait IControl: ID {
     /// # Returns
     ///
     /// * `Ok(())` - Initialization succeeded
-    /// * `Err(Box<dyn IError>)` - Initialization failed with specific error
-    async fn do_init(&mut self) -> Result<(), Box<dyn IError>> {
+    /// * `Err(EnumError)` - Initialization failed with specific error
+    async fn do_init(&mut self) -> Result<(), EnumError> {
         Ok(())
     }
 
@@ -107,8 +79,8 @@ pub trait IControl: ID {
     /// # Returns
     ///
     /// * `Ok(())` - Start succeeded  
-    /// * `Err(Box<dyn IError>)` - Start failed with specific error
-    async fn do_start(&self) -> Result<(), Box<dyn IError>> {
+    /// * `Err(EnumError)` - Start failed with specific error
+    async fn do_start(&self) -> Result<(), EnumError> {
         Ok(())
     }
 
@@ -125,8 +97,8 @@ pub trait IControl: ID {
     /// # Returns
     ///
     /// * `Ok(())` - Stop succeeded
-    /// * `Err(Box<dyn IError>)` - Stop failed with specific error
-    async fn do_stop(&self) -> Result<(), Box<dyn IError>> {
+    /// * `Err(EnumError)` - Stop failed with specific error
+    async fn do_stop(&self) -> Result<(), EnumError> {
         Ok(())
     }
 }

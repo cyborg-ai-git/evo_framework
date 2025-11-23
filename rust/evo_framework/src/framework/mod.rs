@@ -9,3 +9,4 @@ pub(crate) mod i_error;
 pub(crate) mod i_query;
 pub(crate) mod memory;
 pub(crate) mod ai;
+pub(crate) mod enum_error;
