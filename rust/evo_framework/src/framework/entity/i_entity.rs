@@ -16,7 +16,7 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 //==================================================================================================
-use crate::{EnumError, IError};
+use crate::{EnumError};
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;

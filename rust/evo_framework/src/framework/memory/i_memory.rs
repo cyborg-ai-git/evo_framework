@@ -32,7 +32,7 @@
 //--------------------------------------------------------------------------------------------------
 use crate::framework::entity::i_entity::IEntity;
 use crate::framework::i_query::IQuery;
-use crate::{EnumError, IError, TypeID};
+use crate::{EnumError, TypeID};
 use std::fmt;
 use std::sync::Arc;
 //--------------------------------------------------------------------------------------------------
@@ -170,7 +170,7 @@ where
     ///
     /// * `Ok(Self)` if deserialization is successful.
     /// * `Err(Box<dyn Error>)` if deserialization fails.
-    fn from_bytes(data: &[u8]) -> Result<Self,EnumError>
+    fn from_bytes(data: &[u8]) -> Result<Self, EnumError>
     where
         Self: Sized;
 }

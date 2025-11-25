@@ -145,6 +145,7 @@ pub enum EnumError {
 
     /// DeserEmptyBuffer - Deserialization: buffer is empty when data expected
     DeserEmptyBuffer = 37,
+    
 }
 //--------------------------------------------------------------------------------------------------
 impl IEvo for EnumError {
@@ -252,8 +253,6 @@ impl From<u8> for EnumError {
 
             37 => EnumError::DeserEmptyBuffer,
             
-            
-
             _ => EnumError::InternalError,
         }
     }

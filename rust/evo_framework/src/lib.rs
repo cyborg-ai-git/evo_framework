@@ -62,7 +62,7 @@ pub use framework::i_id::ID;
 pub use framework::i_query::IQuery;
 pub use framework::i_time::ITime;
 pub use framework::i_time::TypeTime;
-pub use framework::i_error::IError;
+//pub use framework::i_error::IError;
 pub use framework::enum_error::EnumError;
 //..................................................................................................
 //Ai
