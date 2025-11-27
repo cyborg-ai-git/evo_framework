@@ -8,10 +8,8 @@ resolver = "2"
 members = ["rust/evo_framework"]
 #==================================================================================================
 [workspace.package]
-version = "2025.11.251836"
+version = "2025.11.271150"
 edition = "2024"
-is_production = false
-level = 1
 description = "Evo(lution) framework: A powerful framework designed for ai"
 readme = "README.md"
 license-file  = "LICENSE.txt"
@@ -21,4 +19,6 @@ documentation = "https://github.com/cyborg-ai-git/evo_framework"
 keywords = [ "framework", "simulations", "ai"]
 categories = [  "algorithms", "wasm", "games", "data-structures"]
 authors = ["CyborgAI <https://github.com/cyborg-ai-git>"]
+is_production = false
+level = 1
 #==================================================================================================

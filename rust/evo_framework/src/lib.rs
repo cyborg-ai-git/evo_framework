@@ -46,15 +46,13 @@
     all(doc, feature = "doc-uml"),
     doc = include_str!("./../../Documentation/data/evo_framework.svg")
 )]
-//!
-//! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
-
 //--------------------------------------------------------------------------------------------------
 //Evo framework Evo Version
 pub const EVO_VERSION: u64 = 202511240002;
 //--------------------------------------------------------------------------------------------------
 ///mod
 mod framework;
+
 //..................................................................................................
 pub use framework::i_evo::IEvo;
 pub use framework::i_id::TypeID;
@@ -62,8 +60,8 @@ pub use framework::i_id::ID;
 pub use framework::i_query::IQuery;
 pub use framework::i_time::ITime;
 pub use framework::i_time::TypeTime;
-//pub use framework::i_error::IError;
 pub use framework::enum_error::EnumError;
+pub use framework::enum_error_message::EnumErrorMessage;
 //..................................................................................................
 //Ai
 //Inside evo_core_ai

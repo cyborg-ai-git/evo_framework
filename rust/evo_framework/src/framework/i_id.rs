@@ -9,15 +9,6 @@
 //!
 //! {_DOC_}
 //!
-#![cfg_attr(
-    all(doc, feature = "doc-uml"),
-    doc = include_str!("./../../../Documentation/data/evo_framework.svg")
-)]
-//!
-//! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
-
-use std::fmt::{Debug, Display};
-
 /// A trait representing a generic entity with a unique identifier.
 ///
 /// This trait provides methods to retrieve and set the identifier of an entity.
