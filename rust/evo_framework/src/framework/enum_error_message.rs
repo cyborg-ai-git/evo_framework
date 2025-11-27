@@ -58,4 +58,14 @@ impl std::fmt::Display for EnumErrorMessage {
         }
     }
 }
+//--------------------------------------------------------------------------------------------------
+impl Into<EnumError> for EnumErrorMessage {
+    fn into(self) -> EnumError {
+        match self {
+            EnumErrorMessage::Simple(error, _) => error,
+            EnumErrorMessage::Stack(error, _, _) => error,
+            EnumErrorMessage::Ai(error, _, _, _, _) => error,
+        }
+    }
+}
 //==================================================================================================
