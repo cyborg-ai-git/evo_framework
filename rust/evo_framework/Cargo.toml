@@ -21,6 +21,14 @@ authors.workspace = true
 [dependencies]
 async-trait = {version ="0.1.89"}
 #==================================================================================================
+[dev-dependencies]
+criterion = "0.5.1"
+
+[[bench]]
+name = "evo_benchmarks"
+harness = false
+
+#==================================================================================================
 [features]
 default = ["doc-uml"]
 doc-uml = []

@@ -3,7 +3,6 @@
 *.onnx
 +.ort
 target
-tests
 run_git_push.sh
 config.toml
 Cargo.lock

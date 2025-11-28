@@ -85,6 +85,39 @@ The Evo Framework includes specialized traits designed to facilitate seamless in
 *   **EnumError**: A comprehensive enumeration representing various error conditions that can occur within the framework. It covers a wide range of categories including validation errors, bridge errors, file I/O errors, and deserialization errors.
 *   **EnumErrorMessage**: An enumeration designed to provide structured error messages. It supports different formats such as simple error messages, stack traces, and AI-specific error reporting with versioning and location information.
 
+---
+
+## Repository Structure
+
+```
+evo_framework/
+├── documentation/              # Framework documentation and diagrams
+│   └── data/                   # PlantUML diagrams and generated SVGs
+├── rust/                       # Rust implementation
+│   └── evo_framework/          # Core Rust framework
+├── python/                     # Python implementation
+│   └── evo_framework/          # Python package with ABCs
+├── cpp/                        # C++ implementation
+│   └── evo_framework/          # Header-only C++ library
+├── c/                          # C implementation
+│   └── evo_framework/          # C library with vtable interfaces
+├── swift/                      # Swift implementation
+│   └── EvoFramework/           # Swift package with protocols
+├── unity/                      # Unity (C#) implementation
+│   └── evo_framework/          # Unity-compatible C# library
+├── wasm/                       # TypeScript/WebAssembly implementation
+│   └── evo-framework/          # TypeScript package
+├── unreal/                     # Unreal Engine implementation
+│   └── EvoFramework/           # Unreal C++ plugin
+└── README.md                   # This file
+```
+
+Each language implementation includes:
+- Core interfaces and types
+- Comprehensive tests
+- Performance benchmarks
+- Language-specific documentation
+
 
 ---
 

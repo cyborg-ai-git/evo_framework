@@ -1,0 +1,19 @@
+#!/bin/bash
+#===================================================================================================
+# CyborgAI 
+# CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  
+# https://github.com/cyborg-ai-git
+#===================================================================================================
+
+echo "🎯 Unreal Engine Tests..."
+
+echo "⚠️  Unreal tests must be run from Unreal Editor:"
+echo "   1. Open project in Unreal Editor"
+echo "   2. Tools → Test Automation"
+echo "   3. Select 'EvoFramework' tests"
+echo "   4. Click 'Start Tests'"
+echo ""
+echo "For automated testing, use Unreal's command-line automation:"
+echo "   UnrealEditor.exe YourProject.uproject -ExecCmds=\"Automation RunTests EvoFramework\" -unattended -nopause -NullRHI -log"
+
+#===================================================================================================
