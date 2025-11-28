@@ -1,0 +1,28 @@
+{
+    "name": "evo-framework",
+    "version": "2025.11.28",
+    "description": "EVO Framework - TypeScript/WebAssembly Implementation",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "build": "tsc",
+        "test": "jest",
+        "bench": "node benchmarks/framework.bench.js"
+    },
+    "keywords": [
+        "evo",
+        "framework",
+        "typescript",
+        "webassembly"
+    ],
+    "author": "CyborgAI",
+    "license": "CC-BY-NC-ND-4.0",
+    "devDependencies": {
+        "@types/jest": "^29.5.0",
+        "@types/node": "^20.0.0",
+        "benchmark": "^2.1.4",
+        "jest": "^29.5.0",
+        "ts-jest": "^29.1.0",
+        "typescript": "^5.0.0"
+    }
+}

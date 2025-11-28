@@ -7,7 +7,7 @@
 PACKAGE_NAME="evo-framework"
 DIRECTORY_BASE=$(dirname "$(realpath "$0")")
 #--------------------------------------------------------------------------------------------------
-clear
+#clear
 #--------------------------------------------------------------------------------------------------
 echo "🟢 RUN benchmarks for $PACKAGE_NAME (TypeScript/Wasm)"
 current_time=$(date +"%Y.%-m.%-d%H%M")
@@ -18,6 +18,8 @@ cd "$DIRECTORY_BASE/.." || exit
 #--------------------------------------------------------------------------------------------------
 echo "Installing dependencies..."
 npm install --silent
+echo "Building project..."
+npm run build
 echo "Running TypeScript benchmarks with Benchmark.js..."
 npm run bench
 #--------------------------------------------------------------------------------------------------

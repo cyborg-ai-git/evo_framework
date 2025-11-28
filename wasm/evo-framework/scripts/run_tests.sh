@@ -7,7 +7,7 @@
 PACKAGE_NAME="evo-framework"
 DIRECTORY_BASE=$(dirname "$(realpath "$0")")
 #--------------------------------------------------------------------------------------------------
-clear
+#clear
 #--------------------------------------------------------------------------------------------------
 echo "🟢 RUN tests for $PACKAGE_NAME (TypeScript/Wasm)"
 current_time=$(date +"%Y.%-m.%-d%H%M")

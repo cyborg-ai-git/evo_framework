@@ -45,11 +45,11 @@ namespace evo_framework {
         BridgeId = 29,
         FileRead = 30,
         FileWrite = 31,
-        FileAppend = 32
-        DeserOutOfBounds = 33
-        DeserInvalidLength = 34
-        DeserInvalidUtf8 = 35
-        DeserOverflow = 36
+        FileAppend = 32,
+        DeserOutOfBounds = 33,
+        DeserInvalidLength = 34,
+        DeserInvalidUtf8 = 35,
+        DeserOverflow = 36,
         DeserEmptyBuffer = 37
     };
 

@@ -7,7 +7,7 @@
 PACKAGE_NAME="EvoFramework"
 DIRECTORY_BASE=$(dirname "$(realpath "$0")")
 #--------------------------------------------------------------------------------------------------
-clear
+#clear
 #--------------------------------------------------------------------------------------------------
 echo "🟢 RUN tests for $PACKAGE_NAME (Swift)"
 current_time=$(date +"%Y.%-m.%-d%H%M")

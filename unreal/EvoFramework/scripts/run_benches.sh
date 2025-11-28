@@ -7,7 +7,7 @@
 PACKAGE_NAME="EvoFramework"
 DIRECTORY_BASE=$(dirname "$(realpath "$0")")
 #--------------------------------------------------------------------------------------------------
-clear
+#clear
 #--------------------------------------------------------------------------------------------------
 echo "🟢 RUN benchmarks for $PACKAGE_NAME (Unreal Engine)"
 current_time=$(date +"%Y.%-m.%-d%H%M")

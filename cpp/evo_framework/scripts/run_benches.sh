@@ -7,7 +7,7 @@
 PACKAGE_NAME="evo_framework"
 DIRECTORY_BASE=$(dirname "$(realpath "$0")")
 #--------------------------------------------------------------------------------------------------
-clear
+#clear
 #--------------------------------------------------------------------------------------------------
 echo "🟢 RUN benchmarks for $PACKAGE_NAME (C++)"
 current_time=$(date +"%Y.%-m.%-d%H%M")

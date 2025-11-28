@@ -14,7 +14,7 @@
 //! - Error handling for bridge operations
 #![cfg_attr(
     all(doc, feature = "doc-uml"),
-    doc = include_str!("./../../../../Documentation/data/evo_framework.svg")
+    doc = include_str!("../../../../../documentation/data/evo_framework.svg")
 )]
 //!
 //==================================================================================================

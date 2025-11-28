@@ -16,7 +16,7 @@
 //!
 #![cfg_attr(
     all(doc, feature = "doc-uml"),
-    doc = include_str!("../../documentation/data/enum7113738324676985404.svg")
+    doc = include_str!("../../../../documentation/data/evo_framework.svg")
 )]
 
 //!
