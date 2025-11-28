@@ -1,17 +1,95 @@
-### CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International          
-
-### https://github.com/cyborg-ai-git                                                      
-
-# evo_framewok-rust
-
-
-
-## [CyborgAI](https://cyborgai.fly.dev) 
-
 <img src="https://avatars.githubusercontent.com/u/129898917?v=4" alt="cyborgai" width="256" height="256">
 
+---
+
+## [CyborgAI](https://github.com/cyborg-ai-git) (https://github.com/cyborg-ai-git)
+
+---
+
+# EVO framework DOC
+
+---
+
+> ⚠️ **BETA DISCLAIMER**: The EVO framework AI is currently in beta version. The documentation may change.
+
+---
+
+## License
+
+### License Explanation
+The CyborgAI project begins with the most restrictive Creative Commons license (CC BY-NC-ND 4.0) to safeguard the community's work from unauthorized code use and exploitation. This license prohibits commercial use and derivative works without explicit permission, ensuring that early contributions remain protected and value accrues to legitimate participants.
+
+As development milestones are achieved and community contributions expand, the license restrictions will gradually reduce according to our progressive decentralization roadmap, ultimately making the code more accessible to everyone.
+
+### License Evolution Strategy
+
+The licensing strategy serves multiple purposes:
+
+* Protects initial intellectual property investment during high-risk development phases
+* Creates controlled commercialization paths that direct revenue back to contributors
+* Establishes clear boundaries for permissible usage during ecosystem growth
+* Provides a transparent pathway toward eventual open access when appropriate safeguards are in place
+* Discourages early forks that could fragment the community before critical mass is achieved
+
+### License Terms
+> #### CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+> Attribution Required: All usage must credit CyborgAI and original contributors
+> Non-Commercial: Commercial usage requires explicit written permission
+> No Derivatives: Modified versions cannot be distributed without authorization
+> Community Protection: Ensures value flows back to legitimate ecosystem participants
+
+---
+
+## 🎥 Demo Video
+[![EVO framework DOC Demo](https://img.youtube.com/vi/OnZAlOs09p4/maxresdefault.jpg)](https://www.youtube.com/watch?v=OnZAlOs09p4)
+
+
+*Click the image above to watch the demo video on YouTube*
+
+---
 ## Documentation
-evo_framewok-rust [Documentation](...)
+
+![Evo Framework Diagram](../../documentation/data/evo_framework.svg)
+
+This framework provides a set of core traits and components for building evolutionary, modular, and scalable systems.
+
+### Core Traits
+
+*   **IEvo**: Represents an evolutionary versioning trait. It provides functionality to retrieve version information specific to an implementation, including a global framework version and an instance-specific version.
+*   **ID**: A trait representing a generic entity with a unique identifier. It provides methods to retrieve and set the identifier, which is typically a fixed-length byte array.
+*   **ITime**: Provides an interface for managing time-related information. Types that implement this trait can store a time value and provide methods to retrieve or update it, useful for temporal events or time-stamped entries.
+*   **IQuery**: Defines the structure for creating query objects that can be used to match keys and values in a collection of entities. It allows for flexible querying based on custom logic.
+
+### Framework Components
+
+*   **IControl**: Defines the core lifecycle control interface for objects in the framework. It includes methods for initialization, starting, and stopping operations, allowing for structured lifecycle management.
+*   **IEntity**: A base trait representing an object-safe entity for data modeling and persistence. It combines core traits like ID, IEvo, and ITime with capabilities for serialization, deserialization, and type erasure, making it suitable for managing stateful domain objects.
+*   **IBridge**: Provides functionality for managing connections and data transfer between components. It defines methods for connection establishment, termination, and asynchronous data transmission between peers.
+*   **IGui**: A trait for implementing graphical user interface components. It provides a standard interface for components that can be viewed, hidden, and updated, handling both lifecycle transitions and input processing.
+*   **IMemory**: Represents core foundational operations for managing entity collections. It provides methods to set, retrieve, query, and delete entities, serving as an abstraction for storage and retrieval mechanisms.
+
+### AI Framework Integration
+
+The Evo Framework includes specialized traits designed to facilitate seamless integration with Artificial Intelligence systems. These traits enable entities and enumerations to be easily understood, manipulated, and generated by AI models.
+
+*   **IAiApi**: This trait serves as the primary entry point for AI interactions. It defines the contract for initializing AI subsystems and retrieving specific AI API implementations. Key functionalities include:
+    *   Retrieving the collective schemas of all AI-compatible entities, allowing the AI to understand the data structures it interacts with.
+    *   Initializing the AI environment to ensure all necessary models and connections are established.
+    *   Dynamically retrieving specific AI API instances based on unique identifiers and entity names, enabling flexible and context-aware AI operations.
+
+*   **IAiEntity**: This trait bridges the gap between Rust structs and AI models. By implementing `IAiEntity`, a struct becomes "AI-aware".
+    *   It provides a standardized way to export its schema, defining its structure for the AI.
+    *   It supports serialization to an AI-friendly format (e.g., a string representation suitable for LLM prompts or context), allowing the current state of the entity to be shared with the AI.
+    *   It enables deserialization from AI-generated content, allowing the AI to create or modify entities within the system.
+
+*   **IAiEnum**: Similar to `IAiEntity`, this trait is tailored for enumerations. It ensures that state variants and control flags can be accurately communicated to and from the AI.
+    *   It allows enums to define their schema, ensuring the AI understands the valid set of options.
+    *   It provides methods to convert enum variants to and from their string representations, facilitating precise control logic driven by AI decisions.
+
+### Error Handling
+
+*   **EnumError**: A comprehensive enumeration representing various error conditions that can occur within the framework. It covers a wide range of categories including validation errors, bridge errors, file I/O errors, and deserialization errors.
+*   **EnumErrorMessage**: An enumeration designed to provide structured error messages. It supports different formats such as simple error messages, stack traces, and AI-specific error reporting with versioning and location information.
 
 ## Installation
 
