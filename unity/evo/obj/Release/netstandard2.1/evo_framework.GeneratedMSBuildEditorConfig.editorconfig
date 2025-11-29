@@ -1,0 +1,5 @@
+is_global = true
+build_property.RootNamespace = EvoFramework
+build_property.ProjectDir = /home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 

@@ -46,45 +46,40 @@ This is the Unity (C#) implementation of the EVO Framework, providing interface-
 
 ---
 
-## Testing
+## Testing and Benchmarking
 
-### In Unity Editor
+The framework includes a standalone console runner for tests and benchmarks, allowing execution without opening the Unity Editor.
 
+### Running Tests
+
+Execute the test runner script:
+
+```bash
+./scripts/run_tests.sh
+```
+
+This will:
+1. Build the `evo_framework` as a DLL.
+2. Run the `test_unity` console application in test mode.
+
+### Running Benchmarks
+
+Execute the benchmark runner script:
+
+```bash
+./scripts/run_benches.sh
+```
+
+This will:
+1. Build the `evo_framework` as a DLL.
+2. Run the `test_unity` console application in benchmark mode.
+
+### In Unity Editor (Legacy)
+
+You can still use the Unity Test Runner if you import the source code directly into `Assets/`.
 1. Open Unity Editor
 2. Go to **Window → General → Test Runner**
-3. Click **PlayMode** or **EditMode** tab
-4. Select **EvoFramework** tests
-5. Click **Run All** or **Run Selected**
-
-### Performance Tests
-
-Performance tests use Unity's **Performance Testing API**:
-
-1. Install the **Performance Testing** package via Package Manager
-2. Run performance tests from Test Runner
-3. View results in **Window → Analysis → Performance Test Report**
-
----
-
-## Benchmarking
-
-Unity performance tests measure:
-- Method execution time
-- Memory allocation
-- Frame timing
-
-Configure benchmark iterations in test attributes:
-
-```csharp
-[Test, Performance]
-public void BenchmarkTest()
-{
-    Measure.Method(() => { /* code */ })
-        .WarmupCount(10)
-        .MeasurementCount(100)
-        .Run();
-}
-```
+3. Select **EvoFramework** tests
 
 ---
 
