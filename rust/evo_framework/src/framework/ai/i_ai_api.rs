@@ -6,9 +6,26 @@
 use crate::{EnumError, EnumErrorMessage, IEntity, IEvo, TypeID};
 use std::fmt::Debug;
 //==================================================================================================
-pub trait IAiApi: IEvo +Debug + Send + Sync {
-    fn get_ai_schemas(&self) -> String;
+pub trait IAiApi: IEvo + Debug + Send + Sync {
+
+    /// do_init_ai
+    /// to register API events
     fn do_init_ai(&self) -> Result<(), EnumError>;
+
+    /// get_ai_schemas
+    /// return API_SCHEMA to use with llm
+    fn get_ai_schemas(&self) -> String;
+
+    /// get_ai_schemas
+    /// return ENTITY_SCHEMA to use with llm
+    fn get_ai_entity_schemas(&self) -> String;
+
+    /// get_ai_examples
+    /// return API examples to use with llm
+    fn get_ai_examples(&self) -> String;
+
+    /// get_ai_api
+    /// return ENTITY input param
     fn get_ai_api(&self, id_api: &u64, ai_entity: &str) -> Result<(TypeID, Box<dyn IEntity>), EnumErrorMessage>;
 }
 //==================================================================================================
