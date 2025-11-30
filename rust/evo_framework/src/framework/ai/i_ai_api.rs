@@ -14,7 +14,7 @@ pub trait IAiApi: IEvo + Debug + Send + Sync {
 
     /// get_ai_schemas
     /// return API_SCHEMA to use with llm
-    fn get_ai_schemas(&self) -> String;
+    fn get_ai_api_schemas(&self) -> String;
 
     /// get_ai_schemas
     /// return ENTITY_SCHEMA to use with llm
