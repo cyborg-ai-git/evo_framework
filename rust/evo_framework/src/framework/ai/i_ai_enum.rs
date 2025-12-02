@@ -11,7 +11,7 @@ pub trait IAiEnum: IEvo + Debug + Send + Sync {
 
     /// get_ai_id
     /// return ENUM_ID
-    fn get_ai_id(&self) -> &'static str;
+    fn get_ai_id() -> &'static str;
 
     fn get_ai_schema() -> &'static str;
     fn to_ai(&self) -> String;

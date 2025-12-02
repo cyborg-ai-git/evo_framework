@@ -10,7 +10,7 @@ pub trait IAiApi: IEvo + Debug + Send + Sync {
 
     /// get_ai_id
     /// return API_ID
-    fn get_ai_id(&self) -> &'static str;
+    fn get_ai_id() -> &'static str;
 
     /// do_init_ai
     /// to register API events
