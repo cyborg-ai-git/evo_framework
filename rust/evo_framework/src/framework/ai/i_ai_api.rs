@@ -30,6 +30,6 @@ pub trait IAiApi: IEvo + Debug + Send + Sync {
 
     /// get_ai_api
     /// return ENTITY input param
-    fn get_ai_api(&self, id_api: &u64, ai_entity: &str) -> Result<(TypeID, Box<dyn IEntity>), EnumErrorMessage>;
+    fn get_ai_api(&self, id_api: &str, ai_entity: &str) -> Result<(TypeID, Box<dyn IEntity>), EnumErrorMessage>;
 }
 //==================================================================================================
