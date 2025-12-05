@@ -60,8 +60,8 @@ pub use framework::i_id::ID;
 pub use framework::i_query::IQuery;
 pub use framework::i_time::ITime;
 pub use framework::i_time::TypeTime;
-pub use framework::enum_error::EnumError;
-pub use framework::enum_error_message::EnumErrorMessage;
+pub use framework::error::enum_error_message::EnumErrorMessage;
+pub use framework::error::enum_error::EnumError;
 //..................................................................................................
 //Ai
 //Inside evo_core_ai

@@ -145,7 +145,102 @@ pub enum EnumError {
 
     /// DeserEmptyBuffer - Deserialization: buffer is empty when data expected
     DeserEmptyBuffer = 37,
-    
+
+    // ==================== EPQB Security Error Codes ====================
+
+    /// ReplayDuplicateEntity - Replay attack: duplicate entity ID detected
+    ReplayDuplicateEntity = 38,
+
+    /// ReplayTimestampExpired - Replay attack: message timestamp is too old
+    ReplayTimestampExpired = 39,
+
+    /// ReplayTimestampFuture - Replay attack: message timestamp is in the future
+    ReplayTimestampFuture = 40,
+
+    /// ReplayCacheFull - Replay protection: entity cache capacity exceeded
+    ReplayCacheFull = 41,
+
+    /// SignatureMissing - Handshake: signature is missing from message
+    SignatureMissing = 42,
+
+    /// SignatureInvalid - Handshake: signature verification failed
+    SignatureInvalid = 43,
+
+    /// SignatureKeyNotFound - Handshake: cannot retrieve signing key for verification
+    SignatureKeyNotFound = 44,
+
+    /// SignatureAlgorithmMismatch - Handshake: unsupported signature algorithm
+    SignatureAlgorithmMismatch = 45,
+
+    /// RateLimitExceeded - Rate limiting: request rate limit exceeded
+    RateLimitExceeded = 46,
+
+    /// RateLimitTemporaryBlock - Rate limiting: peer temporarily blocked
+    RateLimitTemporaryBlock = 47,
+
+    /// RateLimitPermanentBlock - Rate limiting: peer permanently blocked
+    RateLimitPermanentBlock = 48,
+
+    /// ConnectionStateInvalid - Connection: invalid state transition attempted
+    ConnectionStateInvalid = 49,
+
+    /// ConnectionTimeout - Connection: state timeout occurred
+    ConnectionTimeout = 50,
+
+    /// ConnectionClosed - Connection: connection has been closed
+    ConnectionClosed = 51,
+
+    /// KeyConfirmationFailed - Key confirmation: HMAC verification failed
+    KeyConfirmationFailed = 52,
+
+    /// KeyConfirmationTimeout - Key confirmation: confirmation message timeout
+    KeyConfirmationTimeout = 53,
+
+    /// KeyZeroizationFailed - Key management: secure key zeroization failed
+    KeyZeroizationFailed = 54,
+
+    /// HandshakeStateInvalid - Handshake: invalid handshake state
+    HandshakeStateInvalid = 55,
+
+    /// HandshakeTimeout - Handshake: handshake timeout occurred
+    HandshakeTimeout = 56,
+
+    /// DecryptionFailed - Cryptographic: decryption operation failed
+    DecryptionFailed = 57,
+
+    /// EncryptionFailed - Cryptographic: encryption operation failed
+    EncryptionFailed = 58,
+
+    /// AkeClientSendFailed - AKE: client send operation failed
+    AkeClientSendFailed = 59,
+
+    /// AkeServerReceiveFailed - AKE: server receive operation failed
+    AkeServerReceiveFailed = 60,
+
+    /// AkeServerSendFailed - AKE: server send operation failed
+    AkeServerSendFailed = 61,
+
+    /// AkeClientConfirmFailed - AKE: client confirm operation failed
+    AkeClientConfirmFailed = 62,
+
+    /// MessageTampered - Security: message integrity check failed (AES-GCM auth tag)
+    MessageTampered = 63,
+
+    /// CertificateExpired - Certificate: peer certificate has expired
+    CertificateExpired = 64,
+
+    /// CertificateRevoked - Certificate: peer certificate has been revoked
+    CertificateRevoked = 65,
+
+    /// CertificateChainInvalid - Certificate: certificate chain validation failed
+    CertificateChainInvalid = 66,
+
+    /// MasterPeerUnavailable - Master Peer: master peer is not available
+    MasterPeerUnavailable = 67,
+
+    /// MasterPeerResponseInvalid - Master Peer: invalid response from master peer
+    MasterPeerResponseInvalid = 68,
+
 }
 //--------------------------------------------------------------------------------------------------
 impl IEvo for EnumError {
@@ -252,7 +347,70 @@ impl From<u8> for EnumError {
             36 => EnumError::DeserOverflow,
 
             37 => EnumError::DeserEmptyBuffer,
-            
+
+            // EPQB Security Error Codes
+            38 => EnumError::ReplayDuplicateEntity,
+
+            39 => EnumError::ReplayTimestampExpired,
+
+            40 => EnumError::ReplayTimestampFuture,
+
+            41 => EnumError::ReplayCacheFull,
+
+            42 => EnumError::SignatureMissing,
+
+            43 => EnumError::SignatureInvalid,
+
+            44 => EnumError::SignatureKeyNotFound,
+
+            45 => EnumError::SignatureAlgorithmMismatch,
+
+            46 => EnumError::RateLimitExceeded,
+
+            47 => EnumError::RateLimitTemporaryBlock,
+
+            48 => EnumError::RateLimitPermanentBlock,
+
+            49 => EnumError::ConnectionStateInvalid,
+
+            50 => EnumError::ConnectionTimeout,
+
+            51 => EnumError::ConnectionClosed,
+
+            52 => EnumError::KeyConfirmationFailed,
+
+            53 => EnumError::KeyConfirmationTimeout,
+
+            54 => EnumError::KeyZeroizationFailed,
+
+            55 => EnumError::HandshakeStateInvalid,
+
+            56 => EnumError::HandshakeTimeout,
+
+            57 => EnumError::DecryptionFailed,
+
+            58 => EnumError::EncryptionFailed,
+
+            59 => EnumError::AkeClientSendFailed,
+
+            60 => EnumError::AkeServerReceiveFailed,
+
+            61 => EnumError::AkeServerSendFailed,
+
+            62 => EnumError::AkeClientConfirmFailed,
+
+            63 => EnumError::MessageTampered,
+
+            64 => EnumError::CertificateExpired,
+
+            65 => EnumError::CertificateRevoked,
+
+            66 => EnumError::CertificateChainInvalid,
+
+            67 => EnumError::MasterPeerUnavailable,
+
+            68 => EnumError::MasterPeerResponseInvalid,
+
             _ => EnumError::InternalError,
         }
     }
@@ -269,7 +427,7 @@ impl std::fmt::Display for EnumError {
 impl std::error::Error for EnumError {}
 //--------------------------------------------------------------------------------------------------
 /*
-impl Into<EnumError> for EnumError {
+impl Into<EnumErrorMessafe> for EnumError {
     fn into(self) -> EnumError {
         e_error(self.into(), &format!("{self:?}"), "EnumError")
     }

@@ -8,5 +8,4 @@ pub(crate) mod gui;
 pub(crate) mod i_query;
 pub(crate) mod memory;
 pub(crate) mod ai;
-pub(crate) mod enum_error;
-pub(crate) mod enum_error_message;
+pub(crate)mod error;
