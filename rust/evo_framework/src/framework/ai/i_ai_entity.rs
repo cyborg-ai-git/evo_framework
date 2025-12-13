@@ -18,6 +18,9 @@ pub trait IAiEntity: IEvo + Debug + Send + Sync {
     where
         Self: Sized;
 
+    //----------------------------------------------------------------------------------------------
+    // for Ai migration from JSON to EATS
+    //----------------------------------------------------------------------------------------------
     /// ### to_ai_migra
     /// for Ai migration from JSON to EATS
     fn to_ai_migra(&self) -> String;
