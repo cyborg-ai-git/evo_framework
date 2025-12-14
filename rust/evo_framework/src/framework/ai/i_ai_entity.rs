@@ -23,28 +23,5 @@ pub trait IAiEntity: IEvo + Debug + Send + Sync {
     fn from_ai(ai_entity: &str) -> Result<Self, EnumErrorMessage>
     where
         Self: Sized;
-
-    //----------------------------------------------------------------------------------------------
-    // for Ai migration from JSON to EATS
-    //----------------------------------------------------------------------------------------------
-    /// ai_id_migra
-    /// return API_ID
-    fn ai_id_migra() -> &'static str
-    where
-        Self: Sized;
-
-    /// get_ai_id
-    /// return ENTITY_ID
-    fn get_ai_id_migra(&self) -> &'static str;
-
-    /// to_ai_migra
-    /// for Ai migration from JSON to EATS
-    fn to_ai_migra(&self) -> String;
-
-    /// ### from_ai_migra
-    /// for Ai migration from JSON to EATS
-    fn from_ai_migra(ai_entity: &str) -> Result<Self, EnumErrorMessage>
-    where
-        Self: Sized;
 }
 //==================================================================================================
