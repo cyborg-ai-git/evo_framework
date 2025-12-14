@@ -8,9 +8,15 @@ use crate::{EnumError, EnumErrorMessage, IEvo};
 use std::fmt::Debug;
 //==================================================================================================
 pub trait IAiEntity: IEvo + Debug + Send + Sync {
+    /// ai_id
+    /// return API_ID
+    fn ai_id() -> &'static str
+    where
+        Self: Sized;
+
     /// get_ai_id
     /// return ENTITY_ID
-    fn get_ai_id() -> &'static str;
+    fn get_ai_id(&self) -> &'static str;
 
     fn get_ai_schema() -> String;
     fn to_ai(&self) -> String;
@@ -21,7 +27,17 @@ pub trait IAiEntity: IEvo + Debug + Send + Sync {
     //----------------------------------------------------------------------------------------------
     // for Ai migration from JSON to EATS
     //----------------------------------------------------------------------------------------------
-    /// ### to_ai_migra
+    /// ai_id_migra
+    /// return API_ID
+    fn ai_id_migra() -> &'static str
+    where
+        Self: Sized;
+
+    /// get_ai_id
+    /// return ENTITY_ID
+    fn get_ai_id_migra(&self) -> &'static str;
+
+    /// to_ai_migra
     /// for Ai migration from JSON to EATS
     fn to_ai_migra(&self) -> String;
 
