@@ -8,16 +8,6 @@ use crate::{EnumError, EnumErrorMessage, IEvo};
 use std::fmt::Debug;
 //==================================================================================================
 pub trait IAiEnum: IEvo + Debug + Send + Sync {
-    /// ai_id
-    /// return API_ID
-    fn ai_id() -> &'static str
-    where
-        Self: Sized;
-
-    /// get_ai_id
-    /// return ENTITY_ID
-    fn get_ai_id(&self) -> &'static str;
-
     /// get_ai_schema
     /// return ENTITY_SCHEMA
     fn get_ai_schema() -> &'static str;
