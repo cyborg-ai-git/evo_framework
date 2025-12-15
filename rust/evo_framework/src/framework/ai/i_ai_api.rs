@@ -7,18 +7,6 @@ use crate::{EnumError, EnumErrorMessage, IEntity, IEvo, TypeID};
 use std::fmt::Debug;
 //==================================================================================================
 pub trait IAiApi: IEvo + Debug + Send + Sync {
-    /// ai_id
-    /// return API_ID
-    fn ai_id() -> &'static str
-    where
-        Self: Sized;
-
-    /// get_ai_id
-    /// return API_ID
-    fn get_ai_id(&self) -> &'static str
-    where
-        Self: Sized;
-
     /// do_init_ai
     /// to register API events
     fn do_init_ai(&self) -> Result<(), EnumError>;
