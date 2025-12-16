@@ -52,7 +52,6 @@ pub const EVO_VERSION: u64 = 202511240002;
 //--------------------------------------------------------------------------------------------------
 ///mod
 mod framework;
-
 //..................................................................................................
 pub use framework::i_evo::IEvo;
 pub use framework::i_id::TypeID;
@@ -63,11 +62,17 @@ pub use framework::i_time::TypeTime;
 pub use framework::error::enum_error_message::EnumErrorMessage;
 pub use framework::error::enum_error::EnumError;
 //..................................................................................................
-//Ai
-//Inside evo_core_ai
+//Ai for EATS
 pub use framework::ai::i_ai_api::IAiApi;
 pub use framework::ai::i_ai_entity::IAiEntity;
 pub use framework::ai::i_ai_enum::IAiEnum;
+//..................................................................................................
+//Ai Migra from JSON to EATS
+//TODO:to remove after migration to EATS
+pub use framework::ai_migra::i_ai_entity_migra::IAiEntityMigra;
+pub use framework::ai_migra::i_ai_enum_migra::IAiEnumMigra;
+pub use framework::ai_migra::i_ai_api_migra::IAiApiMigra;
+pub use framework::ai_migra::enum_json_value::EnumValueJSon;
 //..................................................................................................
 //Api
 //Inside evo_core_api

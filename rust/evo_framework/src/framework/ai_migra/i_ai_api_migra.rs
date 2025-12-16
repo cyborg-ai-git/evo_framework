@@ -1,0 +1,31 @@
+//==================================================================================================
+// CyborgAI
+// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+// https://github.com/cyborg-ai-git
+//==================================================================================================
+use std::fmt::Debug;
+use crate::{EnumError, EnumErrorMessage, IEntity, IEvo, TypeID};
+//==================================================================================================
+///  for Ai migration from JSON to EATS
+pub trait IAiApiMigra: IEvo + Debug + Send + Sync {
+    /// do_init_ai
+    /// to register API events
+    fn do_init_ai_migra(&self) -> Result<(), EnumError>;
+
+    /// get_ai_schemas
+    /// return API_SCHEMA to use with llm
+    fn get_ai_api_schemas_migra(&self) -> String;
+
+    /// get_ai_schemas
+    /// return ENTITY_SCHEMA to use with llm
+    fn get_ai_entity_schemas_migra(&self) -> String;
+
+    /// get_ai_examples
+    /// return API examples to use with llm
+    fn get_ai_examples_migra(&self) -> String;
+
+    /// get_ai_api
+    /// return ENTITY input param
+    fn get_ai_api_migra(&self, id_api: &str, ai_entity: &str) -> Result<(TypeID, Box<dyn IEntity>), EnumErrorMessage>;
+}
+//==================================================================================================

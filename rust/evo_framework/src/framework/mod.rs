@@ -1,11 +1,12 @@
 pub(crate) mod i_evo;
 pub(crate) mod i_id;
 pub(crate) mod i_time;
-pub mod bridge;
-pub mod control;
+pub(crate) mod bridge;
+pub(crate) mod control;
 pub(crate) mod entity;
 pub(crate) mod gui;
 pub(crate) mod i_query;
 pub(crate) mod memory;
 pub(crate) mod ai;
+pub(crate) mod ai_migra;
 pub(crate)mod error;
