@@ -73,6 +73,7 @@ pub use framework::ai_migra::i_ai_entity_migra::IAiEntityMigra;
 pub use framework::ai_migra::i_ai_enum_migra::IAiEnumMigra;
 pub use framework::ai_migra::i_ai_api_migra::IAiApiMigra;
 pub use framework::ai_migra::enum_json_value::EnumValueJSon;
+pub use framework::ai_migra::i_ai_entity_migra::MapIdStr;
 //..................................................................................................
 //Api
 //Inside evo_core_api
