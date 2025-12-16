@@ -1,11 +1,12 @@
-// ==================================================================================================
+//==================================================================================================
 // CyborgAI
 // CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
 // https://github.com/cyborg-ai-git
-// ==================================================================================================
-
-use criterion::{black_box, criterion_group, criterion_main, Criterion};
+//==================================================================================================
+use std::hint::black_box;
+use criterion::{ criterion_group, criterion_main, Criterion};
 use evo_framework::{IEvo, TypeID, EnumError, EnumErrorMessage};
+//==================================================================================================
 
 fn benchmark_evo_version(c: &mut Criterion) {
     c.bench_function("evo_version", |b| {
@@ -14,7 +15,7 @@ fn benchmark_evo_version(c: &mut Criterion) {
         })
     });
 }
-
+//--------------------------------------------------------------------------------------------------
 fn benchmark_type_id_creation(c: &mut Criterion) {
     c.bench_function("type_id_creation", |b| {
         b.iter(|| {
@@ -23,7 +24,7 @@ fn benchmark_type_id_creation(c: &mut Criterion) {
         })
     });
 }
-
+//--------------------------------------------------------------------------------------------------
 fn benchmark_enum_error_simple_creation(c: &mut Criterion) {
     c.bench_function("enum_error_simple_creation", |b| {
         b.iter(|| {
@@ -35,7 +36,7 @@ fn benchmark_enum_error_simple_creation(c: &mut Criterion) {
         })
     });
 }
-
+//--------------------------------------------------------------------------------------------------
 fn benchmark_enum_error_stack_creation(c: &mut Criterion) {
     c.bench_function("enum_error_stack_creation", |b| {
         b.iter(|| {
@@ -48,7 +49,7 @@ fn benchmark_enum_error_stack_creation(c: &mut Criterion) {
         })
     });
 }
-
+//--------------------------------------------------------------------------------------------------
 fn benchmark_enum_error_ai_creation(c: &mut Criterion) {
     c.bench_function("enum_error_ai_creation", |b| {
         b.iter(|| {
@@ -63,7 +64,7 @@ fn benchmark_enum_error_ai_creation(c: &mut Criterion) {
         })
     });
 }
-
+//--------------------------------------------------------------------------------------------------
 criterion_group!(
     benches,
     benchmark_evo_version,
@@ -72,4 +73,6 @@ criterion_group!(
     benchmark_enum_error_stack_creation,
     benchmark_enum_error_ai_creation
 );
+//--------------------------------------------------------------------------------------------------
 criterion_main!(benches);
+//==================================================================================================
