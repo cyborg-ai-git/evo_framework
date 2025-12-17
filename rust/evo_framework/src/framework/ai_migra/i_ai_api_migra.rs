@@ -8,24 +8,24 @@ use std::fmt::Debug;
 //==================================================================================================
 ///  for Ai migration from JSON to EATS
 pub trait IAiApiMigra: IEvo + Debug + Send + Sync {
-    /// do_init_ai
+    /// do_init_migra
     /// to register API events
-    fn do_init_ai_migra(&self) -> Result<(), EnumError>;
+    fn do_init_migra(&self) -> Result<(), EnumError>;
 
-    /// get_ai_schemas
+    /// get_tools_migra
     /// return API_SCHEMA to use with llm
-    fn get_ai_api_schemas_migra(&self) -> String;
+    fn get_tools_migra(&self) -> &'static str;
 
-    /// get_ai_schemas
+    /// get_mcp_migra
     /// return ENTITY_SCHEMA to use with llm
-    fn get_ai_entity_schemas_migra(&self) -> String;
+    fn get_mcp_migra(&self) -> &'static str;
 
-    /// get_ai_examples
+    /// get_examples_migra
     /// return API examples to use with llm
-    fn get_ai_examples_migra(&self) -> String;
+    fn get_examples_migra(&self) -> &'static str;
 
     /// get_ai_api
     /// return ENTITY input param
-    fn get_ai_api_migra(&self, id_api: &u64, ai_entity: &str) -> Result<(TypeID, Box<dyn IEntity>), EnumErrorMessage>;
+    fn get_ai_event_migra(&self, id_api: &u64, ai_entity: &str) -> Result<(TypeID, impl IEntity), EnumErrorMessage>;
 }
 //==================================================================================================

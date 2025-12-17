@@ -10,3 +10,4 @@ pub(crate) mod memory;
 pub(crate) mod ai;
 pub(crate) mod ai_migra;
 pub(crate)mod error;
+mod event;
