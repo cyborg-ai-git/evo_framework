@@ -26,6 +26,6 @@ pub trait IAiApiMigra: IEvo + Debug + Send + Sync {
 
     /// get_ai_api
     /// return ENTITY input param
-    fn get_ai_event_migra(&self, id_api: &u64, ai_entity: &str) -> Result<(TypeID, impl IEntity), EnumErrorMessage>;
+    fn get_ai_api_migra(&self, id_api: &u64, ai_entity: &str) -> Result<(TypeID, impl IEntity), EnumErrorMessage>;
 }
 //==================================================================================================
