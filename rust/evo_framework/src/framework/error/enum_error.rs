@@ -32,214 +32,217 @@ const EVO_VERSION: u64 = 7113738324676985404;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[repr(u8)]
 pub enum EnumError {
+    /// For bridge error
+    None = 0,
+
     /// InternalError
-    InternalError = 0,
+    InternalError = 1,
 
     /// NotValidKeypair
-    NotValidKeypair = 1,
+    NotValidKeypair = 2,
 
     /// NotValidPk
-    NotValidPk = 2,
+    NotValidPk = 3,
 
     /// NotValidSk
-    NotValidSk = 3,
+    NotValidSk = 4,
 
     /// NotValidPkSign
-    NotValidPkSign = 4,
+    NotValidPkSign = 5,
 
     /// NotValidSkSign
-    NotValidSkSign = 5,
+    NotValidSkSign = 6,
 
     /// NotValidToBytes
-    NotValidToBytes = 6,
+    NotValidToBytes = 7,
 
     /// NotValidSharedKey
-    NotValidSharedKey = 7,
+    NotValidSharedKey = 8,
 
     /// NotValidFromBytes
-    NotValidFromBytes = 8,
+    NotValidFromBytes = 9,
 
     /// NotValidSign
-    NotValidSign = 9,
+    NotValidSign = 10,
 
     /// NotValidData
-    NotValidData = 10,
+    NotValidData = 11,
 
     /// NotValidApi
-    NotValidApi = 11,
+    NotValidApi = 12,
 
     /// NotValidEventPackage
-    NotValidEventPackage = 12,
+    NotValidEventPackage = 13,
 
     /// NotValidEventApi
-    NotValidEventApi = 13,
+    NotValidEventApi = 14,
 
     /// NotValidMasterPeer
-    NotValidMasterPeer = 14,
+    NotValidMasterPeer = 15,
 
     /// NotValidPeer
-    NotValidPeer = 15,
+    NotValidPeer = 16,
 
     /// NotValidPeerCertificate
-    NotValidPeerCertificate = 16,
+    NotValidPeerCertificate = 17,
 
     /// NotValidId
-    NotValidId = 17,
+    NotValidId = 18,
 
     /// NotValidInput
-    NotValidInput = 18,
+    NotValidInput = 19,
 
     /// NotValidOutput
-    NotValidOutput = 19,
+    NotValidOutput = 20,
 
     /// NotValidDowncast
-    NotValidDowncast = 20,
+    NotValidDowncast = 21,
 
     /// NotFoundPeer
-    NotFoundPeer = 21,
+    NotFoundPeer = 22,
 
     /// NotFoundPeerCertificate
-    NotFoundPeerCertificate = 22,
+    NotFoundPeerCertificate = 23,
 
     /// BridgeHandShaking
-    BridgeHandShaking = 23,
+    BridgeHandShaking = 24,
 
     /// BridgeConnect
-    BridgeConnect = 24,
+    BridgeConnect = 25,
 
     /// BridgeDisconnected
-    BridgeDisconnected = 25,
+    BridgeDisconnected = 26,
 
     /// BridgeSend
-    BridgeSend = 26,
+    BridgeSend = 27,
 
     /// BridgeError
-    BridgeError = 27,
+    BridgeError = 28,
 
     /// BridgeNotFoundPeer
-    BridgeNotFoundPeer = 28,
+    BridgeNotFoundPeer = 29,
 
     /// BridgeId
-    BridgeId = 29,
+    BridgeId = 30,
 
     /// FileRead
-    FileRead = 30,
+    FileRead = 31,
 
     /// FileWrite
-    FileWrite = 31,
+    FileWrite = 32,
 
     /// FileAppend
-    FileAppend = 32,
+    FileAppend = 33,
 
     /// DeserOutOfBounds - Deserialization: attempted to read beyond buffer bounds
-    DeserOutOfBounds = 33,
+    DeserOutOfBounds = 34,
 
     /// DeserInvalidLength - Deserialization: invalid length value encountered
-    DeserInvalidLength = 34,
+    DeserInvalidLength = 35,
 
     /// DeserInvalidUtf8 - Deserialization: invalid UTF-8 sequence in string data
-    DeserInvalidUtf8 = 35,
+    DeserInvalidUtf8 = 36,
 
     /// DeserOverflow - Deserialization: arithmetic overflow during size calculation
-    DeserOverflow = 36,
+    DeserOverflow = 37,
 
     /// DeserEmptyBuffer - Deserialization: buffer is empty when data expected
-    DeserEmptyBuffer = 37,
+    DeserEmptyBuffer = 38,
 
     // ==================== EPQB Security Error Codes ====================
 
     /// ReplayDuplicateEntity - Replay attack: duplicate entity ID detected
-    ReplayDuplicateEntity = 38,
+    ReplayDuplicateEntity = 39,
 
     /// ReplayTimestampExpired - Replay attack: message timestamp is too old
-    ReplayTimestampExpired = 39,
+    ReplayTimestampExpired = 40,
 
     /// ReplayTimestampFuture - Replay attack: message timestamp is in the future
-    ReplayTimestampFuture = 40,
+    ReplayTimestampFuture = 41,
 
     /// ReplayCacheFull - Replay protection: entity cache capacity exceeded
-    ReplayCacheFull = 41,
+    ReplayCacheFull = 42,
 
     /// SignatureMissing - Handshake: signature is missing from message
-    SignatureMissing = 42,
+    SignatureMissing = 43,
 
     /// SignatureInvalid - Handshake: signature verification failed
-    SignatureInvalid = 43,
+    SignatureInvalid = 44,
 
     /// SignatureKeyNotFound - Handshake: cannot retrieve signing key for verification
-    SignatureKeyNotFound = 44,
+    SignatureKeyNotFound = 45,
 
     /// SignatureAlgorithmMismatch - Handshake: unsupported signature algorithm
-    SignatureAlgorithmMismatch = 45,
+    SignatureAlgorithmMismatch = 46,
 
     /// RateLimitExceeded - Rate limiting: request rate limit exceeded
-    RateLimitExceeded = 46,
+    RateLimitExceeded = 47,
 
     /// RateLimitTemporaryBlock - Rate limiting: peer temporarily blocked
-    RateLimitTemporaryBlock = 47,
+    RateLimitTemporaryBlock = 48,
 
     /// RateLimitPermanentBlock - Rate limiting: peer permanently blocked
-    RateLimitPermanentBlock = 48,
+    RateLimitPermanentBlock = 49,
 
     /// ConnectionStateInvalid - Connection: invalid state transition attempted
-    ConnectionStateInvalid = 49,
+    ConnectionStateInvalid = 50,
 
     /// ConnectionTimeout - Connection: state timeout occurred
-    ConnectionTimeout = 50,
+    ConnectionTimeout = 51,
 
     /// ConnectionClosed - Connection: connection has been closed
-    ConnectionClosed = 51,
+    ConnectionClosed = 52,
 
     /// KeyConfirmationFailed - Key confirmation: HMAC verification failed
-    KeyConfirmationFailed = 52,
+    KeyConfirmationFailed = 53,
 
     /// KeyConfirmationTimeout - Key confirmation: confirmation message timeout
-    KeyConfirmationTimeout = 53,
+    KeyConfirmationTimeout = 54,
 
     /// KeyZeroizationFailed - Key management: secure key zeroization failed
-    KeyZeroizationFailed = 54,
+    KeyZeroizationFailed = 55,
 
     /// HandshakeStateInvalid - Handshake: invalid handshake state
-    HandshakeStateInvalid = 55,
+    HandshakeStateInvalid = 56,
 
     /// HandshakeTimeout - Handshake: handshake timeout occurred
-    HandshakeTimeout = 56,
+    HandshakeTimeout = 57,
 
     /// DecryptionFailed - Cryptographic: decryption operation failed
-    DecryptionFailed = 57,
+    DecryptionFailed = 58,
 
     /// EncryptionFailed - Cryptographic: encryption operation failed
-    EncryptionFailed = 58,
+    EncryptionFailed = 59,
 
     /// AkeClientSendFailed - AKE: client send operation failed
-    AkeClientSendFailed = 59,
+    AkeClientSendFailed = 60,
 
     /// AkeServerReceiveFailed - AKE: server receive operation failed
-    AkeServerReceiveFailed = 60,
+    AkeServerReceiveFailed = 61,
 
     /// AkeServerSendFailed - AKE: server send operation failed
-    AkeServerSendFailed = 61,
+    AkeServerSendFailed = 62,
 
     /// AkeClientConfirmFailed - AKE: client confirm operation failed
-    AkeClientConfirmFailed = 62,
+    AkeClientConfirmFailed = 63,
 
     /// MessageTampered - Security: message integrity check failed (AES-GCM auth tag)
-    MessageTampered = 63,
+    MessageTampered = 64,
 
     /// CertificateExpired - Certificate: peer certificate has expired
-    CertificateExpired = 64,
+    CertificateExpired = 65,
 
     /// CertificateRevoked - Certificate: peer certificate has been revoked
-    CertificateRevoked = 65,
+    CertificateRevoked = 66,
 
     /// CertificateChainInvalid - Certificate: certificate chain validation failed
-    CertificateChainInvalid = 66,
+    CertificateChainInvalid = 67,
 
     /// MasterPeerUnavailable - Master Peer: master peer is not available
-    MasterPeerUnavailable = 67,
+    MasterPeerUnavailable = 68,
 
     /// MasterPeerResponseInvalid - Master Peer: invalid response from master peer
-    MasterPeerResponseInvalid = 68,
+    MasterPeerResponseInvalid = 69,
 
 }
 //--------------------------------------------------------------------------------------------------
@@ -259,7 +262,7 @@ impl IEvo for EnumError {
 /// Provides a default value for EnumError
 impl Default for EnumError {
     fn default() -> Self {
-        EnumError::InternalError
+        EnumError::None
     }
 }
 //--------------------------------------------------------------------------------------------------
@@ -272,146 +275,148 @@ impl From<EnumError> for u8 {
 impl From<u8> for EnumError {
     fn from(value: u8) -> EnumError {
         match value {
-            0 => EnumError::InternalError,
+            0 => EnumError::None,
 
-            1 => EnumError::NotValidKeypair,
+            1 => EnumError::InternalError,
 
-            2 => EnumError::NotValidPk,
+            2 => EnumError::NotValidKeypair,
 
-            3 => EnumError::NotValidSk,
+            3 => EnumError::NotValidPk,
 
-            4 => EnumError::NotValidPkSign,
+            4 => EnumError::NotValidSk,
 
-            5 => EnumError::NotValidSkSign,
+            5 => EnumError::NotValidPkSign,
 
-            6 => EnumError::NotValidToBytes,
+            6 => EnumError::NotValidSkSign,
 
-            7 => EnumError::NotValidSharedKey,
+            7 => EnumError::NotValidToBytes,
 
-            8 => EnumError::NotValidFromBytes,
+            8 => EnumError::NotValidSharedKey,
 
-            9 => EnumError::NotValidSign,
+            9 => EnumError::NotValidFromBytes,
 
-            10 => EnumError::NotValidData,
+            10 => EnumError::NotValidSign,
 
-            11 => EnumError::NotValidApi,
+            11 => EnumError::NotValidData,
 
-            12 => EnumError::NotValidEventPackage,
+            12 => EnumError::NotValidApi,
 
-            13 => EnumError::NotValidEventApi,
+            13 => EnumError::NotValidEventPackage,
 
-            14 => EnumError::NotValidMasterPeer,
+            14 => EnumError::NotValidEventApi,
 
-            15 => EnumError::NotValidPeer,
+            15 => EnumError::NotValidMasterPeer,
 
-            16 => EnumError::NotValidPeerCertificate,
+            16 => EnumError::NotValidPeer,
 
-            17 => EnumError::NotValidId,
+            17 => EnumError::NotValidPeerCertificate,
 
-            18 => EnumError::NotValidInput,
+            18 => EnumError::NotValidId,
 
-            19 => EnumError::NotValidOutput,
+            19 => EnumError::NotValidInput,
 
-            20 => EnumError::NotValidDowncast,
+            20 => EnumError::NotValidOutput,
 
-            21 => EnumError::NotFoundPeer,
+            21 => EnumError::NotValidDowncast,
 
-            22 => EnumError::NotFoundPeerCertificate,
+            22 => EnumError::NotFoundPeer,
 
-            23 => EnumError::BridgeHandShaking,
+            23 => EnumError::NotFoundPeerCertificate,
 
-            24 => EnumError::BridgeConnect,
+            24 => EnumError::BridgeHandShaking,
 
-            25 => EnumError::BridgeDisconnected,
+            25 => EnumError::BridgeConnect,
 
-            26 => EnumError::BridgeSend,
+            26 => EnumError::BridgeDisconnected,
 
-            27 => EnumError::BridgeError,
+            27 => EnumError::BridgeSend,
 
-            28 => EnumError::BridgeNotFoundPeer,
+            28 => EnumError::BridgeError,
 
-            29 => EnumError::BridgeId,
+            29 => EnumError::BridgeNotFoundPeer,
 
-            30 => EnumError::FileRead,
+            30 => EnumError::BridgeId,
 
-            31 => EnumError::FileWrite,
+            31 => EnumError::FileRead,
 
-            32 => EnumError::FileAppend,
+            32 => EnumError::FileWrite,
 
-            33 => EnumError::DeserOutOfBounds,
+            33 => EnumError::FileAppend,
 
-            34 => EnumError::DeserInvalidLength,
+            34 => EnumError::DeserOutOfBounds,
 
-            35 => EnumError::DeserInvalidUtf8,
+            35 => EnumError::DeserInvalidLength,
 
-            36 => EnumError::DeserOverflow,
+            36 => EnumError::DeserInvalidUtf8,
 
-            37 => EnumError::DeserEmptyBuffer,
+            37 => EnumError::DeserOverflow,
+
+            38 => EnumError::DeserEmptyBuffer,
 
             // EPQB Security Error Codes
-            38 => EnumError::ReplayDuplicateEntity,
+            39 => EnumError::ReplayDuplicateEntity,
 
-            39 => EnumError::ReplayTimestampExpired,
+            40 => EnumError::ReplayTimestampExpired,
 
-            40 => EnumError::ReplayTimestampFuture,
+            41 => EnumError::ReplayTimestampFuture,
 
-            41 => EnumError::ReplayCacheFull,
+            42 => EnumError::ReplayCacheFull,
 
-            42 => EnumError::SignatureMissing,
+            43 => EnumError::SignatureMissing,
 
-            43 => EnumError::SignatureInvalid,
+            44 => EnumError::SignatureInvalid,
 
-            44 => EnumError::SignatureKeyNotFound,
+            45 => EnumError::SignatureKeyNotFound,
 
-            45 => EnumError::SignatureAlgorithmMismatch,
+            46 => EnumError::SignatureAlgorithmMismatch,
 
-            46 => EnumError::RateLimitExceeded,
+            47 => EnumError::RateLimitExceeded,
 
-            47 => EnumError::RateLimitTemporaryBlock,
+            48 => EnumError::RateLimitTemporaryBlock,
 
-            48 => EnumError::RateLimitPermanentBlock,
+            49 => EnumError::RateLimitPermanentBlock,
 
-            49 => EnumError::ConnectionStateInvalid,
+            50 => EnumError::ConnectionStateInvalid,
 
-            50 => EnumError::ConnectionTimeout,
+            51 => EnumError::ConnectionTimeout,
 
-            51 => EnumError::ConnectionClosed,
+            52 => EnumError::ConnectionClosed,
 
-            52 => EnumError::KeyConfirmationFailed,
+            53 => EnumError::KeyConfirmationFailed,
 
-            53 => EnumError::KeyConfirmationTimeout,
+            54 => EnumError::KeyConfirmationTimeout,
 
-            54 => EnumError::KeyZeroizationFailed,
+            55 => EnumError::KeyZeroizationFailed,
 
-            55 => EnumError::HandshakeStateInvalid,
+            56 => EnumError::HandshakeStateInvalid,
 
-            56 => EnumError::HandshakeTimeout,
+            57 => EnumError::HandshakeTimeout,
 
-            57 => EnumError::DecryptionFailed,
+            58 => EnumError::DecryptionFailed,
 
-            58 => EnumError::EncryptionFailed,
+            59 => EnumError::EncryptionFailed,
 
-            59 => EnumError::AkeClientSendFailed,
+            60 => EnumError::AkeClientSendFailed,
 
-            60 => EnumError::AkeServerReceiveFailed,
+            61 => EnumError::AkeServerReceiveFailed,
 
-            61 => EnumError::AkeServerSendFailed,
+            62 => EnumError::AkeServerSendFailed,
 
-            62 => EnumError::AkeClientConfirmFailed,
+            63 => EnumError::AkeClientConfirmFailed,
 
-            63 => EnumError::MessageTampered,
+            64 => EnumError::MessageTampered,
 
-            64 => EnumError::CertificateExpired,
+            65 => EnumError::CertificateExpired,
 
-            65 => EnumError::CertificateRevoked,
+            66 => EnumError::CertificateRevoked,
 
-            66 => EnumError::CertificateChainInvalid,
+            67 => EnumError::CertificateChainInvalid,
 
-            67 => EnumError::MasterPeerUnavailable,
+            68 => EnumError::MasterPeerUnavailable,
 
-            68 => EnumError::MasterPeerResponseInvalid,
+            69 => EnumError::MasterPeerResponseInvalid,
 
-            _ => EnumError::InternalError,
+            _ => EnumError::None,
         }
     }
 }

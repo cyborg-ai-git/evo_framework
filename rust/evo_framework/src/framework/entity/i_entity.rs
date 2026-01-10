@@ -16,7 +16,7 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 //==================================================================================================
-use crate::{EnumError};
+use crate::{EnumError, ISerialize};
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
@@ -40,7 +40,7 @@ use std::sync::Arc;
 /// stateful domain objects in a type-safe and thread-safe way.
 //==================================================================================================
 /// The IEntity trait combines core entity behaviors with type system capabilities
-pub trait IEntity: Any + IEvo + ID + ITime + Debug + Send + Sync {
+pub trait IEntity: Any + IEvo + ID + ITime + ISerialize + Debug + Send + Sync {
     /// Serializes this entity instance into a byte vector.
     ///
     /// # Returns
