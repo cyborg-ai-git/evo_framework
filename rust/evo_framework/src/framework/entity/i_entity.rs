@@ -16,7 +16,7 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 //==================================================================================================
-use crate::{EnumError, ISerialize};
+use crate::{EnumError};
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
@@ -74,11 +74,9 @@ pub trait IEntity: Any + IEvo + ID + ITime /*+ ISerialize*/ + Debug + Send + Syn
     /// # Returns
     ///
     /// Returns a Result containing either:
-    /// - `Ok(Self)` - Type  reference on success
+    /// - `Ok(Arc<dyn IEntity>)` - Type  reference on success
     /// - `Err(EnumError)` - Error details on failure
-    fn from_bytes_instance(&self, data: &[u8]) -> Result<Self, EnumError>
-    where
-        Self: Sized;
+    fn from_bytes_instance(&self, data: &[u8]) -> Result<Arc<dyn IEntity>, EnumError>;
 
     /// Returns a human-readable string representation of this entity.
     ///
