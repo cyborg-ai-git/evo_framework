@@ -1,6 +1,6 @@
 //==================================================================================================
-// CyborgAI 
-// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International  
+// CyborgAI
+// CC BY-NC-ND 4.0 Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
 // https://github.com/cyborg-ai-git
 //==================================================================================================
 //! [cyborgai_app_automation]: v20251191054 ()
@@ -22,14 +22,14 @@ use crate::EnumError;
 ///
 /// The IEntity trait defines core functionality needed for objects that need to be:
 /// - Uniquely identifiable
-/// - Version managed 
+/// - Version managed
 /// - Time tracked
 /// - Serializable/deserializable
 /// - Debug printable
 /// - Thread safe
 /// - Type erasable
 ///
-/// By combining key traits like ID, IEvo, and ITime with serialization and 
+/// By combining key traits like ID, IEvo, and ITime with serialization and
 /// type erasure capabilities, IEntity provides a complete interface for managing
 /// stateful domain objects in a type-safe and thread-safe way.
 //==================================================================================================
@@ -58,6 +58,20 @@ pub trait ISerialize {
     fn from_bytes(data: &[u8]) -> Result<Self, EnumError>
     where
         Self: Sized;
-    
+
+    /// Creates a type-erased entity instance from serialized bytes.
+    ///
+    /// # Parameters
+    ///
+    /// * `data` - Byte slice containing serialized entity data
+    ///
+    /// # Returns
+    ///
+    /// Returns a Result containing either:
+    /// - `Ok(Self)` - Type  reference on success
+    /// - `Err(EnumError)` - Error details on failure
+    fn from_bytes_instance(&self, data: &[u8]) -> Result<Self, EnumError>
+    where
+        Self: Sized;
 }
 //==================================================================================================

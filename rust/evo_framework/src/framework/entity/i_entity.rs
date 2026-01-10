@@ -40,9 +40,9 @@ use std::sync::Arc;
 /// stateful domain objects in a type-safe and thread-safe way.
 //==================================================================================================
 /// The IEntity trait combines core entity behaviors with type system capabilities
-pub trait IEntity: Any + IEvo + ID + ITime + ISerialize + Debug + Send + Sync {
+pub trait IEntity: Any + IEvo + ID + ITime /*+ ISerialize*/ + Debug + Send + Sync {
     /// Serializes this entity instance into a byte vector.
-    ///
+    /// TODO: to use ISerialize
     /// # Returns
     ///
     /// Returns a Result containing either:
@@ -51,7 +51,7 @@ pub trait IEntity: Any + IEvo + ID + ITime + ISerialize + Debug + Send + Sync {
     fn to_bytes(&self) -> Result<Vec<u8>, EnumError>;
 
     /// Creates a new entity instance from serialized bytes.
-    ///
+    /// TODO: to use ISerialize
     /// # Parameters
     ///
     /// * `data` - Byte slice containing serialized entity data
@@ -66,7 +66,7 @@ pub trait IEntity: Any + IEvo + ID + ITime + ISerialize + Debug + Send + Sync {
         Self: Sized;
 
     /// Creates a type-erased entity instance from serialized bytes.
-    ///
+    /// TODO: to use ISerialize
     /// # Parameters
     ///
     /// * `data` - Byte slice containing serialized entity data
@@ -74,9 +74,11 @@ pub trait IEntity: Any + IEvo + ID + ITime + ISerialize + Debug + Send + Sync {
     /// # Returns
     ///
     /// Returns a Result containing either:
-    /// - `Ok(Arc<dyn IEntity>)` - Type-erased entity reference on success
+    /// - `Ok(Self)` - Type  reference on success
     /// - `Err(EnumError)` - Error details on failure
-    fn from_bytes_instance(&self, data: &[u8]) -> Result<Arc<dyn IEntity>, EnumError>;
+    fn from_bytes_instance(&self, data: &[u8]) -> Result<Self, EnumError>
+    where
+        Self: Sized;
 
     /// Returns a human-readable string representation of this entity.
     ///
