@@ -34,7 +34,7 @@ use crate::EnumError;
 /// stateful domain objects in a type-safe and thread-safe way.
 //==================================================================================================
 /// The IEntity trait combines core entity behaviors with type system capabilities
-pub trait ISerialize {
+pub trait IEvoSerialize {
     /// Serializes instance into a byte vector.
     ///
     /// # Returns

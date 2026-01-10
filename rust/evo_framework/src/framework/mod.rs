@@ -9,6 +9,6 @@ pub(crate) mod gui;
 pub(crate) mod i_evo;
 pub(crate) mod i_id;
 pub(crate) mod i_query;
-pub(crate) mod i_serialize;
+pub(crate) mod i_evo_serialize;
 pub(crate) mod i_time;
 pub(crate) mod memory;
