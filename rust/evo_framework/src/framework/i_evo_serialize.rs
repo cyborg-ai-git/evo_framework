@@ -42,7 +42,7 @@ pub trait IEvoSerialize {
     /// Returns a Result containing either:
     /// - `Ok(Vec<u8>)` - Serialized bytes on success
     /// - `Err(EnumError)` - Error details on failure
-    fn to_bytes(&self) -> Result<Vec<u8>, EnumError>;
+    fn to_bytes(&self) -> Result<Vec<u8>, EnumError> { todo!() }
 
     /// Creates a new entity instance from serialized bytes.
     ///
@@ -57,7 +57,7 @@ pub trait IEvoSerialize {
     /// - `Err(EnumError)` - Error details on failure
     fn from_bytes(data: &[u8]) -> Result<Self, EnumError>
     where
-        Self: Sized;
+        Self: Sized { todo!() }
 
     /// Creates a type-erased entity instance from serialized bytes.
     ///
@@ -72,6 +72,6 @@ pub trait IEvoSerialize {
     /// - `Err(EnumError)` - Error details on failure
     fn from_bytes_instance(&self, data: &[u8]) -> Result<Self, EnumError>
     where
-        Self: Sized;
+        Self: Sized { todo!() }
 }
 //==================================================================================================

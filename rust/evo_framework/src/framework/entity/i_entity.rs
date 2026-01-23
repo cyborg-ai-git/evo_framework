@@ -16,7 +16,7 @@
 //!
 //! [cyborgai_app_automation]:  https://github.com/cyborg-ai-git/evo_automation-rust
 //==================================================================================================
-use crate::{EnumError};
+use crate::{EnumError, IEvoSerialize};
 use crate::framework::i_evo::IEvo;
 use crate::framework::i_id::ID;
 use crate::framework::i_time::ITime;
@@ -40,44 +40,7 @@ use std::sync::Arc;
 /// stateful domain objects in a type-safe and thread-safe way.
 //==================================================================================================
 /// The IEntity trait combines core entity behaviors with type system capabilities
-pub trait IEntity: Any + IEvo + ID + ITime /*+ ISerialize*/ + Debug + Send + Sync {
-    /// Serializes this entity instance into a byte vector.
-    /// TODO: to use ISerialize
-    /// # Returns
-    ///
-    /// Returns a Result containing either:
-    /// - `Ok(Vec<u8>)` - Serialized bytes on success
-    /// - `Err(EnumError)` - Error details on failure
-    fn to_bytes(&self) -> Result<Vec<u8>, EnumError>;
-
-    /// Creates a new entity instance from serialized bytes.
-    /// TODO: to use ISerialize
-    /// # Parameters
-    ///
-    /// * `data` - Byte slice containing serialized entity data
-    ///
-    /// # Returns
-    ///
-    /// Returns a Result containing either:
-    /// - `Ok(Self)` - New entity instance on success
-    /// - `Err(EnumError)` - Error details on failure
-    fn from_bytes(data: &[u8]) -> Result<Self, EnumError>
-    where
-        Self: Sized;
-
-    /// Creates a type-erased entity instance from serialized bytes.
-    /// TODO: to use ISerialize
-    /// # Parameters
-    ///
-    /// * `data` - Byte slice containing serialized entity data
-    ///
-    /// # Returns
-    ///
-    /// Returns a Result containing either:
-    /// - `Ok(Arc<dyn IEntity>)` - Type  reference on success
-    /// - `Err(EnumError)` - Error details on failure
-    fn from_bytes_instance(&self, data: &[u8]) -> Result<Arc<dyn IEntity>, EnumError>;
-
+pub trait IEntity: Any + IEvo + ID + ITime + IEvoSerialize + Debug + Send + Sync {
     /// Returns a human-readable string representation of this entity.
     ///
     /// # Returns
