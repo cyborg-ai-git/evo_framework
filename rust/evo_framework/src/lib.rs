@@ -68,14 +68,6 @@ pub use framework::ai::i_ai_api::IAiApi;
 pub use framework::ai::i_ai_entity::IAiEntity;
 pub use framework::ai::i_ai_enum::IAiEnum;
 //..................................................................................................
-//Ai Migra from JSON to EATS
-//TODO:to remove after migration to EATS
-pub use framework::ai_migra::i_ai_entity_migra::IAiEntityMigra;
-pub use framework::ai_migra::i_ai_enum_migra::IAiEnumMigra;
-pub use framework::ai_migra::i_ai_api_migra::IAiApiMigra;
-pub use framework::ai_migra::enum_json_value::EnumValueJSon;
-pub use framework::ai_migra::i_ai_entity_migra::MapIdStr;
-//..................................................................................................
 //Api
 //Inside evo_core_api
 //..................................................................................................
