@@ -6,9 +6,6 @@ target
 run_git_push.sh
 config.toml
 Cargo.lock
-# Unity
-unity/evo_framework_project/bin/
-unity/evo_framework_project/obj/
-unity/test_unity/bin/
-unity/test_unity/obj/
-unity/test_unity/dll/
+node_modules
+dist
+package-lock.json

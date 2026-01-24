@@ -1,0 +1,10 @@
+/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo_framework_project/bin/Release/netstandard2.1/evo_framework.deps.json
+/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo_framework_project/bin/Release/netstandard2.1/evo_framework.dll
+/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo_framework_project/bin/Release/netstandard2.1/evo_framework.pdb
+/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo_framework_project/obj/Release/netstandard2.1/evo_framework.GeneratedMSBuildEditorConfig.editorconfig
+/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo_framework_project/obj/Release/netstandard2.1/evo_framework.AssemblyInfoInputs.cache
+/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo_framework_project/obj/Release/netstandard2.1/evo_framework.AssemblyInfo.cs
+/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo_framework_project/obj/Release/netstandard2.1/evo_framework.csproj.CoreCompileInputs.cache
+/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo_framework_project/obj/Release/netstandard2.1/evo_framework.sourcelink.json
+/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo_framework_project/obj/Release/netstandard2.1/evo_framework.dll
+/home/cybprgai/Documents/GIT_REPOSITORY/evo_rust/evo_framework/unity/evo_framework_project/obj/Release/netstandard2.1/evo_framework.pdb
