@@ -40,7 +40,7 @@ use std::sync::Arc;
 /// stateful domain objects in a type-safe and thread-safe way.
 //==================================================================================================
 /// The IEntity trait combines core entity behaviors with type system capabilities
-pub trait IEntity: Any + IEvo + ID + ITime + IEvoSerialize + Debug + Send + Sync + PartialEq + Clone {
+pub trait IEntity: Any + IEvo + ID + ITime + IEvoSerialize + Debug + Send + Sync + PartialEq {
     /// Returns a human-readable string representation of this entity.
     ///
     /// # Returns
