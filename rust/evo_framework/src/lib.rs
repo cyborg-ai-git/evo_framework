@@ -79,6 +79,7 @@ pub use framework::entity::i_entity::IEntity;
 //..................................................................................................
 //Gui
 pub use framework::gui::i_gui::IGui;
+pub use framework::gui::i_gui_entity::IGuiEntity;
 //..................................................................................................
 //Memory
 pub use framework::memory::i_memory::IMemory;

@@ -58,7 +58,7 @@ pub trait IGui<Input, Output>: ID + IEvo + Debug {
     ///
     /// # Returns
     ///
-    /// * `Ok(())` - Cleanup succeeded  
+    /// * `Ok(())` - Cleanup succeeded
     /// * `Err(EnumError)` - Cleanup failed
     fn on_hide(&mut self) -> Result<(), EnumError> {
         Ok(())
