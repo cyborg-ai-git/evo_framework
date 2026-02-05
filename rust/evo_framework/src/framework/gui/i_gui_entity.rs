@@ -25,38 +25,36 @@ use std::fmt::Debug;
 //==================================================================================================
 /// A trait for implementing graphical user interface components.
 ///
-/// The `IGui` trait provides a standard interface for GUI components that can be viewed,
-/// hidden, and updated. It includes both lifecycle methods (view/hide) and update logic.
+/// The `IGuiEntity` trait provides a standard interface for GUI components that can be viewed, edited
+///
 ///
 /// # Type Parameters
 ///
-/// * `Input` - The type of input data the GUI component accepts
-/// * `Output` - The type of output data the GUI component produces
-///
+/// * `IEntity` - The type of input data the GUI component accepts
+
 /// # Required Traits
 ///
 /// This trait requires implementations of:
-/// * `ID` - For unique identification
-/// * `IEvo` - For version information
-/// * `Debug` - For debugging support
+/// * `IEntity` - For unique identification
 pub trait IGuiEntity<Entity>
 where
     Entity: IEntity,
 {
-    fn set_is_editable(is_editable: bool);
-
-    fn get_is_editable() -> bool;
-
-    fn set_is_visible(is_visible: bool);
-
-    fn get_is_visible() -> bool;
-
-    /// Entity to gui
+    /// Entity to gui read only
     /// # Returns
     ///
     /// * `Ok(())` - Initialization succeeded
     /// * `Err(EnumError)` - Initialization failed
-    fn to_gui(&mut self, entity: &mut Entity) -> Result<(), EnumError> {
+    fn to_gui_read(&mut self, entity: &Entity) -> Result<(), EnumError> {
+        Ok(())
+    }
+
+    /// Entity to gui editable
+    /// # Returns
+    ///
+    /// * `Ok(())` - Initialization succeeded
+    /// * `Err(EnumError)` - Initialization failed
+    fn to_gui_write(&mut self, entity: &mut Entity) -> Result<(), EnumError> {
         Ok(())
     }
 }

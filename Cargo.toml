@@ -8,7 +8,7 @@ resolver = "2"
 members = ["rust/evo_framework"]
 #==================================================================================================
 [workspace.package]
-version = "2026.2.52001"
+version = "2026.2.52015"
 edition = "2024"
 description = "Evo(lution) framework: A powerful framework designed for ai"
 readme = "README.md"
