@@ -82,5 +82,24 @@ pub trait IBridge: ID + Send + Sync + Debug {
     /// # Returns
     /// * `Result<(), EnumError>` - Success or error during transmission
     async fn do_send(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), EnumError>;
+
+    /// Synchronous non-blocking send attempt.
+    ///
+    /// Bridges with sync send capability (e.g. WebSocket server using `unbounded_send()`,
+    /// WASM WebSocket using `send_with_array_buffer()`) override this to send without
+    /// spawning a task — achieving ~0ns overhead.
+    ///
+    /// Default returns `Err` (not supported) — caller falls back to `tokio::spawn` + `do_send()`.
+    ///
+    /// # Parameters
+    /// * `id_peer_to` - Unique identifier of the destination peer
+    /// * `data` - Raw bytes to be transmitted
+    ///
+    /// # Returns
+    /// * `Ok(())` if sent synchronously
+    /// * `Err(EnumError)` if sync send not supported (caller should fallback to async)
+    fn try_send_sync(&self, _id_peer_to: &TypeID, _data: &[u8]) -> Result<(), EnumError> {
+        Err(EnumError::OperationNotSupported)
+    }
 }
 //==================================================================================================
