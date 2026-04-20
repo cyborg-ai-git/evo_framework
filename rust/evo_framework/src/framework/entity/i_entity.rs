@@ -41,6 +41,10 @@ use std::sync::Arc;
 //==================================================================================================
 /// The IEntity trait combines core entity behaviors with type system capabilities
 pub trait IEntity: Any + IEvo + ID + ITime + IEvoSerialize + Debug + Send + Sync {
+
+
+
+
     /// Returns a human-readable string representation of this entity.
     ///
     /// # Returns
